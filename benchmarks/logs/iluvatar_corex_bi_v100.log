@@ -1,0 +1,541 @@
+============================================================
+OpenI Cloud Heterogeneous XPU Benchmark Raw Probe Log
+Vendor: Iluvatar CoreX
+Chip:   BI-V100 (32GB)
+Slug:   iluvatar_corex_bi_v100
+UTC:    2027-01-02T08:07:09Z
+============================================================
+--- [1] Host & OS Info ---
+Linux e367d6eaa1274a389a929ce22b1c608e-task0-0 4.15.0-202-generic #213-Ubuntu SMP Thu Jan 5 19:19:12 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+NAME="Ubuntu"
+VERSION="20.04.3 LTS (Focal Fossa)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 20.04.3 LTS"
+VERSION_ID="20.04"
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+Architecture:                    x86_64
+CPU(s):                          64
+On-line CPU(s) list:             0-63
+Thread(s) per core:              1
+NUMA node(s):                    1
+Model name:                      Intel Xeon Processor (Icelake)
+NUMA node0 CPU(s):               0-63
+              total        used        free      shared  buff/cache   available
+Mem:          244Gi       2.4Gi       164Gi       3.0Mi        77Gi       239Gi
+Swap:            0B          0B          0B
+crw-rw-rw- 1 root root 243, 6 Jan  2 08:05 /dev/iluvatar6
+--- [2] Vendor Hardware SMI Probe ---
+>>> Running: ixsmi (/usr/local/corex/bin/ixsmi)
+Timestamp    Sat Jan  2 08:07:10 2027
++-----------------------------------------------------------------------------+
+|  IX-ML: 3.2.0       Driver Version: 3.2.0       CUDA Version: 10.2          |
+|-------------------------------+----------------------+----------------------|
+| GPU  Name                     | Bus-Id               | Clock-SM  Clock-Mem  |
+| Fan  Temp  Perf  Pwr:Usage/Cap|      Memory-Usage    | GPU-Util  Compute M. |
+|===============================+======================+======================|
+| 0    Iluvatar BI-V100         | 00000000:0D:00.0     | 1500MHz   1200MHz    |
+| 0%   30C   P0    55W / 250W   | 257MiB / 32768MiB    | 0%        Default    |
++-------------------------------+----------------------+----------------------+
+
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU        PID      Process name                                Usage(MiB) |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+--- [3] Discovering Best Python (with torch + vendor plugin) ---
+Selected Python: /usr/local/bin/python3
+Python 3.10.1
+--- [4] Python Accelerator & Compiler Discovery ---
+Tool g++ -> /usr/bin/g++
+g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+Copyright (C) 2019 Free Software Foundation, Inc.
+Tool clang++ -> /usr/local/corex/bin/clang++
+clang version 16.0.6
+Target: x86_64-unknown-linux-gnu
+/usr/local/corex-3.2.0/lib64/python3/dist-packages/onnxruntime/capi/_ld_preload.py:26: UserWarning: WARNING: Failed to register python functions to work with TVM EP. More details: No module named 'onnx'
+  warnings.warn(
+executable: /usr/local/bin/python3
+  numpy: 1.23.5
+  onnxruntime: 1.13.1
+  torch: 2.1.0
+  torch_npu: unavailable (ModuleNotFoundError: No module named 'torch_npu')
+  torch_mlu: unavailable (ModuleNotFoundError: No module named 'torch_mlu')
+  torch_gcu: unavailable (ModuleNotFoundError: No module named 'torch_gcu')
+  torch_supa: unavailable (ModuleNotFoundError: No module named 'torch_supa')
+  torch_br: unavailable (ModuleNotFoundError: No module named 'torch_br')
+  torch.cuda.is_available(): True
+  torch.cuda.get_device_name(0): Iluvatar BI-V100
+  torch.version.cuda: 10.2 hip: None
+--- [5] Running Self-Contained Benchmark Suite (1 warmup + 5 formal runs) ---
+/usr/local/corex-3.2.0/lib64/python3/dist-packages/onnxruntime/capi/_ld_preload.py:26: UserWarning: WARNING: Failed to register python functions to work with TVM EP. More details: No module named 'onnx'
+  warnings.warn(
+{
+  "schema_version": 1,
+  "runner": "run_remote_xpu_bench.py",
+  "mode": "openi",
+  "embedded_assets_sha256": {
+    "benchmarks/corpora/real_c99_49.pack.zlib": "4bf9431bf8bf21617b76b20b93ab245a185270f14b8a2e1b9446a101bee2d4be",
+    "benchmarks/portable_xpu_probe.py": "9d8a2b80c491f4c3eaf068c656de12bf396d94f1f5aa6a93d9eb9a7920099858",
+    "kernels/ascend_aicore_dfa.cpp": "f020b456c1cfba291f91d13f5f40fda8884a9c1fd89564a4032cb7199e21984f",
+    "kernels/tpu_pallas_dfa.py": "ce2b7e162d47b51567dda1b68871a0913a5d0c301cfbca7acc9904971a0bee90",
+    "models/npu_dfa_16.onnx": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354"
+  },
+  "portable_xpu_probe": {
+    "schema_version": 1,
+    "probe": "portable_xpu_probe",
+    "sampled_at_utc": "2027-01-02T08:08:05Z",
+    "protocol": {
+      "warmup_runs": 1,
+      "formal_runs": 5,
+      "metrics": [
+        "median_ms",
+        "p95_ms",
+        "median_mib_s",
+        "state_errors",
+        "brace_errors"
+      ]
+    },
+    "hardware_discovery": {
+      "hostname": "e367d6eaa1274a389a929ce22b1c608e-task0-0",
+      "os": "Linux",
+      "platform": "Linux-4.15.0-202-generic-x86_64-with-glibc2.31",
+      "machine": "x86_64",
+      "python_version": "3.10.1",
+      "numpy_version": "1.23.5",
+      "cpu_count": 64,
+      "device_nodes": [],
+      "tpu_env": {},
+      "vendor_smi_probes": {
+        "ixsmi": {
+          "executable": "/usr/local/corex/bin/ixsmi",
+          "returncode": 0,
+          "raw_output": "Timestamp    Sat Jan  2 08:07:22 2027\n+-----------------------------------------------------------------------------+\n|  IX-ML: 3.2.0       Driver Version: 3.2.0       CUDA Version: 10.2          |\n|-------------------------------+----------------------+----------------------|\n| GPU  Name                     | Bus-Id               | Clock-SM  Clock-Mem  |\n| Fan  Temp  Perf  Pwr:Usage/Cap|      Memory-Usage    | GPU-Util  Compute M. |\n|===============================+======================+======================|\n| 0    Iluvatar BI-V100         | 00000000:0D:00.0     | 1500MHz   1200MHz    |\n| 0%   30C   P0    55W / 250W   | 257MiB / 32768MiB    | 0%        Default    |\n+-------------------------------+----------------------+----------------------+\n\n+-----------------------------------------------------------------------------+\n| Processes:                                                       GPU Memory |\n|  GPU        PID      Process name                                Usage(MiB) |\n|=============================================================================|\n|  No running processes found                                                 |\n+-----------------------------------------------------------------------------+"
+        }
+      }
+    },
+    "corpora": {
+      "real_c99": {
+        "source_kind": "real_upstream_49_c99 (zlib 14 + bdwgc 33 + xxHash 1 + hexagon_hvx 1)",
+        "file_count": 49,
+        "lines": 41976,
+        "raw_bytes": 1304170,
+        "groups": {
+          "zlib": 14,
+          "bdwgc": 33,
+          "xxHash": 1,
+          "xpu-cc-kernels": 1
+        },
+        "sha256": "1721131b4e916695b67fb3141762c593a96af0f6b4822e45dde16898aad9042e",
+        "padded_bytes": 1304176,
+        "tiles_16b": 81511,
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 9
+      },
+      "stress_16mib": {
+        "bytes": 16777216,
+        "tiles_16b": 1048576,
+        "sha256": "ddffdc0b13565708b0373f0ed2571786584edbcb506a6551ccc102662baf0262",
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 142
+      }
+    },
+    "path1_onnx_runtime": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "onnxruntime_version": "1.13.1",
+      "model_path": "/tmp/xpu_remote_bundle_58c5w9bs/models/npu_dfa_16.onnx",
+      "model_bytes": 86708,
+      "model_sha256": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354",
+      "model_sha256_matches_v120": true,
+      "available_providers": [
+        "CUDAExecutionProvider",
+        "TvmExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "providers": {
+        "CUDAExecutionProvider": {
+          "status": "SKIPPED_OR_UNAVAILABLE",
+          "reason": "InferenceSession init failed: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/xpu_remote_bundle_58c5w9bs/models/npu_dfa_16.onnx failed:/opt/apps/onnxruntime/onnxruntime/core/graph/model_load_utils.h:47 void onnxruntime::model_load_utils::ValidateOpsetForDomain(const std::unordered_map<std::basic_string<char>, int>&, const onnxruntime::logging::Logger&, bool, const string&, int) ONNX Runtime only *guarantees* support for models stamped with official released onnx opset versions. Opset 18 is under development and support for this is limited. The operator schemas and or other functionality may change before next ONNX release and in this case ONNX Runtime will not guarantee backward compatibility. Current official support for domain ai.onnx is till opset 17.\n"
+        },
+        "TvmExecutionProvider": {
+          "status": "SKIPPED_OR_UNAVAILABLE",
+          "reason": "InferenceSession init failed: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/xpu_remote_bundle_58c5w9bs/models/npu_dfa_16.onnx failed:/opt/apps/onnxruntime/onnxruntime/core/graph/model_load_utils.h:47 void onnxruntime::model_load_utils::ValidateOpsetForDomain(const std::unordered_map<std::basic_string<char>, int>&, const onnxruntime::logging::Logger&, bool, const string&, int) ONNX Runtime only *guarantees* support for models stamped with official released onnx opset versions. Opset 18 is under development and support for this is limited. The operator schemas and or other functionality may change before next ONNX release and in this case ONNX Runtime will not guarantee backward compatibility. Current official support for domain ai.onnx is till opset 17.\n"
+        },
+        "CPUExecutionProvider": {
+          "status": "SKIPPED_OR_UNAVAILABLE",
+          "reason": "InferenceSession init failed: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/xpu_remote_bundle_58c5w9bs/models/npu_dfa_16.onnx failed:/opt/apps/onnxruntime/onnxruntime/core/graph/model_load_utils.h:47 void onnxruntime::model_load_utils::ValidateOpsetForDomain(const std::unordered_map<std::basic_string<char>, int>&, const onnxruntime::logging::Logger&, bool, const string&, int) ONNX Runtime only *guarantees* support for models stamped with official released onnx opset versions. Opset 18 is under development and support for this is limited. The operator schemas and or other functionality may change before next ONNX release and in this case ONNX Runtime will not guarantee backward compatibility. Current official support for domain ai.onnx is till opset 17.\n"
+        }
+      }
+    },
+    "path2_pytorch_semiring_gemm": {
+      "status": "PASS",
+      "torch_version": "2.1.0",
+      "accelerator_device_executed": true,
+      "plugin_probe_notes": [],
+      "devices": {
+        "cuda:0": {
+          "device_str": "cuda:0",
+          "ns": "cuda",
+          "vendor_label": "Iluvatar CoreX CUDA-compat (10.2)",
+          "device_name": "Iluvatar BI-V100",
+          "is_accelerator": true,
+          "configs": {
+            "16x16_float16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  47.507,
+                  47.035,
+                  46.855,
+                  46.69,
+                  48.18
+                ],
+                "median_ms": 47.035,
+                "p95_ms": 48.045,
+                "mean_ms": 47.253,
+                "median_mib_s": 26.443,
+                "p95_mib_s": 25.887,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  609.712,
+                  609.099,
+                  602.718,
+                  602.049,
+                  607.747
+                ],
+                "median_ms": 607.747,
+                "p95_ms": 609.589,
+                "mean_ms": 606.265,
+                "median_mib_s": 26.327,
+                "p95_mib_s": 26.247,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_bfloat16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "bfloat16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  47.221,
+                  48.704,
+                  45.582,
+                  48.247,
+                  45.369
+                ],
+                "median_ms": 47.221,
+                "p95_ms": 48.612,
+                "mean_ms": 47.025,
+                "median_mib_s": 26.339,
+                "p95_mib_s": 25.585,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  601.535,
+                  606.25,
+                  606.15,
+                  620.362,
+                  610.359
+                ],
+                "median_ms": 606.25,
+                "p95_ms": 618.362,
+                "mean_ms": 608.931,
+                "median_mib_s": 26.392,
+                "p95_mib_s": 25.875,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_float32": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float32",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  67.033,
+                  66.708,
+                  66.763,
+                  66.786,
+                  66.779
+                ],
+                "median_ms": 66.779,
+                "p95_ms": 66.983,
+                "mean_ms": 66.814,
+                "median_mib_s": 18.625,
+                "p95_mib_s": 18.568,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  856.671,
+                  856.066,
+                  855.641,
+                  856.594,
+                  855.815
+                ],
+                "median_ms": 856.066,
+                "p95_ms": 856.656,
+                "mean_ms": 856.157,
+                "median_mib_s": 18.69,
+                "p95_mib_s": 18.677,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_int8": {
+              "status": "SKIPPED_OR_UNAVAILABLE",
+              "dim": "16x16",
+              "dtype": "int8",
+              "reason": "Unsupported on cuda:0: \"baddbmm_cuda\" not implemented for 'Char'"
+            },
+            "9x9_float16": {
+              "status": "PASS",
+              "dim": "9x9",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  49.437,
+                  49.235,
+                  49.128,
+                  48.947,
+                  49.157
+                ],
+                "median_ms": 49.157,
+                "p95_ms": 49.396,
+                "mean_ms": 49.181,
+                "median_mib_s": 25.302,
+                "p95_mib_s": 25.179,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  629.808,
+                  629.63,
+                  628.871,
+                  629.302,
+                  630.025
+                ],
+                "median_ms": 629.63,
+                "p95_ms": 629.982,
+                "mean_ms": 629.527,
+                "median_mib_s": 25.412,
+                "p95_mib_s": 25.398,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "path3_simt_psi64_warp_scan": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "execution_tier": "none_device_simt",
+      "reason": "No SIMT GPU compiler (hipcc/mxcc/cucc/nvcc) available on PATH",
+      "probed_compilers": {
+        "hipcc": "not_found",
+        "mxcc": "not_found",
+        "cucc": "not_found",
+        "nvcc": "compile_failed:nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2019 NVIDIA Corporation\nBuilt on Wed_Oct_23_19:24:38_PDT_2019\nCuda compilation tools, release 10.2, V10.2.89"
+      },
+      "host_cpp_psi64_reference": {
+        "compiler_used": "/usr/bin/g++",
+        "execution_tier": "host_cpu_psi64_twin",
+        "real_c99": {
+          "status": "PASS",
+          "bytes": 1304176,
+          "tiles_16b": 81511,
+          "runs_ms": [
+            13.678,
+            12.158,
+            12.163,
+            12.162,
+            12.163
+          ],
+          "median_ms": 12.163,
+          "p95_ms": 13.375,
+          "mean_ms": 12.465,
+          "median_mib_s": 102.255,
+          "p95_mib_s": 92.99,
+          "verification": {
+            "tiles_verified": 81511,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 9
+          }
+        },
+        "stress_16mib": {
+          "status": "PASS",
+          "bytes": 16777216,
+          "tiles_16b": 1048576,
+          "runs_ms": [
+            188.692,
+            156.725,
+            156.719,
+            157.092,
+            156.812
+          ],
+          "median_ms": 156.812,
+          "p95_ms": 182.372,
+          "mean_ms": 163.208,
+          "median_mib_s": 102.033,
+          "p95_mib_s": 87.733,
+          "verification": {
+            "tiles_verified": 1048576,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 142
+          }
+        }
+      }
+    },
+    "total_probe_wall_sec": 45.318
+  },
+  "ascend_aicore_suite": {
+    "cann_roots_detected": [],
+    "bisheng_path": null,
+    "atc_path": null,
+    "npu_smi_path": null,
+    "bisheng_ascendc_compile": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "reason": "CANN `bisheng` compiler not found on PATH or /usr/local/Ascend"
+    },
+    "atc_om_compile": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "reason": "CANN `atc` or `npu-smi` not present in current container"
+    },
+    "ascend_aicore_cpp_functional_twin_real_c99": {
+      "status": "PASS",
+      "execution_tier": "host_cpp17_functional_twin",
+      "compiler": "/usr/bin/g++",
+      "runs_ms": [
+        1080.937,
+        1082.175,
+        1082.087,
+        1088.381,
+        1088.907
+      ],
+      "median_ms": 1082.175,
+      "p95_ms": 1088.802,
+      "mean_ms": 1084.497,
+      "median_mib_s": 1.149,
+      "p95_mib_s": 1.142,
+      "verification": {
+        "tiles_verified": 81511,
+        "state_errors": 0,
+        "brace_errors": 0,
+        "onehot_invariance_errors": 0,
+        "final_dfa_state": 0,
+        "total_raw_brace_delta": 9
+      }
+    }
+  },
+  "total_wall_sec": 55.814
+}
+run_remote_xpu_bench.py exit_code=0
+=== Completed at 2027-01-02T08:08:16Z ===
+
+============================================================
+[OpenI Teardown Audit] task_id=987954 remaining_active=0 final_phase=STOPPED duration=00:02:30 balance=59.2

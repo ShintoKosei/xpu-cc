@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "chip": "TPU v5e-1",
+  "vendor": "google",
+  "platform": "colab.research.google.com",
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "verified_hardware": false,
+  "reason": "Google Colab Cloud TPU v5e-1 backend capacity unavailable (HTTP 503 on two consecutive RuntimeService/CreateAssignment RPCs totaling 488.34 s), followed by Colab UI modal: \"无法分配后端 无法使用带有 TPU 的后端。要使用不带加速器的运行时吗？\" (CPU fallback declined per strict hardware-honesty rule).",
+  "colab_ui_dialog": {
+    "tag": "MD-DIALOG",
+    "verbatim_text": "无法分配后端 无法使用带有 TPU 的后端。要使用不带加速器的运行时吗？ 详情 取消 连接",
+    "english_meaning": "Cannot connect to GPU/TPU backend. You cannot currently connect to a TPU backend. Would you like to connect to a runtime without an accelerator?",
+    "details_href": "https://research.google.com/colaboratory/faq.html#gpu-availability",
+    "buttons": [
+      "取消",
+      "连接"
+    ],
+    "action_taken": "Clicked 取消 (Cancel) to decline CPU-only fallback and closed dedicated Colab tab cleanly."
+  },
+  "runtime_selector_audit": {
+    "notebook_metadata_requested": {
+      "accelerator": "TPU",
+      "colab": {
+        "machine_shape": "s",
+        "gpuType": "V5E1"
+      },
+      "kernelspec": {
+        "name": "python3",
+        "display_name": "Python 3"
+      }
+    },
+    "accelerators_enumerated": [
+      {
+        "value": "",
+        "aria_label": "CPU",
+        "disabled": false
+      },
+      {
+        "value": "GPU,T4",
+        "aria_label": "T4 GPU",
+        "disabled": false
+      },
+      {
+        "value": "GPU,H100",
+        "aria_label": "H100 GPU",
+        "disabled": true
+      },
+      {
+        "value": "GPU,G4",
+        "aria_label": "G4 GPU",
+        "disabled": true
+      },
+      {
+        "value": "GPU,A100",
+        "aria_label": "A100 GPU",
+        "disabled": true
+      },
+      {
+        "value": "GPU,L4",
+        "aria_label": "L4 GPU",
+        "disabled": true
+      },
+      {
+        "value": "TPU,V5E1",
+        "aria_label": "v5e-1 TPU",
+        "disabled": false,
+        "selected": true
+      },
+      {
+        "value": "TPU,V6E1",
+        "aria_label": "v6e-1 TPU",
+        "disabled": true
+      }
+    ]
+  },
+  "backend_rpc_telemetry": [
+    {
+      "endpoint": "https://colab.clients6.google.com/$rpc/google.internal.colab.v1.RuntimeService/GetAssignment",
+      "duration_ms": 1134,
+      "http_status": 404
+    },
+    {
+      "endpoint": "https://colab.clients6.google.com/$rpc/google.internal.colab.v1.RuntimeService/GetAssignment",
+      "duration_ms": 1118,
+      "http_status": 404
+    },
+    {
+      "endpoint": "https://colab.clients6.google.com/$rpc/google.internal.colab.v1.RuntimeService/CreateAssignment",
+      "attempt": 1,
+      "duration_ms": 308218,
+      "http_status": 503
+    },
+    {
+      "endpoint": "https://colab.clients6.google.com/$rpc/google.internal.colab.v1.RuntimeService/CreateAssignment",
+      "attempt": 2,
+      "duration_ms": 180123,
+      "http_status": 503
+    }
+  ],
+  "prepared_benchmark_bundle": {
+    "runner_path": "A:/dev/saved-ipas/xpu-cloud-bench/run_remote_xpu_bench.py",
+    "runner_bytes": 739376,
+    "runner_sha256": "01c173c8aad91d14d569df5522b24fabd2db847e6585d32f5c8abf811435ddb0",
+    "kernel": "benchmarks/kernels/tpu_pallas_dfa.py"
+  },
+  "teardown_verification": {
+    "pinned_target_id": "16EBB7AEDE02511F7C6B8B776575DE49",
+    "cpu_fallback_declined": true,
+    "tab_closed": true,
+    "remaining_tabs_untouched": true
+  },
+  "log_file": "benchmarks/logs/google_tpu_v5e_1.log",
+  "checked_url": "https://colab.research.google.com/notebook#create=true",
+  "checked_at": "2027-01-02T07:37:06Z",
+  "metrics": null
+}

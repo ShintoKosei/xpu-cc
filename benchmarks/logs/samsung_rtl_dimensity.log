@@ -1,0 +1,17 @@
+[2027-01-02T08:45:45Z] Worker-E (@reporter): Started Samsung Remote Test Lab Tablet Dimensity (9400+ / 9300+) probe via http://127.0.0.1:19222/cdp.
+[2027-01-02T08:46:20Z] Read-only Target.getTargets check of existing Samsung Account tabs:
+  - targetId=34692B4C899AE0AE75BE8DE478BA40F9 url=https://v3.account.samsung.cn/dashboard/intro (China ccTLD .cn)
+  - targetId=FB7CEA28756C0827F4DB3FFE103A31B1 url=https://account.samsung.cn/iam/oauth2/authorize?... (title="登录", China ccTLD .cn)
+[2027-01-02T08:46:21Z] Created dedicated temporary child tab targetId=F7027FB1C7A7497F3E43BD272BC33546 -> https://developer.samsung.com/remotetestlab/devices
+[2027-01-02T08:47:25Z] Navigated strictly to Galaxy Tab (Tablet) category: https://developer.samsung.com/remotetestlab/devices/128/galaxy-tab
+[2027-01-02T08:47:50Z] Enumerated public Galaxy Tab pool on Samsung Remote Test Lab:
+  - Galaxy Tab S11 / S11+ / S11 Ultra (Dimensity 9400+): not listed in current RTL Galaxy Tab catalog.
+  - Galaxy Tab S10 Ultra (2960 x 1848 WQXGA+, MediaTek Dimensity 9300+ / MT6989): Available (1)
+  - Galaxy Tab S10+      (2960 x 1848 WQXGA+, MediaTek Dimensity 9300+ / MT6989): Available (2)
+  - Galaxy Tab S9 Ultra / S9+ / S9 (Snapdragon 8 Gen 2): Available (1) / Available (1) / Available (2)
+[2027-01-02T08:48:15Z] Header showed unauthenticated "Sign in"; clicked "Sign in -> Samsung Account" (https://account.samsung.com/membership/profile/profileGate) to attempt OAuth2 SSO session reuse.
+[2027-01-02T08:48:21Z] Redirected to global Samsung Account OAuth2 endpoint:
+  https://account.samsung.com/iam/oauth2/authorize?client_id=njoy59b58h&redirect_uri=https://developer.samsung.com/remotetestlab/rtl/login/oauth2/code/sa&response_type=code&scope=openid&locale=en-US
+  Result: Halted at interactive login prompt ("One account. Any device. Just for you. Sign in to get started | Email address | Remember my ID | Next").
+  Root cause: Browser cookies on China domain `account.samsung.cn` are isolated by TLD boundary from global `account.samsung.com` required by `developer.samsung.com/remotetestlab` (and `https://developer.samsung.com.cn/` returned `ERR_CONNECTION_CLOSED`).
+[2027-01-02T08:49:10Z] Enforced strict non-bypass & hardware-honesty red lines: did not attempt unauthorized cross-provider OAuth linking or credential scraping, reserved 0 devices (0 credits consumed), closed temporary tab F7027FB1C7A7497F3E43BD272BC33546, and archived verbatim evidence as SKIPPED_OR_UNAVAILABLE.

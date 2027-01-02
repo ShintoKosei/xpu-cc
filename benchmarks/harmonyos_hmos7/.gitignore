@@ -1,0 +1,10 @@
+# HarmonyOS / DevEco Studio build & dependency caches
+.hvigor/
+.idea/
+**/build/
+**/.cxx/
+**/oh_modules/
+local.properties
+*.hap
+*.app
+tests_host_selftest/bin/

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "track": "Worker-D Part 2 (Round 2: Tencent WeTest HarmonyOS 4.x Kirin Quick Probe)",
+  "vendor": "huawei_hisilicon",
+  "chip_family": "Kirin 9020 / Kirin 990 5G",
+  "os_category": "HarmonyOS 4.x (strictly HarmonyOS filter tag; HarmonyOSNext untouched; zero .hap build)",
+  "platform": "wetest.qq.com (Tencent WeTest Cloud Real Device)",
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "verified_hardware": false,
+  "reason": "Idle HarmonyOS 4.3.0 Kirin 9020 flagship (key=13436 HUAWEI Mate 70 / CLS-AL00) and HarmonyOS 4.2.0 Kirin 990 5G devices were available on Tencent WeTest with pre-uploaded xpu_cc_mobile_bench.apk, but session launch failed immediately on WeTest backend billing check with verbatim modal: \"开启调试失败 balance isn't enough\" (确认消费: 消费产品 云手机（已停售） - 云手机 (分钟), 可用额度: 0 分钟). Skipped immediately within the <2-minute hard cap with 0 occupied devices.",
+  "idle_harmonyos4_kirin_attempted": {
+    "device_id": "13436",
+    "brand": "HUAWEI",
+    "marketing_name": "华为 Mate 70",
+    "hardware_model": "CLS-AL00",
+    "harmonyos_version": "4.3.0",
+    "resolution": "2688x1216",
+    "soc": "麒麟 9020",
+    "device_cloud_pool": "安卓真机公有云2",
+    "device_status": "空闲",
+    "consume_dialog_verbatim": "确认消费 消费产品： 云手机（已停售） - 云手机 (分钟) 可用额度： 0 分钟 使用额度： 先使用后扣除",
+    "error_modal_verbatim": "开启调试失败 balance isn't enough 知道了"
+  },
+  "harmonyos4_kirin_pool_snapshot": {
+    "mate60_pura70_search_idle_count": 0,
+    "harmonyos_4_3_0_idle": [
+      {
+        "device_id": "13436",
+        "marketing_name": "华为 Mate 70",
+        "hardware_model": "CLS-AL00",
+        "harmonyos_version": "4.3.0",
+        "soc": "麒麟 9020"
+      }
+    ],
+    "harmonyos_4_2_0_kirin_idle_sample": [
+      {
+        "device_id": "111",
+        "hardware_model": "EBG-AN00",
+        "harmonyos_version": "4.2.0",
+        "soc": "麒麟 990 5G (7 nm+)"
+      },
+      {
+        "device_id": "648",
+        "hardware_model": "TAS-AN00",
+        "harmonyos_version": "4.2.0",
+        "soc": "海思 麒麟990"
+      },
+      {
+        "device_id": "13014",
+        "hardware_model": "ANA-AN00",
+        "harmonyos_version": "4.2.0",
+        "soc": "麒麟 990 5G (7 nm+)"
+      }
+    ]
+  },
+  "redline_compliance": {
+    "harmonyos_next_clicked": false,
+    "hap_built_in_this_track": false,
+    "elapsed_probe_seconds": 18,
+    "within_2_minute_cap": true
+  },
+  "zero_occupation_audit": {
+    "my_devices_active_count": 0,
+    "extra_debug_tabs_open": 0,
+    "verified_at_utc": "2027-01-02T08:18:10Z"
+  },
+  "log_file": "benchmarks/logs/wetest_kirin_live.log",
+  "checked_at": "2027-01-02T08:18:10Z",
+  "metrics": null
+}

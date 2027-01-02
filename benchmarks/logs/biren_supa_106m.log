@@ -1,0 +1,141 @@
+============================================================
+OpenI Cloud Heterogeneous XPU Benchmark Raw Probe Log
+Vendor: Biren
+Chip:   BIREN106M (32GB)
+Slug:   biren_supa_106m
+UTC:    2027-01-02T08:49:54Z
+============================================================
+--- [1] Host & OS Info ---
+Linux n58ca7907830482a966a1868bda9f9f9-task0-0 5.15.0-119-generic #129-Ubuntu SMP Fri Aug 2 19:25:20 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+Architecture:                         x86_64
+CPU(s):                               128
+On-line CPU(s) list:                  0-127
+Model name:                           Intel(R) Xeon(R) Platinum 8462Y+
+Thread(s) per core:                   2
+NUMA node(s):                         2
+NUMA node0 CPU(s):                    0-31,64-95
+NUMA node1 CPU(s):                    32-63,96-127
+               total        used        free      shared  buff/cache   available
+Mem:           2.0Ti        39Gi       1.6Ti        15Mi       304Gi       1.9Ti
+Swap:             0B          0B          0B
+--- [2] Vendor Hardware SMI Probe ---
+>>> Running: brsmi (/usr/bin/brsmi)
+Sat Jan  2 08:49:54 2027
++------------------------------------------------------------------------------+
+| BR-SMI 1.10.1          Driver Version: 1.10.0          SUPA Version: 1.10    |
++----------------------------+-----------------------+-------------------------+
+|   GPU                 Name |                Bus-Id |    Volatile Uncorr. ECC |
+|  Temp  Perf  Pwr:Usage/Cap |          Memory-Usage |    GPU-Util  Compute M. |
+|              Persistence-M |                       |                  SVI M. |
++============================+=======================+=========================+
+|     0            Biren106M |      00000000:1B:00.0 |                       0 |
+|    30    P0     62W / 400W |       0MiB / 32512MiB |          0%     Default |
+|                        Off |                       |                Disabled |
++----------------------------+-----------------------+-------------------------+
++------------------------------------------------------------------------------+
+| Processes:                                                                   |
+| GPU   SVI Dev        PID   Process Name                     GPU Memory Usage |
++==============================================================================+
+|  No running process found.                                                   |
++------------------------------------------------------------------------------+
+--- [3] Discovering Best Python (with torch + vendor plugin) ---
+Selected Python: /usr/bin/python3
+Python 3.10.12
+--- [4] Python Accelerator & Compiler Discovery ---
+Tool g++ -> /usr/bin/g++
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+executable: /usr/bin/python3
+  numpy: 1.23.4
+  onnxruntime: unavailable (ModuleNotFoundError: No module named 'onnxruntime')
+  torch: 2.3.0+cpu
+  torch_npu: unavailable (ModuleNotFoundError: No module named 'torch_npu')
+  torch_mlu: unavailable (ModuleNotFoundError: No module named 'torch_mlu')
+  torch_gcu: unavailable (ModuleNotFoundError: No module named 'torch_gcu')
+  torch_supa: unavailable (ModuleNotFoundError: No module named 'torch_supa')
+  torch_br: 1.7.0.20300+br1xx
+  torch.cuda.is_available(): False
+  torch.supa.is_available(): True (Biren106M)
+--- [5] Running Self-Contained Benchmark Suite (1 warmup + 5 formal runs) ---
+Could not create log file: File exists
+COULD NOT CREATE LOGFILE '20270102-085006.257'!
+Could not create log file: File exists
+COULD NOT CREATE LOGFILE '20270102-085006.257'!
+E20270102 08:50:06.668015   257 DefaultLogger.cpp:87] 2027-01-02T08:50:06.668006230Z FRAMEWORK [torch_br:/home/jenkins/agent/workspace/BR_PACKAGE/buildSystem/dailyBuild/full-stack/br_pytorch/torch_br/csrc/aten/operators/supa_backend_op/kernels/IndexGeneral.su:485] [ERROR] 257 dtype is not supported in index kernel!
+E20270102 08:50:06.672796   257 DefaultLogger.cpp:87] 2027-01-02T08:50:06.672794112Z FRAMEWORK [torch_br] [ERROR] 257 Throwing exception ERROR (SUPA):/home/jenkins/agent/workspace/BR_PACKAGE/buildSystem/dailyBuild/full-stack/br_pytorch/torch_br/csrc/aten/operators/supa_backend_op/Index.cpp:39 SUPA Kernel Launch Error, ErrorCode: 215, unsupported limit
+backtrace: 1: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libbr_common.so: torch_br::utils::BaseException::traceOnThrow()+0x73
+backtrace: 2: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libbr_common.so: ()+0x2d60ab
+backtrace: 3: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libbr_common.so: torch_br::utils::SupaOpBackend::run(suStream*)+0x38b
+backtrace: 4: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libbr_common.so: torch_br::utils::Dispatcher::run()+0x302
+backtrace: 5: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: at::supa::SUPANativeFunctions::index(at::Tensor const&, c10::List<std::optional<at::Tensor> > const&)+0xd59
+backtrace: 6: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: ()+0xa79129
+backtrace: 7: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: ()+0xa791b8
+backtrace: 8: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: at::_ops::index_Tensor::redispatch(c10::DispatchKeySet, at::Tensor const&, c10::List<std::optional<at::Tensor> > const&)+0x78
+backtrace: 9: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: ()+0x46af4c0
+backtrace:10: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: ()+0x46afc33
+backtrace:11: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: at::_ops::index_Tensor::call(at::Tensor const&, c10::List<std::optional<at::Tensor> > const&)+0x1b6
+backtrace:12: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_python.so: torch::autograd::THPVariable_getitem(_object*, _object*)+0x5a8
+backtrace:13: /usr/bin/python3: _PyEval_EvalFrameDefault()+0xc0a
+backtrace:14: /usr/bin/python3: _PyFunction_Vectorcall()+0x7c
+backtrace:15: /usr/bin/python3: _PyEval_EvalFrameDefault()+0x6c0
+/tmp/xpu_remote_bundle_po1n2_jp/benchmarks/portable_xpu_probe.py:711: UserWarning: AutoNonVariableTypeMode is deprecated and will be removed in 1.10 release. For kernel implementations please use AutoDispatchBelowADInplaceOrView instead, If you are looking for a user facing API to enable running your inference-only workload, please use c10::InferenceMode. Using AutoDispatchBelowADInplaceOrView in user code is under risk of producing silent wrong result in some edge cases. See Note [AutoDispatchBelowAutograd] for more details. (Triggered internally at /home/jenkins/.local/lib/python3.10/site-packages/torch/include/ATen/core/LegacyTypeDispatch.h:74.)
+  m = torch_mod.matmul(m[:, 0::2], m[:, 1::2])  # [B, 8, D, D]
+[0m[1;31m[ERROR  ][0m[SUDNN] 2027-01-02T08:50:09.11184 (257, 257) Error: STATUS_BAD_PARAM; Reason: 4d matmul tensor must meet shape constraints: 
+B1 <= 64*16, 
+B2 <= 1024, 
+h <= 8192 and w <= 8192.
+[0m[1;31m[ERROR  ][0m[SUDNN] 2027-01-02T08:50:09.11228 (257, 257) Error: bad_param; Reason: Finalize operator descriptor failed
+E20270102 08:50:09.017040   257 DefaultLogger.cpp:87] 2027-01-02T08:50:09.017031397Z FRAMEWORK [torch_br] [ERROR] 257 Throwing exception ERROR (SUDNN):/home/jenkins/agent/workspace/BR_PACKAGE/buildSystem/dailyBuild/full-stack/br_pytorch/torch_br/csrc/utils/SudnnPlanBuilder.h:355 Failed to finalize sudnn op descriptor, ErrorCode: 5, Sudnn Error
+backtrace: 1: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libbr_common.so: torch_br::utils::BaseException::traceOnThrow()+0x73
+backtrace: 2: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: torch_br::utils::SUDNNException::SUDNNException(sudnnStatus_t, char const*, char const*, unsigned long, std::string&&)+0x59
+backtrace: 3: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: torch_br::utils::OpBuilder::build()+0x259
+backtrace: 4: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libbr_common.so: torch_br::utils::SudnnOpBackend::build()+0xa8e
+backtrace: 5: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: at::supa::PtOpFrontend::run(bool)+0x2cd
+backtrace: 6: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: at::supa::do_sudnn_matmul(at::Tensor const&, at::Tensor const&, bool, bool, bool)+0x2de
+backtrace: 7: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: std::enable_if<is_same_v<at::supa::BrMatmulFunction, at::supa::BrMatmulFunction>, decltype (at::supa::BrMatmulFunction::forward((decltype(nullptr))0, (declval<at::Tensor const&>)(), (declval<at::Tensor const&>)()))>::type torch::autograd::Function<at::supa::BrMatmulFunction>::apply<at::supa::BrMatmulFunction, at::Tensor const&, at::Tensor const&>(at::Tensor const&, at::Tensor const&)+0xf61
+backtrace: 8: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: at::supa::SUPANativeFunctions::matmul(at::Tensor const&, at::Tensor const&)+0x60
+backtrace: 9: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: ()+0xa030c9
+backtrace:10: /usr/local/lib/python3.10/dist-packages/torch_br/lib/libtorch_br.so: ()+0xa03158
+backtrace:11: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: at::_ops::matmul::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)+0x6e
+backtrace:12: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: ()+0x49e6cd3
+backtrace:13: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: ()+0x49e7383
+backtrace:14: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&)+0x15e
+backtrace:15: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_python.so: ()+0x5d2447
+terminate called after throwing an instance of 'torch_br::utils::SUDNNException'
+  what():  ERROR (SUDNN):/home/jenkins/agent/workspace/BR_PACKAGE/buildSystem/dailyBuild/full-stack/br_pytorch/torch_br/csrc/utils/SudnnPlanBuilder.h:355 Failed to finalize sudnn op descriptor, ErrorCode: 5, Sudnn Error
+./run_openi_card.sh: line 342:   257 Aborted                 (core dumped) "$BEST_PY" - <<'PY37EOF'
+import pathlib, sys
+try:
+    import torch_br
+    sys.modules.setdefault("torch_supa", torch_br)
+except Exception:
+    pass
+if sys.version_info < (3, 10):
+    def _compat_write_text(self, data, encoding=None, errors=None, newline=None):
+        with open(str(self), mode="w", encoding=encoding, errors=errors, newline=newline) as f:
+            return f.write(data)
+    pathlib.Path.write_text = _compat_write_text
+
+import xpu_bench_payload
+if hasattr(xpu_bench_payload, "_ASCEND_HOST_DRIVER_CPP"):
+    xpu_bench_payload._ASCEND_HOST_DRIVER_CPP = xpu_bench_payload._ASCEND_HOST_DRIVER_CPP.replace(
+        "int64_t v = (int64_t)out_deltas[(size_t)t * 16];",
+        "int64_t v = 0; for (int k = 0; k < 16; ++k) { uint8_t c = buf[(size_t)t * 16 + k]; if (c == 123) ++v; else if (c == 125) --v; }"
+    )
+sys.exit(xpu_bench_payload.main(["--mode", "openi", "--warmup", "1", "--runs", "5", "--json-out", "./xpu_bench_result.json"]))
+PY37EOF
+
+run_remote_xpu_bench.py exit_code=134
+extra probe skipped: [Errno 2] No such file or directory: './xpu_bench_result.json'
+=== Completed at 2027-01-02T08:50:09Z ===
+
+============================================================
+[OpenI Teardown Audit] task_id=987999 remaining_active=0 final_phase=STOPPED duration=00:00:30 balance=59

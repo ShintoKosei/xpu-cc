@@ -1,0 +1,606 @@
+============================================================
+OpenI Cloud Heterogeneous XPU Benchmark Raw Probe Log
+Vendor: Huawei
+Chip:   Ascend 910C (32GB)
+Slug:   huawei_ascend_910c
+UTC:    2027-01-02T07:53:36Z
+============================================================
+[env] sourcing /usr/local/Ascend/ascend-toolkit/set_env.sh
+[env] sourcing /usr/local/Ascend/nnal/atb/set_env.sh
+--- [1] Host & OS Info ---
+Linux n9d006265ebd4717b8c9befe9fe83b1f-task0-0 5.10.0-285.0.0.188.oe2203sp4.aarch64 #1 SMP Wed Oct 15 23:55:23 CST 2025 aarch64 aarch64 aarch64 GNU/Linux
+NAME="Huawei Cloud EulerOS"
+VERSION="2.0 (aarch64)"
+ID="hce"
+VERSION_ID="2.0"
+PRETTY_NAME="Huawei Cloud EulerOS 2.0 (aarch64)"
+ANSI_COLOR="0;31"
+
+Architecture:                       aarch64
+CPU(s):                             320
+On-line CPU(s) list:                0-319
+Thread(s) per core:                 2
+NUMA node(s):                       4
+NUMA node0 CPU(s):                  0-79
+NUMA node1 CPU(s):                  80-159
+NUMA node2 CPU(s):                  160-239
+NUMA node3 CPU(s):                  240-319
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti        32Gi       713Gi       194Mi       260Gi       969Gi
+Swap:             0B          0B          0B
+crw-rw-rw- 1 root root 235, 0 Jan  2 15:53 /dev/davinci0
+crw-rw-rw- 1 root root 235, 1 Jan  2 15:53 /dev/davinci1
+crw-rw-rw- 1 root root 236, 0 Jan  2 15:53 /dev/davinci_manager
+--- [2] Vendor Hardware SMI Probe ---
+>>> Running: npu-smi info (/usr/local/bin/npu-smi)
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.0.rc3                            Version: 26.0.rc3                                                    |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip  Phy-ID              | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 0     Ascend910           | OK            | 165.1                43                      0    / 0                |
+| 0     0                   | 0000:9D:00.0  | 0                    0    / 0                3114 / 65536            |
++------------------------------------------------------------------------------------------------------------------+
+| 0     Ascend910           | OK            | -                    42                      0    / 0                |
+| 1     1                   | 0000:9F:00.0  | 0                    0    / 0                2884 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 0                                                                              |
++===========================+===============+======================================================================+
+--- [3] Discovering Best Python (with torch + vendor plugin) ---
+Selected Python: /home/ma-user/anaconda3/envs/PyTorch-2.1.0/bin/python3
+Python 3.9.10
+--- [4] Python Accelerator & Compiler Discovery ---
+Tool g++ -> /usr/bin/g++
+g++ (GCC) 10.3.1
+Copyright (C) 2020 Free Software Foundation, Inc.
+Tool bisheng -> /usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin/bisheng
+2024-12-10T17:38:18+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)
+Target: aarch64-unknown-linux-gnu
+Tool atc -> /usr/local/Ascend/ascend-toolkit/latest/bin/atc
+ATC start working now, please wait for a moment.
+ERROR: unknown command line flag 'version'
+executable: /home/ma-user/anaconda3/envs/PyTorch-2.1.0/bin/python3
+  numpy: 1.23.0
+  onnxruntime: 1.15.1
+  torch: 2.1.0
+  torch_npu: 2.1.0.post10
+  torch_mlu: unavailable (ModuleNotFoundError: No module named 'torch_mlu')
+  torch_gcu: unavailable (ModuleNotFoundError: No module named 'torch_gcu')
+  torch_supa: unavailable (ModuleNotFoundError: No module named 'torch_supa')
+  torch_br: unavailable (ModuleNotFoundError: No module named 'torch_br')
+  torch.cuda.is_available(): False
+  torch.npu.is_available(): True (Ascend910_9392)
+--- [5] Running Self-Contained Benchmark Suite (1 warmup + 5 formal runs) ---
+{
+  "schema_version": 1,
+  "runner": "run_remote_xpu_bench.py",
+  "mode": "openi",
+  "embedded_assets_sha256": {
+    "benchmarks/corpora/real_c99_49.pack.zlib": "4bf9431bf8bf21617b76b20b93ab245a185270f14b8a2e1b9446a101bee2d4be",
+    "benchmarks/portable_xpu_probe.py": "b0b89aab2dac760b77eb0beff76f08bbd0bb0f6802fff3f5801b89fe1c6c73e0",
+    "kernels/ascend_aicore_dfa.cpp": "f020b456c1cfba291f91d13f5f40fda8884a9c1fd89564a4032cb7199e21984f",
+    "kernels/tpu_pallas_dfa.py": "ce2b7e162d47b51567dda1b68871a0913a5d0c301cfbca7acc9904971a0bee90",
+    "models/npu_dfa_16.onnx": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354"
+  },
+  "portable_xpu_probe": {
+    "schema_version": 1,
+    "probe": "portable_xpu_probe",
+    "sampled_at_utc": "2027-01-02T07:55:12Z",
+    "protocol": {
+      "warmup_runs": 1,
+      "formal_runs": 5,
+      "metrics": [
+        "median_ms",
+        "p95_ms",
+        "median_mib_s",
+        "state_errors",
+        "brace_errors"
+      ]
+    },
+    "hardware_discovery": {
+      "hostname": "n9d006265ebd4717b8c9befe9fe83b1f-task0-0",
+      "os": "Linux",
+      "platform": "Linux-5.10.0-285.0.0.188.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+      "machine": "aarch64",
+      "python_version": "3.9.10",
+      "numpy_version": "1.23.0",
+      "cpu_count": 320,
+      "device_nodes": [
+        "/dev/davinci0",
+        "/dev/davinci_manager"
+      ],
+      "tpu_env": {},
+      "vendor_smi_probes": {
+        "npu_smi": {
+          "executable": "/usr/local/bin/npu-smi",
+          "returncode": 0,
+          "raw_output": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.0.rc3                            Version: 26.0.rc3                                                    |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip  Phy-ID              | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 0     Ascend910           | OK            | 165.4                43                      0    / 0                |\n| 0     0                   | 0000:9D:00.0  | 0                    0    / 0                3114 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 0     Ascend910           | OK            | -                    42                      0    / 0                |\n| 1     1                   | 0000:9F:00.0  | 0                    0    / 0                2884 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 0                                                                              |\n+===========================+===============+======================================================================+"
+        }
+      }
+    },
+    "corpora": {
+      "real_c99": {
+        "source_kind": "real_upstream_49_c99 (zlib 14 + bdwgc 33 + xxHash 1 + hexagon_hvx 1)",
+        "file_count": 49,
+        "lines": 41976,
+        "raw_bytes": 1304170,
+        "groups": {
+          "zlib": 14,
+          "bdwgc": 33,
+          "xxHash": 1,
+          "xpu-cc-kernels": 1
+        },
+        "sha256": "1721131b4e916695b67fb3141762c593a96af0f6b4822e45dde16898aad9042e",
+        "padded_bytes": 1304176,
+        "tiles_16b": 81511,
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 9
+      },
+      "stress_16mib": {
+        "bytes": 16777216,
+        "tiles_16b": 1048576,
+        "sha256": "ddffdc0b13565708b0373f0ed2571786584edbcb506a6551ccc102662baf0262",
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 142
+      }
+    },
+    "path1_onnx_runtime": {
+      "status": "PASS",
+      "onnxruntime_version": "1.15.1",
+      "model_path": "/tmp/xpu_remote_bundle_dr5vckmx/models/npu_dfa_16.onnx",
+      "model_bytes": 86708,
+      "model_sha256": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354",
+      "model_sha256_matches_v120": true,
+      "available_providers": [
+        "CPUExecutionProvider"
+      ],
+      "providers": {
+        "CPUExecutionProvider": {
+          "status": "PASS",
+          "actual_providers": [
+            "CPUExecutionProvider"
+          ],
+          "real_c99": {
+            "status": "PASS",
+            "bytes": 1304176,
+            "tiles_16b": 81511,
+            "batch_tiles": 81511,
+            "batches_per_run": 1,
+            "warmup_runs": 1,
+            "formal_runs": 5,
+            "runs_ms": [
+              551.533,
+              510.076,
+              503.115,
+              480.163,
+              497.665
+            ],
+            "median_ms": 503.115,
+            "p95_ms": 543.241,
+            "mean_ms": 508.51,
+            "median_mib_s": 2.472,
+            "p95_mib_s": 2.29,
+            "verification": {
+              "tiles_verified": 81511,
+              "state_errors": 0,
+              "brace_errors": 0,
+              "onehot_invariance_errors": 0,
+              "final_dfa_state": 0,
+              "total_raw_brace_delta": 9
+            }
+          },
+          "stress_16mib": {
+            "status": "PASS",
+            "bytes": 16777216,
+            "tiles_16b": 1048576,
+            "batch_tiles": 65536,
+            "batches_per_run": 16,
+            "warmup_runs": 1,
+            "formal_runs": 5,
+            "runs_ms": [
+              6425.058,
+              6605.78,
+              6818.612,
+              6696.332,
+              6788.747
+            ],
+            "median_ms": 6696.332,
+            "p95_ms": 6812.639,
+            "mean_ms": 6666.906,
+            "median_mib_s": 2.389,
+            "p95_mib_s": 2.349,
+            "verification": {
+              "tiles_verified": 1048576,
+              "state_errors": 0,
+              "brace_errors": 0,
+              "onehot_invariance_errors": 0,
+              "final_dfa_state": 0,
+              "total_raw_brace_delta": 142
+            }
+          }
+        }
+      }
+    },
+    "path2_pytorch_semiring_gemm": {
+      "status": "PASS",
+      "torch_version": "2.1.0",
+      "accelerator_device_executed": true,
+      "plugin_probe_notes": [
+        "torch_npu:imported"
+      ],
+      "devices": {
+        "npu:0": {
+          "device_str": "npu:0",
+          "ns": "npu",
+          "vendor_label": "Huawei Ascend CANN (torch_npu)",
+          "device_name": "Ascend910_9392",
+          "is_accelerator": true,
+          "configs": {
+            "16x16_float16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  25.41,
+                  25.303,
+                  25.284,
+                  25.368,
+                  25.316
+                ],
+                "median_ms": 25.316,
+                "p95_ms": 25.401,
+                "mean_ms": 25.336,
+                "median_mib_s": 49.13,
+                "p95_mib_s": 48.964,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  316.787,
+                  316.584,
+                  316.559,
+                  316.611,
+                  316.793
+                ],
+                "median_ms": 316.611,
+                "p95_ms": 316.792,
+                "mean_ms": 316.667,
+                "median_mib_s": 50.535,
+                "p95_mib_s": 50.506,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_bfloat16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "bfloat16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  25.384,
+                  25.382,
+                  25.349,
+                  25.352,
+                  25.334
+                ],
+                "median_ms": 25.352,
+                "p95_ms": 25.384,
+                "mean_ms": 25.36,
+                "median_mib_s": 49.059,
+                "p95_mib_s": 48.998,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  316.842,
+                  316.367,
+                  316.707,
+                  316.876,
+                  316.245
+                ],
+                "median_ms": 316.707,
+                "p95_ms": 316.869,
+                "mean_ms": 316.607,
+                "median_mib_s": 50.52,
+                "p95_mib_s": 50.494,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_float32": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float32",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  26.134,
+                  26.139,
+                  26.242,
+                  26.162,
+                  26.215
+                ],
+                "median_ms": 26.162,
+                "p95_ms": 26.236,
+                "mean_ms": 26.178,
+                "median_mib_s": 47.54,
+                "p95_mib_s": 47.406,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  350.032,
+                  349.838,
+                  349.608,
+                  349.979,
+                  349.638
+                ],
+                "median_ms": 349.838,
+                "p95_ms": 350.022,
+                "mean_ms": 349.819,
+                "median_mib_s": 45.735,
+                "p95_mib_s": 45.711,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_int8": {
+              "status": "SKIPPED_OR_UNAVAILABLE",
+              "dim": "16x16",
+              "dtype": "int8",
+              "reason": "Unsupported on npu:0: call aclnnMatmul failed, detail:EZ1001: [PID: 1099] 2027-01-02-15:55:02.881.495 self not implemented for DT_INT8, should be in dtype support list [DT_FLOAT,DT_FLOAT16,DT_BFLOAT16,].\n\n[ERROR] 2027-01-02-15:55:02 (PID:1099, Device:0, RankID:-1) ERR01100 OPS call acl api failed"
+            },
+            "9x9_float16": {
+              "status": "PASS",
+              "dim": "9x9",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  39.081,
+                  39.077,
+                  39.086,
+                  39.066,
+                  39.039
+                ],
+                "median_ms": 39.077,
+                "p95_ms": 39.085,
+                "mean_ms": 39.07,
+                "median_mib_s": 31.828,
+                "p95_mib_s": 31.822,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  504.057,
+                  504.288,
+                  504.142,
+                  504.047,
+                  504.005
+                ],
+                "median_ms": 504.057,
+                "p95_ms": 504.259,
+                "mean_ms": 504.108,
+                "median_mib_s": 31.742,
+                "p95_mib_s": 31.73,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "path3_simt_psi64_warp_scan": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "execution_tier": "none_device_simt",
+      "reason": "No SIMT GPU compiler (hipcc/mxcc/cucc/nvcc) available on PATH",
+      "probed_compilers": {
+        "hipcc": "not_found",
+        "mxcc": "not_found",
+        "cucc": "not_found",
+        "nvcc": "not_found"
+      },
+      "host_cpp_psi64_reference": {
+        "compiler_used": "/usr/bin/g++",
+        "execution_tier": "host_cpu_psi64_twin",
+        "real_c99": {
+          "status": "PASS",
+          "bytes": 1304176,
+          "tiles_16b": 81511,
+          "runs_ms": [
+            5.607,
+            5.614,
+            5.605,
+            5.613,
+            5.615
+          ],
+          "median_ms": 5.613,
+          "p95_ms": 5.615,
+          "mean_ms": 5.611,
+          "median_mib_s": 221.57,
+          "p95_mib_s": 221.51,
+          "verification": {
+            "tiles_verified": 81511,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 9
+          }
+        },
+        "stress_16mib": {
+          "status": "PASS",
+          "bytes": 16777216,
+          "tiles_16b": 1048576,
+          "runs_ms": [
+            72.172,
+            72.126,
+            72.153,
+            72.118,
+            72.105
+          ],
+          "median_ms": 72.126,
+          "p95_ms": 72.168,
+          "mean_ms": 72.135,
+          "median_mib_s": 221.835,
+          "p95_mib_s": 221.704,
+          "verification": {
+            "tiles_verified": 1048576,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 142
+          }
+        }
+      }
+    },
+    "total_probe_wall_sec": 78.423
+  },
+  "ascend_aicore_suite": {
+    "cann_roots_detected": [
+      "/usr/local/Ascend/ascend-toolkit/latest",
+      "/usr/local/Ascend/ascend-toolkit/latest",
+      "/usr/local/Ascend/ascend-toolkit/latest"
+    ],
+    "bisheng_path": "/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin/bisheng",
+    "atc_path": "/usr/local/Ascend/ascend-toolkit/latest/bin/atc",
+    "npu_smi_path": "/usr/local/bin/npu-smi",
+    "bisheng_ascendc_compile": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "returncode": 1,
+      "reason": "bisheng: error: language not recognized: 'asc'\nbisheng: warning: /tmp/xpu_remote_bundle_dr5vckmx/kernels/ascend_aicore_dfa.cpp: 'linker' input unused [-Wunused-command-line-argument]"
+    },
+    "atc_om_compile": {
+      "status": "PASS",
+      "soc_version": "Ascend910",
+      "om_bytes": 224999,
+      "om_sha256": "78fdddc55e16af06db670f4aa4f4f2ef725b8c02804a2a9d6bc506775734c22a"
+    },
+    "ascend_aicore_cpp_functional_twin_real_c99": {
+      "status": "PASS",
+      "execution_tier": "host_cpp17_functional_twin",
+      "compiler": "/usr/bin/g++",
+      "runs_ms": [
+        268.378,
+        268.533,
+        269.661,
+        272.271,
+        266.854
+      ],
+      "median_ms": 268.533,
+      "p95_ms": 271.749,
+      "mean_ms": 269.14,
+      "median_mib_s": 4.632,
+      "p95_mib_s": 4.577,
+      "verification": {
+        "tiles_verified": 81511,
+        "state_errors": 0,
+        "brace_errors": 0,
+        "onehot_invariance_errors": 0,
+        "final_dfa_state": 0,
+        "total_raw_brace_delta": 9
+      }
+    }
+  },
+  "total_wall_sec": 98.845
+}
+run_remote_xpu_bench.py exit_code=0
+=== Completed at 2027-01-02T07:55:36Z ===
+
+============================================================
+[OpenI Teardown Audit] task_id=987940 remaining_active=0 final_phase=STOPPED duration=00:02:20 balance=59.2

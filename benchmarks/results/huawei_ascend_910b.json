@@ -1,0 +1,512 @@
+{
+  "openi_metadata": {
+    "platform": "OpenI Community CloudBrain (openi.pcl.ac.cn)",
+    "task_id": 987980,
+    "vendor": "Huawei",
+    "chip": "Ascend 910B (64GB)",
+    "slug": "huawei_ascend_910b",
+    "compute_source": "NPU",
+    "ai_center": "paratera-shenzhen2-oct",
+    "ai_center_desc": "并行深圳二区",
+    "spec": {
+      "id": 389,
+      "ai_center_code": "paratera-shenzhen2-oct",
+      "acc_cards_num": 1,
+      "acc_card_type": "ASCEND-D910B",
+      "cpu_cores": 24,
+      "mem_gi_b": 192,
+      "gpu_mem_gi_b": 64,
+      "share_mem_gi_b": 0,
+      "compute_source": "NPU",
+      "price_type": 0,
+      "unit_price": 4,
+      "center_price": -1,
+      "source_spec_id": "f2497d54732b45fb8d887e63be1d910b",
+      "has_internet": 2,
+      "enable_visualization": false
+    },
+    "image_name": "qwen38-vllm023-cann91-a2",
+    "image_id": "46063e30316f494ba1136d1bfeecff97",
+    "done_status": "DONE:0",
+    "teardown_verified_zero_active": true,
+    "final_task_state": {
+      "id": 987980,
+      "phase": "STOPPED",
+      "formatted_duration": "00:03:10"
+    },
+    "remaining_point_balance": 59
+  },
+  "schema_version": 1,
+  "runner": "run_remote_xpu_bench.py",
+  "mode": "openi",
+  "embedded_assets_sha256": {
+    "benchmarks/corpora/real_c99_49.pack.zlib": "4bf9431bf8bf21617b76b20b93ab245a185270f14b8a2e1b9446a101bee2d4be",
+    "benchmarks/portable_xpu_probe.py": "097ff07f73155d078becfd589fbac0dc876eb25c750a185e8f16df6669f1c241",
+    "kernels/ascend_aicore_dfa.cpp": "f020b456c1cfba291f91d13f5f40fda8884a9c1fd89564a4032cb7199e21984f",
+    "kernels/tpu_pallas_dfa.py": "ce2b7e162d47b51567dda1b68871a0913a5d0c301cfbca7acc9904971a0bee90",
+    "models/npu_dfa_16.onnx": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354"
+  },
+  "portable_xpu_probe": {
+    "schema_version": 1,
+    "probe": "portable_xpu_probe",
+    "sampled_at_utc": "2027-01-02T08:39:30Z",
+    "protocol": {
+      "warmup_runs": 1,
+      "formal_runs": 5,
+      "metrics": [
+        "median_ms",
+        "p95_ms",
+        "median_mib_s",
+        "state_errors",
+        "brace_errors"
+      ]
+    },
+    "hardware_discovery": {
+      "hostname": "qa0df8d593ec45028cd7501b27937538-task0-0",
+      "os": "Linux",
+      "platform": "Linux-5.15.0-25-generic-aarch64-with-glibc2.35",
+      "machine": "aarch64",
+      "python_version": "3.11.13",
+      "numpy_version": "1.26.4",
+      "cpu_count": 192,
+      "device_nodes": [
+        "/dev/davinci_manager"
+      ],
+      "tpu_env": {},
+      "vendor_smi_probes": {
+        "npu_smi": {
+          "executable": "/usr/local/bin/npu-smi",
+          "returncode": 0,
+          "raw_output": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.2.1                   Version: 25.2.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 1     910B2               | OK            | 103.6       49                0    / 0             |\n| 0                         | 0000:01:00.0  | 0           0    / 0          3421 / 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 1                                                            |\n+===========================+===============+====================================================+"
+        }
+      }
+    },
+    "corpora": {
+      "real_c99": {
+        "source_kind": "real_upstream_49_c99 (zlib 14 + bdwgc 33 + xxHash 1 + hexagon_hvx 1)",
+        "file_count": 49,
+        "lines": 41976,
+        "raw_bytes": 1304170,
+        "groups": {
+          "zlib": 14,
+          "bdwgc": 33,
+          "xxHash": 1,
+          "xpu-cc-kernels": 1
+        },
+        "sha256": "1721131b4e916695b67fb3141762c593a96af0f6b4822e45dde16898aad9042e",
+        "padded_bytes": 1304176,
+        "tiles_16b": 81511,
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 9
+      },
+      "stress_16mib": {
+        "bytes": 16777216,
+        "tiles_16b": 1048576,
+        "sha256": "ddffdc0b13565708b0373f0ed2571786584edbcb506a6551ccc102662baf0262",
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 142
+      }
+    },
+    "path1_onnx_runtime": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "reason": "onnxruntime not installed: No module named 'onnxruntime'"
+    },
+    "path2_pytorch_semiring_gemm": {
+      "status": "PASS",
+      "torch_version": "2.10.0+cpu",
+      "accelerator_device_executed": true,
+      "plugin_probe_notes": [
+        "torch_npu:imported"
+      ],
+      "devices": {
+        "npu:0": {
+          "device_str": "npu:0",
+          "ns": "npu",
+          "vendor_label": "Huawei Ascend CANN (torch_npu)",
+          "device_name": "Ascend910B2",
+          "is_accelerator": true,
+          "configs": {
+            "16x16_float16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  22.394,
+                  22.117,
+                  22.209,
+                  22.249,
+                  22.196
+                ],
+                "median_ms": 22.209,
+                "p95_ms": 22.365,
+                "mean_ms": 22.233,
+                "median_mib_s": 56.002,
+                "p95_mib_s": 55.612,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  274.765,
+                  274.608,
+                  274.563,
+                  274.589,
+                  275.087
+                ],
+                "median_ms": 274.608,
+                "p95_ms": 275.023,
+                "mean_ms": 274.723,
+                "median_mib_s": 58.265,
+                "p95_mib_s": 58.177,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_bfloat16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "bfloat16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  22.299,
+                  22.168,
+                  22.201,
+                  22.178,
+                  22.188
+                ],
+                "median_ms": 22.188,
+                "p95_ms": 22.28,
+                "mean_ms": 22.207,
+                "median_mib_s": 56.055,
+                "p95_mib_s": 55.825,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  275.231,
+                  274.913,
+                  274.96,
+                  275.019,
+                  275.213
+                ],
+                "median_ms": 275.019,
+                "p95_ms": 275.227,
+                "mean_ms": 275.067,
+                "median_mib_s": 58.178,
+                "p95_mib_s": 58.134,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_float32": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float32",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  25.054,
+                  24.861,
+                  24.817,
+                  24.807,
+                  24.836
+                ],
+                "median_ms": 24.836,
+                "p95_ms": 25.015,
+                "mean_ms": 24.875,
+                "median_mib_s": 50.078,
+                "p95_mib_s": 49.72,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  332.426,
+                  332.247,
+                  332.337,
+                  332.333,
+                  332.331
+                ],
+                "median_ms": 332.333,
+                "p95_ms": 332.408,
+                "mean_ms": 332.335,
+                "median_mib_s": 48.145,
+                "p95_mib_s": 48.134,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_int8": {
+              "status": "SKIPPED_OR_UNAVAILABLE",
+              "dim": "16x16",
+              "dtype": "int8",
+              "reason": "Unsupported on npu:0: matmul_implement_npu:../third_party/op-plugin/op_plugin/ops/opapi/MatmulKernelNpuOpApi.cpp:92 NPU function error: call aclnnMatmul failed, error code is 161002\n[ERROR] 2027-01-02-16:39:17 (PID:432, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 432] 2027-01-02-16:39:17.512.002 AclNN_Parameter_Error(EZ1001): Tensor matA not implemented for DT_INT8, should be in dtype support list [DT_FLOAT,DT_FLOAT16,DT_BFLOAT16,].\nTraceBack (most recent call last):\n        Unsupported data types for Cube\n"
+            },
+            "9x9_float16": {
+              "status": "PASS",
+              "dim": "9x9",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  33.766,
+                  33.4,
+                  33.389,
+                  33.405,
+                  33.355
+                ],
+                "median_ms": 33.4,
+                "p95_ms": 33.693,
+                "mean_ms": 33.463,
+                "median_mib_s": 37.239,
+                "p95_mib_s": 36.914,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  430.836,
+                  430.601,
+                  430.563,
+                  430.691,
+                  430.655
+                ],
+                "median_ms": 430.655,
+                "p95_ms": 430.807,
+                "mean_ms": 430.669,
+                "median_mib_s": 37.153,
+                "p95_mib_s": 37.14,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "path3_simt_psi64_warp_scan": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "execution_tier": "none_device_simt",
+      "reason": "No SIMT GPU compiler (hipcc/mxcc/cucc/nvcc) available on PATH",
+      "probed_compilers": {
+        "hipcc": "not_found",
+        "mxcc": "not_found",
+        "cucc": "not_found",
+        "nvcc": "not_found"
+      },
+      "host_cpp_psi64_reference": {
+        "compiler_used": "/usr/bin/g++",
+        "execution_tier": "host_cpu_psi64_twin",
+        "real_c99": {
+          "status": "PASS",
+          "bytes": 1304176,
+          "tiles_16b": 81511,
+          "primary_timing_boundary": "host_ram_cpu_only",
+          "runs_ms": [
+            9.125,
+            9.144,
+            9.088,
+            9.085,
+            9.084
+          ],
+          "median_ms": 9.088,
+          "p95_ms": 9.14,
+          "mean_ms": 9.105,
+          "median_mib_s": 136.851,
+          "p95_mib_s": 136.08,
+          "verification": {
+            "tiles_verified": 81511,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 9
+          }
+        },
+        "stress_16mib": {
+          "status": "PASS",
+          "bytes": 16777216,
+          "tiles_16b": 1048576,
+          "primary_timing_boundary": "host_ram_cpu_only",
+          "runs_ms": [
+            117.641,
+            117.737,
+            117.52,
+            117.662,
+            117.509
+          ],
+          "median_ms": 117.641,
+          "p95_ms": 117.722,
+          "mean_ms": 117.614,
+          "median_mib_s": 136.007,
+          "p95_mib_s": 135.914,
+          "verification": {
+            "tiles_verified": 1048576,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 142
+          }
+        }
+      }
+    },
+    "total_probe_wall_sec": 55.348
+  },
+  "ascend_aicore_suite": {
+    "cann_roots_detected": [
+      "/usr/local/Ascend/cann-9.1.0",
+      "/usr/local/Ascend/cann-9.1.0",
+      "/usr/local/Ascend/ascend-toolkit/latest"
+    ],
+    "bisheng_path": "/usr/local/Ascend/ascend-toolkit/latest/bin/bisheng",
+    "atc_path": "/usr/local/Ascend/ascend-toolkit/latest/bin/atc",
+    "npu_smi_path": "/usr/local/bin/npu-smi",
+    "bisheng_ascendc_compile": {
+      "status": "PASS",
+      "execution_tier": "ascendc_dav_c220_device_object",
+      "object_bytes": 33648,
+      "object_sha256": "5d91e40998463136aeb4da6d05cfd815dd163a948c85f701dc9a8d7adc540680"
+    },
+    "atc_om_compile": {
+      "status": "PASS",
+      "soc_version": "Ascend910B2",
+      "om_bytes": 191383,
+      "om_sha256": "4a88b4e31e7c9d37451a115f69701c4e7fc261c1cad4ceceb6529d69fea97320"
+    },
+    "ascend_aicore_cpp_functional_twin_real_c99": {
+      "status": "PASS",
+      "execution_tier": "host_cpp17_functional_twin",
+      "compiler": "/usr/bin/g++",
+      "runs_ms": [
+        616.566,
+        616.599,
+        618.822,
+        616.864,
+        616.79
+      ],
+      "median_ms": 616.79,
+      "p95_ms": 618.43,
+      "mean_ms": 617.128,
+      "median_mib_s": 2.017,
+      "p95_mib_s": 2.011,
+      "verification": {
+        "tiles_verified": 81511,
+        "state_errors": 0,
+        "brace_errors": 0,
+        "onehot_invariance_errors": 0,
+        "final_dfa_state": 0,
+        "total_raw_brace_delta": 9
+      }
+    }
+  },
+  "total_wall_sec": 108.041,
+  "extra_vendor_plugin_probe": {
+    "torch_br": {
+      "device": "br:0",
+      "probe_ok": false,
+      "reason": "No module named 'torch_br'"
+    },
+    "torch_supa": {
+      "device": "supa:0",
+      "probe_ok": false,
+      "reason": "No module named 'torch_supa'"
+    },
+    "torch_gcu": {
+      "device": "gcu:0",
+      "probe_ok": false,
+      "reason": "No module named 'torch_gcu'"
+    },
+    "torch_mlu": {
+      "device": "mlu:0",
+      "probe_ok": false,
+      "reason": "No module named 'torch_mlu'"
+    }
+  }
+}

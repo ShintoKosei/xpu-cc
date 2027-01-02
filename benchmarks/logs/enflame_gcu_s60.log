@@ -1,0 +1,89 @@
+============================================================
+OpenI Cloud Heterogeneous XPU Benchmark Raw Probe Log
+Vendor: Enflame
+Chip:   S60 (42GB)
+Slug:   enflame_gcu_s60
+UTC:    2027-01-02T08:45:01Z
+============================================================
+--- [1] Host & OS Info ---
+Linux bb4b5a973a064e5485f263ff419b9a6d-task0-0 5.15.0-139-generic #149~20.04.1-Ubuntu SMP Wed Apr 16 08:29:56 UTC 2025 x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+Architecture:                         x86_64
+CPU(s):                               96
+On-line CPU(s) list:                  0-95
+Model name:                           Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz
+Thread(s) per core:                   2
+CPU(s) scaling MHz:                   27%
+NUMA node(s):                         2
+NUMA node0 CPU(s):                    0-23,48-71
+NUMA node1 CPU(s):                    24-47,72-95
+               total        used        free      shared  buff/cache   available
+Mem:           377Gi        15Gi       4.1Gi       409Mi       360Gi       361Gi
+Swap:             0B          0B          0B
+crw-rw-rw- 1 root root 507,  4 Dec 19 12:36 /dev/gcu4
+crw-rw-rw- 1 root root 505, 32 Dec 19 12:36 /dev/gcu4vid0
+crw-rw-rw- 1 root root 505, 33 Dec 19 12:36 /dev/gcu4vid1
+crw-rw-rw- 1 root root 505, 34 Dec 19 12:36 /dev/gcu4vid2
+crw-rw-rw- 1 root root 505, 35 Dec 19 12:36 /dev/gcu4vid3
+crw-rw-rw- 1 root root 505, 36 Dec 19 12:36 /dev/gcu4vid4
+crw-rw-rw- 1 root root 505, 37 Dec 19 12:36 /dev/gcu4vid5
+crw-rw-rw- 1 root root 505, 38 Dec 19 12:36 /dev/gcu4vid6
+crw-rw-rw- 1 root root 505, 39 Dec 19 12:36 /dev/gcu4vid7
+crw-rw-rw- 1 root root 504,  0 Dec 19 12:36 /dev/gcuctl
+--- [2] Vendor Hardware SMI Probe ---
+>>> Running: efsmi (/usr/bin/efsmi)
+-------------------------------------------------------------------------------
+--------------------- Enflame System Management Interface ---------------------
+--------- Enflame Tech, All Rights Reserved. 2024-2026 Copyright (C) ----------
+-------------------------------------------------------------------------------
+                                                                               
++2027-01-02, 16:45:03 CST-----------------------------------------------------+
+| EFSMI: 1.9.2401              Driver Ver: 1.9.2401                           |
++-----------------------------+-------------------+---------------------------+
+| DEV    NAME                 | Boot FW VER       | BUS-ID      ECC           |
+| TEMP   Lpm   Pwr(Usage/Cap) | Mem      GCU Virt | DUsed       SN            |
+|=============================================================================|
+| 0      Enflame S60          | 33.6.5            | 00:57:00.0  Enable        |
+| 44℃    LP1      103W / 300W | 42976MiB  Disable | 0%          A0A3S50510229 |
++-----------------------------+-------------------+---------------------------+
+--- [3] Discovering Best Python (with torch + vendor plugin) ---
+Selected Python: /usr/local/bin/python3
+Python 3.8.20
+--- [4] Python Accelerator & Compiler Discovery ---
+Tool g++ -> /usr/bin/g++
+g++ (Debian 12.2.0-14) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+executable: /usr/local/bin/python3
+  numpy: unavailable (ModuleNotFoundError: No module named 'numpy')
+  onnxruntime: unavailable (ModuleNotFoundError: No module named 'onnxruntime')
+  torch: unavailable (ModuleNotFoundError: No module named 'torch')
+  torch_npu: unavailable (ModuleNotFoundError: No module named 'torch_npu')
+  torch_mlu: unavailable (ModuleNotFoundError: No module named 'torch_mlu')
+  torch_gcu: unavailable (ModuleNotFoundError: No module named 'torch_gcu')
+  torch_supa: unavailable (ModuleNotFoundError: No module named 'torch_supa')
+  torch_br: unavailable (ModuleNotFoundError: No module named 'torch_br')
+  torch probe error: No module named 'torch'
+--- [5] Running Self-Contained Benchmark Suite (1 warmup + 5 formal runs) ---
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "/tmp/code/xpu_bench_payload.py", line 657, in main
+    probe_mod = _load_module_from_path("portable_xpu_probe_embedded", bdir / "benchmarks" / "portable_xpu_probe.py")
+  File "/tmp/code/xpu_bench_payload.py", line 94, in _load_module_from_path
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 843, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/tmp/xpu_remote_bundle_df993jkm/benchmarks/portable_xpu_probe.py", line 41, in <module>
+ModuleNotFoundError: No module named 'numpy'
+run_remote_xpu_bench.py exit_code=1
+extra probe skipped: [Errno 2] No such file or directory: './xpu_bench_result.json'
+=== Completed at 2027-01-02T08:45:03Z ===
+
+============================================================
+[OpenI Teardown Audit] task_id=987988 remaining_active=0 final_phase=STOPPED duration=00:00:28 balance=59

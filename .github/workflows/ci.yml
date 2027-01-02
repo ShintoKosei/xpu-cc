@@ -1,0 +1,62 @@
+name: xpu-cc CI & Formal Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-xpu-cc:
+    name: Lean 4.15 Kernel, Rust Core, 10-Repo ONNX Corpus & Technical Notes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Compile & kernel-check Lean 4.15.0 formal proof library (`formal/`, zero sorry)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          auto-config: false
+          build: true
+          leanchecker: true
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build, clippy, and test xpu-cc Rust crate (-D warnings)
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo build --release --locked
+          cargo test --release --locked
+
+      - name: Run fail-closed ONNX Opset 18, tri-NPU host reference kernels & theorem checks
+        run: |
+          python3 -m pip install --upgrade numpy onnxruntime
+          python3 paper/verify_paper_claims.py
+
+      - name: Run automated 10-repository unmodified upstream C99 ONNX bit-exactness verification
+        run: |
+          python3 paper/verify_upstream_c99_corpora.py --fetch-upstream-10
+
+      - name: Compile 3-page bilingual technical notes with LuaLaTeX (fonts-noto-cjk) & verify 3-page + ASCII CLI flags
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-science texlive-lang-chinese tex-gyre fonts-texgyre fonts-texgyre-math fonts-dejavu-core fonts-dejavu-mono fonts-noto-cjk
+          fc-cache -f
+          (cd paper && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_en.tex && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_en.tex)
+          (cd paper && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_zh.tex && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_zh.tex)
+          pdfinfo paper/xpu_cc_paper_en.pdf | grep -E "^Pages:\s+3$"
+          pdfinfo paper/xpu_cc_paper_zh.pdf | grep -E "^Pages:\s+3$"
+          pdftotext paper/xpu_cc_paper_en.pdf - | grep -F -- "--release"
+          pdftotext paper/xpu_cc_paper_zh.pdf - | grep -F -- "--release"

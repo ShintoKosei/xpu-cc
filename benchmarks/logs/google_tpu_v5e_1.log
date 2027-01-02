@@ -1,0 +1,27 @@
+[2027-01-02T07:20:15Z] Track 2 (Worker-B @reporter): Dedicated Google Colab Cloud TPU v5e-1 Live Allocation Audit
+[2027-01-02T07:20:18Z] Created isolated Colab browser tab targetId=16EBB7AEDE02511F7C6B8B776575DE49 (zero interference with OpenI or user tabs).
+[2027-01-02T07:26:29Z] Opened scratch notebook editor: https://colab.research.google.com/notebook#create=true -> Untitled0.ipynb (authenticated Google One session, email redacted).
+[2027-01-02T07:27:14Z] Opened Runtime -> Change runtime type (代码执行程序 -> 更改运行时类型) MD-DIALOG.
+[2027-01-02T07:27:14Z] Enumerated Colab hardware accelerator radio controls (input[name="accelerator"]):
+  - value=""         aria-label="CPU"       disabled=false
+  - value="GPU,T4"   aria-label="T4 GPU"    disabled=false
+  - value="GPU,H100" aria-label="H100 GPU"  disabled=true  (Colab Pro/Pro+ tier locked)
+  - value="GPU,G4"   aria-label="G4 GPU"    disabled=true  (Colab Pro/Pro+ tier locked)
+  - value="GPU,A100" aria-label="A100 GPU"  disabled=true  (Colab Pro/Pro+ tier locked)
+  - value="GPU,L4"   aria-label="L4 GPU"    disabled=true  (Colab Pro/Pro+ tier locked)
+  - value="TPU,V5E1" aria-label="v5e-1 TPU" disabled=false (selected)
+  - value="TPU,V6E1" aria-label="v6e-1 TPU" disabled=true  (Colab Pro/Pro+ tier locked)
+[2027-01-02T07:28:10Z] Selected value="TPU,V5E1" (v5e-1 TPU), clicked Save (保存), verified notebook metadata:
+  {"accelerator":"TPU","colab":{"machine_shape":"s","gpuType":"V5E1"},"kernelspec":{"name":"python3","display_name":"Python 3"}}
+[2027-01-02T07:28:12Z] Triggered Connect (连接); kernel.state transitioned to "allocating".
+[2027-01-02T07:29:49Z] Switched CDP transport exclusively to single-WebSocket HTTP multiplexer http://127.0.0.1:19222.
+[2027-01-02T07:33:20Z] Backend RPC Attempt #1 completed:
+  POST https://colab.clients6.google.com/$rpc/google.internal.colab.v1.RuntimeService/CreateAssignment -> HTTP 503 (duration=308218 ms)
+[2027-01-02T07:36:20Z] Backend RPC Attempt #2 completed:
+  POST https://colab.clients6.google.com/$rpc/google.internal.colab.v1.RuntimeService/CreateAssignment -> HTTP 503 (duration=180123 ms)
+[2027-01-02T07:36:21Z] Colab UI displayed backend unavailability MD-DIALOG:
+  Dialog text (verbatim): "无法分配后端 无法使用带有 TPU 的后端。要使用不带加速器的运行时吗？ 详情 取消 连接"
+  Details FAQ link: https://research.google.com/colaboratory/faq.html#gpu-availability
+  Dialog buttons: ["取消", "连接"]
+[2027-01-02T07:37:05Z] Clicked "取消" (Cancel) to refuse unaccelerated CPU fallback (strict hardware honesty: no CPU-for-TPU substitution).
+[2027-01-02T07:37:06Z] Closed dedicated Colab tab targetId=16EBB7AEDE02511F7C6B8B776575DE49 via Target.closeTarget and verified target removal (0 leaked tabs, 0 active Colab sessions).

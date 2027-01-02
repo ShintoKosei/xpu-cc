@@ -1,0 +1,588 @@
+============================================================
+OpenI Cloud Heterogeneous XPU Benchmark Raw Probe Log
+Vendor: Hygon
+Chip:   DCU K100_AI (64GB)
+Slug:   hygon_dcu_k100_ai
+UTC:    2027-01-02T08:30:44Z
+============================================================
+[env] sourcing /opt/dtk/env.sh
+[env] sourcing /opt/hyhal/env.sh
+--- [1] Host & OS Info ---
+Linux f423ee3aaed0410caac2d32ef8e95e9d-task0-0 4.18.0-348.7.1.el8_5.x86_64 #1 SMP Wed Dec 22 13:25:12 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+Architecture:                    x86_64
+CPU(s):                          224
+On-line CPU(s) list:             0-223
+Model name:                      Intel(R) Xeon(R) Platinum 8480+
+Thread(s) per core:              2
+NUMA node(s):                    2
+NUMA node0 CPU(s):               0-55,112-167
+NUMA node1 CPU(s):               56-111,168-223
+               total        used        free      shared  buff/cache   available
+Mem:           503Gi       103Gi       145Gi       4.1Gi       254Gi       392Gi
+Swap:             0B          0B          0B
+crw-rw-rw- 1 root  998 234, 0 Jan  2 16:30 /dev/kfd
+
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root       80 Jan  2 16:30 .
+drwxr-xr-x 6 root root      420 Jan  2 16:30 ..
+crw-rw---- 1 root irc  226,   0 Jan  2 16:30 card0
+crw-rw-rw- 1 root  998 226, 128 Jan  2 16:30 renderD128
+--- [2] Vendor Hardware SMI Probe ---
+>>> Running: hy-smi (/opt/hyhal/bin/hy-smi)
+
+================================= System Management Interface ==================================
+================================================================================================
+HCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      HCU%      Mode     
+0       43.0C    119.0W     high     400.0W     0%         0.0%      Normal   
+================================================================================================
+======================================== End of SMI Log ========================================
+
+>>> Running: rocm-smi (/opt/dtk/bin/rocm-smi)
+
+================================= System Management Interface ==================================
+================================================================================================
+HCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      HCU%      Mode     
+0       43.0C    119.0W     high     400.0W     0%         0.0%      Normal   
+================================================================================================
+======================================== End of SMI Log ========================================
+
+--- [3] Discovering Best Python (with torch + vendor plugin) ---
+Selected Python: /usr/local/bin/python3
+Python 3.11.9
+--- [4] Python Accelerator & Compiler Discovery ---
+Tool g++ -> /usr/bin/g++
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+Tool clang++ -> /opt/dtk/llvm/bin/clang++
+clang version 17.0.0 (http://10.4.0.1/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)
+Target: x86_64-unknown-linux-gnu
+Tool hipcc -> /opt/dtk/bin/hipcc
+dcc version: 25.10.0-0
+clang version 17.0.0 (http://10.4.0.1/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)
+executable: /usr/local/bin/python3
+  numpy: 1.25.0
+  onnxruntime: unavailable (ModuleNotFoundError: No module named 'onnxruntime')
+  torch: 2.9.0
+  torch_npu: unavailable (ModuleNotFoundError: No module named 'torch_npu')
+  torch_mlu: unavailable (ModuleNotFoundError: No module named 'torch_mlu')
+  torch_gcu: unavailable (ModuleNotFoundError: No module named 'torch_gcu')
+  torch_supa: unavailable (ModuleNotFoundError: No module named 'torch_supa')
+  torch_br: unavailable (ModuleNotFoundError: No module named 'torch_br')
+  torch.cuda.is_available(): True
+  torch.cuda.get_device_name(0): K100_AI
+  torch.version.cuda: None hip: 6.3.26093
+--- [5] Running Self-Contained Benchmark Suite (1 warmup + 5 formal runs) ---
+{
+  "schema_version": 1,
+  "runner": "run_remote_xpu_bench.py",
+  "mode": "openi",
+  "embedded_assets_sha256": {
+    "benchmarks/corpora/real_c99_49.pack.zlib": "4bf9431bf8bf21617b76b20b93ab245a185270f14b8a2e1b9446a101bee2d4be",
+    "benchmarks/portable_xpu_probe.py": "097ff07f73155d078becfd589fbac0dc876eb25c750a185e8f16df6669f1c241",
+    "kernels/ascend_aicore_dfa.cpp": "f020b456c1cfba291f91d13f5f40fda8884a9c1fd89564a4032cb7199e21984f",
+    "kernels/tpu_pallas_dfa.py": "ce2b7e162d47b51567dda1b68871a0913a5d0c301cfbca7acc9904971a0bee90",
+    "models/npu_dfa_16.onnx": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354"
+  },
+  "portable_xpu_probe": {
+    "schema_version": 1,
+    "probe": "portable_xpu_probe",
+    "sampled_at_utc": "2027-01-02T08:31:42Z",
+    "protocol": {
+      "warmup_runs": 1,
+      "formal_runs": 5,
+      "metrics": [
+        "median_ms",
+        "p95_ms",
+        "median_mib_s",
+        "state_errors",
+        "brace_errors"
+      ]
+    },
+    "hardware_discovery": {
+      "hostname": "f423ee3aaed0410caac2d32ef8e95e9d-task0-0",
+      "os": "Linux",
+      "platform": "Linux-4.18.0-348.7.1.el8_5.x86_64-x86_64-with-glibc2.35",
+      "machine": "x86_64",
+      "python_version": "3.11.9",
+      "numpy_version": "1.25.0",
+      "cpu_count": 224,
+      "device_nodes": [
+        "/dev/kfd"
+      ],
+      "tpu_env": {},
+      "vendor_smi_probes": {
+        "hy_smi": {
+          "executable": "/opt/hyhal/bin/hy-smi",
+          "returncode": 0,
+          "raw_output": "================================= System Management Interface ==================================\n================================================================================================\nHCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      HCU%      Mode     \n0       43.0C    120.0W     high     400.0W     0%         0.0%      Normal   \n================================================================================================\n======================================== End of SMI Log ========================================"
+        },
+        "rocm_smi": {
+          "executable": "/opt/dtk/bin/rocm-smi",
+          "returncode": 0,
+          "raw_output": "================================= System Management Interface ==================================\n================================================================================================\nHCU[0]\t\t: Card Series:\t\t K100_AI\nHCU[0]\t\t: Card Vendor:\t\t Chengdu C-3000 IC Design Co., Ltd.\n================================================================================================\n======================================== End of SMI Log ========================================"
+        }
+      }
+    },
+    "corpora": {
+      "real_c99": {
+        "source_kind": "real_upstream_49_c99 (zlib 14 + bdwgc 33 + xxHash 1 + hexagon_hvx 1)",
+        "file_count": 49,
+        "lines": 41976,
+        "raw_bytes": 1304170,
+        "groups": {
+          "zlib": 14,
+          "bdwgc": 33,
+          "xxHash": 1,
+          "xpu-cc-kernels": 1
+        },
+        "sha256": "1721131b4e916695b67fb3141762c593a96af0f6b4822e45dde16898aad9042e",
+        "padded_bytes": 1304176,
+        "tiles_16b": 81511,
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 9
+      },
+      "stress_16mib": {
+        "bytes": 16777216,
+        "tiles_16b": 1048576,
+        "sha256": "ddffdc0b13565708b0373f0ed2571786584edbcb506a6551ccc102662baf0262",
+        "oracle_final_dfa_state": 0,
+        "oracle_total_raw_brace_delta": 142
+      }
+    },
+    "path1_onnx_runtime": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "reason": "onnxruntime not installed: No module named 'onnxruntime'"
+    },
+    "path2_pytorch_semiring_gemm": {
+      "status": "PASS",
+      "torch_version": "2.9.0",
+      "accelerator_device_executed": true,
+      "plugin_probe_notes": [],
+      "devices": {
+        "cuda:0": {
+          "device_str": "cuda:0",
+          "ns": "cuda",
+          "vendor_label": "ROCm / Hygon DTK HIP (6.3.26093)",
+          "device_name": "K100_AI",
+          "is_accelerator": true,
+          "configs": {
+            "16x16_float16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  10.429,
+                  9.521,
+                  9.539,
+                  12.163,
+                  9.526
+                ],
+                "median_ms": 9.539,
+                "p95_ms": 11.816,
+                "mean_ms": 10.236,
+                "median_mib_s": 130.388,
+                "p95_mib_s": 105.258,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  122.421,
+                  122.27,
+                  122.295,
+                  124.723,
+                  122.239
+                ],
+                "median_ms": 122.295,
+                "p95_ms": 124.262,
+                "mean_ms": 122.79,
+                "median_mib_s": 130.831,
+                "p95_mib_s": 128.76,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_bfloat16": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "bfloat16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  9.617,
+                  9.535,
+                  9.531,
+                  9.526,
+                  9.528
+                ],
+                "median_ms": 9.531,
+                "p95_ms": 9.6,
+                "mean_ms": 9.547,
+                "median_mib_s": 130.494,
+                "p95_mib_s": 129.554,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  122.439,
+                  122.24,
+                  122.23,
+                  122.244,
+                  122.262
+                ],
+                "median_ms": 122.244,
+                "p95_ms": 122.403,
+                "mean_ms": 122.283,
+                "median_mib_s": 130.886,
+                "p95_mib_s": 130.715,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_float32": {
+              "status": "PASS",
+              "dim": "16x16",
+              "dtype": "float32",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  11.471,
+                  11.322,
+                  11.322,
+                  11.327,
+                  11.331
+                ],
+                "median_ms": 11.327,
+                "p95_ms": 11.443,
+                "mean_ms": 11.355,
+                "median_mib_s": 109.806,
+                "p95_mib_s": 108.692,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  145.529,
+                  145.365,
+                  145.409,
+                  145.366,
+                  145.365
+                ],
+                "median_ms": 145.366,
+                "p95_ms": 145.505,
+                "mean_ms": 145.407,
+                "median_mib_s": 110.067,
+                "p95_mib_s": 109.962,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            },
+            "16x16_int8": {
+              "status": "SKIPPED_OR_UNAVAILABLE",
+              "dim": "16x16",
+              "dtype": "int8",
+              "reason": "Unsupported on cuda:0: \"baddbmm_cuda\" not implemented for 'Char'"
+            },
+            "9x9_float16": {
+              "status": "PASS",
+              "dim": "9x9",
+              "dtype": "float16",
+              "real_c99": {
+                "status": "PASS",
+                "bytes": 1304176,
+                "tiles_16b": 81511,
+                "batch_tiles": 81511,
+                "batches_per_run": 1,
+                "runs_ms": [
+                  5.903,
+                  5.808,
+                  5.853,
+                  8.665,
+                  5.77
+                ],
+                "median_ms": 5.853,
+                "p95_ms": 8.113,
+                "mean_ms": 6.4,
+                "median_mib_s": 212.485,
+                "p95_mib_s": 153.309,
+                "verification": {
+                  "tiles_verified": 81511,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 9
+                }
+              },
+              "stress_16mib": {
+                "status": "PASS",
+                "bytes": 16777216,
+                "tiles_16b": 1048576,
+                "batch_tiles": 65536,
+                "batches_per_run": 16,
+                "runs_ms": [
+                  74.224,
+                  74.008,
+                  74.029,
+                  74.004,
+                  74.0
+                ],
+                "median_ms": 74.008,
+                "p95_ms": 74.185,
+                "mean_ms": 74.053,
+                "median_mib_s": 216.193,
+                "p95_mib_s": 215.676,
+                "verification": {
+                  "tiles_verified": 1048576,
+                  "state_errors": 0,
+                  "brace_errors": 0,
+                  "onehot_invariance_errors": 0,
+                  "final_dfa_state": 0,
+                  "total_raw_brace_delta": 142
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "path3_simt_psi64_warp_scan": {
+      "status": "PASS",
+      "execution_tier": "device_simt_gpu",
+      "compiler_used": "/opt/dtk/bin/hipcc",
+      "backend_kind": "hip",
+      "probed_compilers": {},
+      "real_c99": {
+        "status": "PASS",
+        "bytes": 1304176,
+        "tiles_16b": 81511,
+        "primary_timing_boundary": "hbm_resident_kernel_only",
+        "runs_ms": [
+          0.044,
+          0.043,
+          0.043,
+          0.102,
+          0.099
+        ],
+        "median_ms": 0.044,
+        "p95_ms": 0.102,
+        "mean_ms": 0.067,
+        "median_mib_s": 27949.644,
+        "p95_mib_s": 12210.477,
+        "hbm_resident_kernel_only": {
+          "timing_boundary": "kernel_launch_plus_device_sync_hbm_resident",
+          "runs_ms": [
+            0.044,
+            0.043,
+            0.043,
+            0.102,
+            0.099
+          ],
+          "median_ms": 0.044,
+          "p95_ms": 0.102,
+          "mean_ms": 0.067,
+          "median_mib_s": 27949.644,
+          "p95_mib_s": 12210.477
+        },
+        "e2e_pcie_h2d_kernel_d2h": {
+          "timing_boundary": "pcie_h2d_plus_kernel_plus_pcie_d2h_plus_device_sync",
+          "runs_ms": [
+            0.42,
+            0.409,
+            0.405,
+            0.407,
+            0.402
+          ],
+          "median_ms": 0.407,
+          "p95_ms": 0.418,
+          "mean_ms": 0.408,
+          "median_mib_s": 3058.926,
+          "p95_mib_s": 2977.637
+        },
+        "verification": {
+          "tiles_verified": 81511,
+          "state_errors": 0,
+          "brace_errors": 0,
+          "final_dfa_state": 0,
+          "total_raw_brace_delta": 9
+        }
+      },
+      "stress_16mib": {
+        "status": "PASS",
+        "bytes": 16777216,
+        "tiles_16b": 1048576,
+        "primary_timing_boundary": "hbm_resident_kernel_only",
+        "runs_ms": [
+          0.387,
+          0.389,
+          0.38,
+          0.381,
+          0.379
+        ],
+        "median_ms": 0.381,
+        "p95_ms": 0.388,
+        "mean_ms": 0.383,
+        "median_mib_s": 42049.934,
+        "p95_mib_s": 41215.868,
+        "hbm_resident_kernel_only": {
+          "timing_boundary": "kernel_launch_plus_device_sync_hbm_resident",
+          "runs_ms": [
+            0.387,
+            0.389,
+            0.38,
+            0.381,
+            0.379
+          ],
+          "median_ms": 0.381,
+          "p95_ms": 0.388,
+          "mean_ms": 0.383,
+          "median_mib_s": 42049.934,
+          "p95_mib_s": 41215.868
+        },
+        "e2e_pcie_h2d_kernel_d2h": {
+          "timing_boundary": "pcie_h2d_plus_kernel_plus_pcie_d2h_plus_device_sync",
+          "runs_ms": [
+            3.826,
+            3.518,
+            3.506,
+            3.507,
+            3.49
+          ],
+          "median_ms": 3.507,
+          "p95_ms": 3.765,
+          "mean_ms": 3.57,
+          "median_mib_s": 4561.654,
+          "p95_mib_s": 4250.165
+        },
+        "verification": {
+          "tiles_verified": 1048576,
+          "state_errors": 0,
+          "brace_errors": 0,
+          "final_dfa_state": 0,
+          "total_raw_brace_delta": 142
+        }
+      }
+    },
+    "total_probe_wall_sec": 32.824
+  },
+  "ascend_aicore_suite": {
+    "cann_roots_detected": [],
+    "bisheng_path": null,
+    "atc_path": null,
+    "npu_smi_path": null,
+    "bisheng_ascendc_compile": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "reason": "CANN `bisheng` compiler not found on PATH or /usr/local/Ascend"
+    },
+    "atc_om_compile": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "reason": "CANN `atc` or `npu-smi` not present in current container"
+    },
+    "ascend_aicore_cpp_functional_twin_real_c99": {
+      "status": "PASS",
+      "execution_tier": "host_cpp17_functional_twin",
+      "compiler": "/usr/bin/g++",
+      "runs_ms": [
+        858.053,
+        857.654,
+        858.434,
+        858.729,
+        858.792
+      ],
+      "median_ms": 858.434,
+      "p95_ms": 858.779,
+      "mean_ms": 858.332,
+      "median_mib_s": 1.449,
+      "p95_mib_s": 1.448,
+      "verification": {
+        "tiles_verified": 81511,
+        "state_errors": 0,
+        "brace_errors": 0,
+        "onehot_invariance_errors": 0,
+        "final_dfa_state": 0,
+        "total_raw_brace_delta": 9
+      }
+    }
+  },
+  "total_wall_sec": 40.37
+}
+run_remote_xpu_bench.py exit_code=0
+=== Completed at 2027-01-02T08:31:54Z ===
+
+============================================================
+[OpenI Teardown Audit] task_id=987978 remaining_active=0 final_phase=STOPPED duration=00:01:30 balance=59

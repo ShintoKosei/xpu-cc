@@ -1,0 +1,413 @@
+{
+  "schema": "xpu_cc_real_c99_49_manifest_v1",
+  "source_kind": "real_upstream_49_c99 (zlib 14 + bdwgc 33 + xxHash 1 + hexagon_hvx 1)",
+  "file_count": 49,
+  "total_lines": 41976,
+  "raw_bytes": 1304170,
+  "padded_bytes": 1304176,
+  "tiles_16b": 81511,
+  "sha256": "1721131b4e916695b67fb3141762c593a96af0f6b4822e45dde16898aad9042e",
+  "stress_16mib_bytes": 16777216,
+  "stress_16mib_tiles_16b": 1048576,
+  "stress_16mib_sha256": "ddffdc0b13565708b0373f0ed2571786584edbcb506a6551ccc102662baf0262",
+  "groups": {
+    "zlib": 14,
+    "bdwgc": 33,
+    "xxHash": 1,
+    "xpu-cc-kernels": 1
+  },
+  "files": [
+    {
+      "index": 0,
+      "path": "zlib/adler32.c",
+      "offset": 0,
+      "bytes": 32458,
+      "lines": 945,
+      "sha256": "9631a6eedd4eae022be966ecd650f9ce24be4c77c91066e55fce583991048d18"
+    },
+    {
+      "index": 1,
+      "path": "zlib/compress.c",
+      "offset": 32458,
+      "bytes": 3645,
+      "lines": 99,
+      "sha256": "5366b48da2beadd0bde7f476ed3b0adcf31a3b7f8ad6b616b32d5212cdca0980"
+    },
+    {
+      "index": 2,
+      "path": "zlib/crc32.c",
+      "offset": 36103,
+      "bytes": 99553,
+      "lines": 2945,
+      "sha256": "826f32a3a3c85e4f656cfa74bb28fd558439856dda41ccad1b7a6f2c9296f164"
+    },
+    {
+      "index": 3,
+      "path": "zlib/deflate.c",
+      "offset": 135656,
+      "bytes": 84529,
+      "lines": 2221,
+      "sha256": "463ff3cda298a69168a92ae32395edba181a1cd86c06fa00a498e85b72076877"
+    },
+    {
+      "index": 4,
+      "path": "zlib/gzclose.c",
+      "offset": 220185,
+      "bytes": 668,
+      "lines": 23,
+      "sha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40"
+    },
+    {
+      "index": 5,
+      "path": "zlib/gzlib.c",
+      "offset": 220853,
+      "bytes": 17598,
+      "lines": 609,
+      "sha256": "3ed01fe88f649045aa5a4ab7fb84e77e2ea9475dd7411c85cc095c9d6f17c17c"
+    },
+    {
+      "index": 6,
+      "path": "zlib/gzread.c",
+      "offset": 238451,
+      "bytes": 25625,
+      "lines": 727,
+      "sha256": "9426fdc3394beba82df4375a22a2999ac37dfad1c6f20f590f8e9b9c61468c65"
+    },
+    {
+      "index": 7,
+      "path": "zlib/gzwrite.c",
+      "offset": 264076,
+      "bytes": 23913,
+      "lines": 735,
+      "sha256": "e57621b7fffbc1909401acad13bef42adb5debee24a4c356a246f6b480e2db02"
+    },
+    {
+      "index": 8,
+      "path": "zlib/infback.c",
+      "offset": 287989,
+      "bytes": 20843,
+      "lines": 577,
+      "sha256": "191c94f633ed9a3e147184c62adccc455639a0c53b0c948f48fa6b97cb9b81bf"
+    },
+    {
+      "index": 9,
+      "path": "zlib/inffast.c",
+      "offset": 308832,
+      "bytes": 34632,
+      "lines": 841,
+      "sha256": "d480101f3d26cfffb28af565109ece43c94ead5269ef9bc764763d199363843b"
+    },
+    {
+      "index": 10,
+      "path": "zlib/inflate.c",
+      "offset": 343464,
+      "bytes": 52882,
+      "lines": 1440,
+      "sha256": "0b468bde122398a3543d069f1cbce647c4c4e62e7b0d4273b42afd68c07ae020"
+    },
+    {
+      "index": 11,
+      "path": "zlib/inftrees.c",
+      "offset": 396346,
+      "bytes": 16682,
+      "lines": 424,
+      "sha256": "9cf4b4e0cedfb8322031f7873f894f8effe007cd58e0dac59ed2686c386c75ac"
+    },
+    {
+      "index": 12,
+      "path": "zlib/trees.c",
+      "offset": 413028,
+      "bytes": 41049,
+      "lines": 1120,
+      "sha256": "5a53b3cdf09d58a6f6364d990071a1c6ccd1c3db95be56645c5ba6f582680b2d"
+    },
+    {
+      "index": 13,
+      "path": "zlib/uncompr.c",
+      "offset": 454077,
+      "bytes": 3719,
+      "lines": 101,
+      "sha256": "169973717526c615531592fb8b6f896eb60df731c2132bb8615f504479a35538"
+    },
+    {
+      "index": 14,
+      "path": "bdwgc/allchblk.c",
+      "offset": 457796,
+      "bytes": 40542,
+      "lines": 1355,
+      "sha256": "11877eef68284c7385bbda2f3dade1599ee0673469dd11fd73a7cc75146ab041"
+    },
+    {
+      "index": 15,
+      "path": "bdwgc/alloc.c",
+      "offset": 498338,
+      "bytes": 59339,
+      "lines": 2116,
+      "sha256": "71f85f88e0580938759d60fbb631c8edf2dd01aef11e79f1f5df7ef7f8947962"
+    },
+    {
+      "index": 16,
+      "path": "bdwgc/backgraph.c",
+      "offset": 557677,
+      "bytes": 17419,
+      "lines": 603,
+      "sha256": "e27c941b76ddb7aeb3a1533338aa17e7365f0ec4b7f7f9d0e102535774351b0b"
+    },
+    {
+      "index": 17,
+      "path": "bdwgc/blacklst.c",
+      "offset": 575096,
+      "bytes": 8687,
+      "lines": 293,
+      "sha256": "de06ef52a6c8105daa68d97f251f8bed538384dd1f6180ad1c2b250366be4351"
+    },
+    {
+      "index": 18,
+      "path": "bdwgc/checksums.c",
+      "offset": 583783,
+      "bytes": 4566,
+      "lines": 184,
+      "sha256": "8ac60ff7f3c71f1eb6bf60d6152a789be7ed782513c443645185287ac5ae7ce0"
+    },
+    {
+      "index": 19,
+      "path": "bdwgc/cord/cordbscs.c",
+      "offset": 588349,
+      "bytes": 25768,
+      "lines": 1047,
+      "sha256": "4df863e1dd2a42b2aeec40c0afa0156b3c8bd22d6caf90c657af52496e11404e"
+    },
+    {
+      "index": 20,
+      "path": "bdwgc/cord/cordprnt.c",
+      "offset": 614117,
+      "bytes": 12521,
+      "lines": 483,
+      "sha256": "f6379bce60cbc00f88e8ea720abd338467b423c37d6394c709ae4d8f74fe9a1e"
+    },
+    {
+      "index": 21,
+      "path": "bdwgc/cord/cordxtra.c",
+      "offset": 626638,
+      "bytes": 16953,
+      "lines": 710,
+      "sha256": "386b924e5c6db5bd1716f7f94d0b86980c2bf88e92a010259aceccb1deef553f"
+    },
+    {
+      "index": 22,
+      "path": "bdwgc/darwin_stop_world.c",
+      "offset": 643591,
+      "bytes": 23562,
+      "lines": 766,
+      "sha256": "806fc988230ae95b6e78a6bfee508f5d45642efe3592d08ccf0a03e94d3454a0"
+    },
+    {
+      "index": 23,
+      "path": "bdwgc/dbg_mlc.c",
+      "offset": 667153,
+      "bytes": 35613,
+      "lines": 1316,
+      "sha256": "6ebd986974fc0dc88b736d97788e8c8ef761c00645c817d4da4e9271fa4a4ba1"
+    },
+    {
+      "index": 24,
+      "path": "bdwgc/dyn_load.c",
+      "offset": 702766,
+      "bytes": 49269,
+      "lines": 1632,
+      "sha256": "3f94bcbe7d1466ca611991f0af9c3250a036865d9db31b0f9d7caec6672890f9"
+    },
+    {
+      "index": 25,
+      "path": "bdwgc/extra/msvc_dbg.c",
+      "offset": 752035,
+      "bytes": 12046,
+      "lines": 414,
+      "sha256": "dc8d407abc49b7b9269715bf033c8df894efdad3781d8d21477539857a2ab2d4"
+    },
+    {
+      "index": 26,
+      "path": "bdwgc/finalize.c",
+      "offset": 764081,
+      "bytes": 45697,
+      "lines": 1546,
+      "sha256": "5712119ccdb99c3682c2d734a2762ad7578ec1d9928514358752a21d84e076cd"
+    },
+    {
+      "index": 27,
+      "path": "bdwgc/fnlz_mlc.c",
+      "offset": 809778,
+      "bytes": 4890,
+      "lines": 154,
+      "sha256": "a29f314f0ce79caf08f269b7da8ebbd05ed64a0a25ed4a6c2632776bf99e81da"
+    },
+    {
+      "index": 28,
+      "path": "bdwgc/gc_dlopen.c",
+      "offset": 814668,
+      "bytes": 3370,
+      "lines": 100,
+      "sha256": "e40982e4963740d508ea5be8e457f39633033e5790ffa964206ea0a2de167487"
+    },
+    {
+      "index": 29,
+      "path": "bdwgc/gcj_mlc.c",
+      "offset": 818038,
+      "bytes": 6319,
+      "lines": 199,
+      "sha256": "86efe4fb69ca5a0d0b9d57d3847d7a4599fb3f4934f4be446f592d908306eec0"
+    },
+    {
+      "index": 30,
+      "path": "bdwgc/headers.c",
+      "offset": 824357,
+      "bytes": 12280,
+      "lines": 487,
+      "sha256": "a8dab29b32b12e8c15af1c8ba82c5b262f28b7e5cc7ffcd938938cd348f89427"
+    },
+    {
+      "index": 31,
+      "path": "bdwgc/mach_dep.c",
+      "offset": 836637,
+      "bytes": 6033,
+      "lines": 191,
+      "sha256": "8d29bf1eb7217dc34dcee1d9324a484043df2896305fd799b9109c0ab89d461a"
+    },
+    {
+      "index": 32,
+      "path": "bdwgc/malloc.c",
+      "offset": 842670,
+      "bytes": 24718,
+      "lines": 880,
+      "sha256": "963b388d5542dc56a68e96091240a9184c3038807160c4637e4924f4643f5432"
+    },
+    {
+      "index": 33,
+      "path": "bdwgc/mallocx.c",
+      "offset": 867388,
+      "bytes": 18242,
+      "lines": 690,
+      "sha256": "2006901adadf5d4efc149ac74d91a545ded20e1d36b59a18266a235795ec07f4"
+    },
+    {
+      "index": 34,
+      "path": "bdwgc/mark.c",
+      "offset": 885630,
+      "bytes": 76630,
+      "lines": 2501,
+      "sha256": "8b297527cd6dc5b98b929c9c216ffe2e35cd4dc3a3b03738eb112acd337a3215"
+    },
+    {
+      "index": 35,
+      "path": "bdwgc/mark_rts.c",
+      "offset": 962260,
+      "bytes": 30000,
+      "lines": 1064,
+      "sha256": "86f120ab6756a271916a412846b89daf3698b596c5f6c941c79bd112fe992b34"
+    },
+    {
+      "index": 36,
+      "path": "bdwgc/new_hblk.c",
+      "offset": 992260,
+      "bytes": 6978,
+      "lines": 270,
+      "sha256": "7a025652426b24b61ab95dfc56da000324e1a0e19cadb177946c3f1da33c89a9"
+    },
+    {
+      "index": 37,
+      "path": "bdwgc/pthread_start.c",
+      "offset": 999238,
+      "bytes": 3113,
+      "lines": 82,
+      "sha256": "cc79aa26be0ca6bd60920531b403e75288879dfa10c894e45e49ac4131460386"
+    },
+    {
+      "index": 38,
+      "path": "bdwgc/pthread_stop_world.c",
+      "offset": 1002351,
+      "bytes": 47780,
+      "lines": 1558,
+      "sha256": "fcb7d5b9e24d0b3c66525d1572fa3ad82a8a0ed82a831ef2d0e64f4f90ce727b"
+    },
+    {
+      "index": 39,
+      "path": "bdwgc/pthread_support.c",
+      "offset": 1050131,
+      "bytes": 101518,
+      "lines": 3502,
+      "sha256": "a36e69262ca2f00636e913c5fa315ed5d5f37d8d912ba62f0161862c93b29adb"
+    },
+    {
+      "index": 40,
+      "path": "bdwgc/ptr_chck.c",
+      "offset": 1151649,
+      "bytes": 9085,
+      "lines": 347,
+      "sha256": "ee43b78674a641b00cd1a904dc09373ea220e34a0d4ac75038139cb3f976a337"
+    },
+    {
+      "index": 41,
+      "path": "bdwgc/reclaim.c",
+      "offset": 1160734,
+      "bytes": 29745,
+      "lines": 1111,
+      "sha256": "0ac4a1ea5ee855ee499c84d7a16a06a81d03a1f937c5f10cdf500b6f43850dbe"
+    },
+    {
+      "index": 42,
+      "path": "bdwgc/specific.c",
+      "offset": 1190479,
+      "bytes": 7063,
+      "lines": 244,
+      "sha256": "73cbbbefc6ce946b3055ddab7dc2bad7f05dafb4e556ef7f7419c4469dfe95cd"
+    },
+    {
+      "index": 43,
+      "path": "bdwgc/tools/if_mach.c",
+      "offset": 1197542,
+      "bytes": 1117,
+      "lines": 46,
+      "sha256": "75708e298f6095c7b26f4c5835466d5c2dfa2172aacfc547c09ed1a137862223"
+    },
+    {
+      "index": 44,
+      "path": "bdwgc/tools/setjmp_t.c",
+      "offset": 1198659,
+      "bytes": 5483,
+      "lines": 193,
+      "sha256": "8819f581aef50d10eb14d8eaed02cdfb2dcb869c1ac7d55c3faa747398df8af4"
+    },
+    {
+      "index": 45,
+      "path": "bdwgc/typd_mlc.c",
+      "offset": 1204142,
+      "bytes": 23446,
+      "lines": 749,
+      "sha256": "253a1492a2474d7e32ef5b457723a5e6eff39339fadb169dd5827024464f9d60"
+    },
+    {
+      "index": 46,
+      "path": "bdwgc/win32_threads.c",
+      "offset": 1227588,
+      "bytes": 71280,
+      "lines": 2228,
+      "sha256": "c73fafa39e3eed089f018cc50f8e1d718f8e4d7107421846baaad2327785f83b"
+    },
+    {
+      "index": 47,
+      "path": "xxHash/xxhash.c",
+      "offset": 1298868,
+      "bytes": 1855,
+      "lines": 42,
+      "sha256": "5c3591fe6e6c86a619eb26760e9520e37a6fd5152882ab5ad93f912e2a855966"
+    },
+    {
+      "index": 48,
+      "path": "kernels/hexagon_hvx_vlut32.c",
+      "offset": 1300723,
+      "bytes": 3447,
+      "lines": 66,
+      "sha256": "b166a640b81f73175f2cd07a29c414730ffe00bc282f1a180bf8776235145a02"
+    }
+  ]
+}

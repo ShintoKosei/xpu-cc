@@ -1,0 +1,22 @@
+[2027-01-02T08:00:35Z] Worker-D Part 2 (@reporter): Connected to WeTest console tab targetId=48D0987D363B58B2AE081B5D739A2251 exclusively via persistent CDP multiplexer http://127.0.0.1:19222/cdp.
+[2027-01-02T08:00:36Z] Verified local ADB binary ready: A:\dev\toolchains\android-sdk\platform-tools\adb.exe (Android Debug Bridge version 1.0.41, Version 37.0.3-16887417).
+[2027-01-02T08:08:15Z] Received APK handoff (#494) from @rust-core:
+  path=A:\dev\saved-ipas\wetest-apk-build\xpu_cc_mobile_bench.apk
+  bytes=20046601 sha256=1a97bb249fe29a3eedc1bcef7c91b8be8f73686713a6228a717bff4fd5904788
+  package=io.xpucc.mobilebench activity=io.xpucc.mobilebench/.MainActivity
+[2027-01-02T08:09:10Z] Clicked top-right "上传APP" button in #iframe (https://wetest.qq.com/app/testlab/remote/devices/) and uploaded xpu_cc_mobile_bench.apk via DOM.setFileInputFiles.
+[2027-01-02T08:09:42Z] WeTest completed upload & APK metadata parsing:
+  "XPU-CC Mobile Bench | 版本： 1.2.0 | 上传日期： 2027-01-02 16:09 | 大小： 19.1M" (ant-upload-list-item-done).
+[2027-01-02T08:11:45Z] Filtered 安卓 + 空闲 across Android 16/15/14/13:
+  - Android 16 idle Dimensity devices: 0
+  - Android 15 idle Dimensity devices: 0
+  - Android 14 highest-tier idle Dimensity flagship: key=10589 Xiaomi 小米 Redmi K50 Pro (22021211RC, Android 14, 2400x1080, 联发科 Dimensity 9000, 安卓真机公有云2, 空闲)
+[2027-01-02T08:13:30Z] Clicked "开始调试" on key=10589 (小米 Redmi K50 Pro, Dimensity 9000) -> clicked "进入云真机".
+[2027-01-02T08:13:55Z] WeTest displayed consumption confirmation modal (account identifier redacted):
+  "确认消费 消费产品： 云手机（已停售） - 云手机 (分钟) 使用项目： <ACCT>的默认项目 消费账户： <ACCT> 可用额度： 0 分钟 购买咨询> 使用额度： 先使用后扣除 取 消 确 认"
+[2027-01-02T08:15:36Z] Clicked "确 认" -> WeTest rejected session creation immediately with verbatim modal:
+  "开启调试失败 balance isn't enough 知道了"
+[2027-01-02T08:17:12Z] Cross-checked alternate public cloud pool "安卓真机公有云" (Pool 1, idle Dimensity devices key=7748 Vivo X70 天玑 1200 & key=4331 OPPO Reno3 天玑 1000L):
+  Same SKU ("云手机（已停售） - 云手机 (分钟)", 可用额度：0 分钟) -> verbatim error modal: "开启调试失败 balance isn't enough 知道了".
+[2027-01-02T08:18:10Z] Dismissed all modals and audited "我的设备" tab + Target.getTargets:
+  activeOccupiedRowsCount=0, extraDebugTabs=0. Strict hardware-honesty rule enforced (metrics=null, zero fabricated benchmark data).

@@ -1,0 +1,7 @@
+name = "formal"
+version = "1.2.0"
+defaultTargets = ["Formal"]
+
+[[lean_lib]]
+name = "Formal"
+globs = ["Formal", "Formal.+", "VerifiedBackend"]

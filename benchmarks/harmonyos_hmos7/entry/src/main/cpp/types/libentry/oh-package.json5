@@ -1,0 +1,6 @@
+{
+  "name": "libentry.so",
+  "types": "./index.d.ts",
+  "version": "1.2.0",
+  "description": "Type declarations for XPU-CC HarmonyOS API 12+ / HMOS 7 Native C++ N-API Benchmark"
+}

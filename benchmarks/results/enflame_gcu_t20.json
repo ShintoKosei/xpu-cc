@@ -1,0 +1,44 @@
+{
+  "openi_metadata": {
+    "platform": "OpenI Community CloudBrain (openi.pcl.ac.cn)",
+    "task_id": 987963,
+    "vendor": "Enflame",
+    "chip": "ENFLAME-T20 (32GB)",
+    "slug": "enflame_gcu_t20",
+    "compute_source": "GCU",
+    "ai_center": "openi-mlu",
+    "ai_center_desc": "启智混合智算集群",
+    "spec": {
+      "id": 229,
+      "ai_center_code": "openi-mlu",
+      "acc_cards_num": 1,
+      "acc_card_type": "ENFLAME-T20",
+      "cpu_cores": 8,
+      "mem_gi_b": 30,
+      "gpu_mem_gi_b": 32,
+      "share_mem_gi_b": 0,
+      "compute_source": "GCU",
+      "price_type": 0,
+      "unit_price": 1,
+      "center_price": -1,
+      "source_spec_id": "2335fd49ec1e47d49402bf709921e513",
+      "has_internet": 2,
+      "enable_visualization": false
+    },
+    "image_name": "enflame-t20",
+    "image_id": "13646ee29cd19cb89bf6966f8e4ce004",
+    "done_status": null,
+    "teardown_verified_zero_active": true,
+    "final_task_state": {
+      "id": 987963,
+      "phase": "STOPPED",
+      "formatted_duration": "00:07:21"
+    },
+    "remaining_point_balance": 59.1
+  },
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "reason": "SKIPPED_OR_UNAVAILABLE: Physical Enflame T20 hardware verified via efsmi, but OpenI's recommended image (enflame-t20) ships legacy PyTorch 1.10.0 / torch_gcu 1.10.0 (which lacks the torch.gcu.is_available() device namespace) and onnxruntime 1.9.0 (which lacks ONNX Opset 18 support), causing CPU FP16/BF16 fallback terminated at the 7-minute single-card budget guard.",
+  "verified_physical_hardware_smi": true,
+  "smi_tool": "/usr/bin/efsmi (EFSMI V1.21.0)",
+  "detected_device": "Enflame T20 (32 GiB HBM, Driver 2.4.136, FW 10.19.3, /dev/gcu5, torch_gcu 1.10.0-2.4.136)"
+}

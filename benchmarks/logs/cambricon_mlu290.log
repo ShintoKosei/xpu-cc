@@ -1,0 +1,72 @@
+============================================================
+OpenI Cloud Heterogeneous XPU Benchmark Raw Probe Log
+Vendor: Cambricon
+Chip:   MLU290 (32GB)
+Slug:   cambricon_mlu290
+UTC:    2027-01-02T08:46:14Z
+============================================================
+--- [1] Host & OS Info ---
+Linux w3734edbffb1446f8fdfd963e1dd833b-task0-0 4.15.0-112-generic #113-Ubuntu SMP Thu Jul 9 23:41:39 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+NAME="Ubuntu"
+VERSION="20.04.3 LTS (Focal Fossa)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 20.04.3 LTS"
+VERSION_ID="20.04"
+Architecture:                    x86_64
+CPU(s):                          96
+On-line CPU(s) list:             0-95
+Thread(s) per core:              2
+NUMA node(s):                    2
+Model name:                      Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz
+crw-rw-rw- 1 root root 238, 0 Jan  2 16:46 /dev/cambricon_ctl
+crw-rw-rw- 1 root root 237, 0 Jan  2 16:46 /dev/cambricon_dev0
+--- [2] Vendor Hardware SMI Probe ---
+>>> Running: cnmon info (/usr/bin/cnmon)
+================CNMON v4.20.16================
+Card 0
+    Product Name                   : MLU290-M5
+    Firmware                       : v1.0.1
+    Driver                         : v4.20.16
+    Utilization                    :
+        MLU Average                : 0 %
+        idle                       : 64
+        busy                       : 0
+    Temperature                    :
+        Board                      : 31 C
+        Chip                       : 31 C
+    Frequency                      :
+        IPU                        : 1000 MHz
+    Physical Memory Usage          :
+        Total                      : 32768 MiB
+        Used                       : 1372 MiB
+        Free                       : 31396 MiB
+    DDR Data Widths                : 4096 Bit
+    DDR BandWidth                  : 1024000 MB/s
+    DDR Transfer Rate              : 2400 Mbps
+    Power                          :
+        Usage                      : 55 W
+        Cap                        : 350 W
+    PCI                            :
+        Vendor ID                  : 0xcabc
+        Device ID                  : 0x290
+        Max Speed                  : 16 GT/s
+        Max Width                  : x16
+--- [3] Discovering Best Python (with torch + vendor plugin) ---
+Selected Python: /torch/venv3/pytorch/bin/python3
+Python 3.6.12
+--- [4] Python Accelerator & Compiler Discovery ---
+Tool g++ -> /usr/bin/g++
+g++ (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0
+executable: /torch/venv3/pytorch/bin/python3
+  numpy: 1.19.5
+  onnxruntime: unavailable (ModuleNotFoundError: No module named 'onnxruntime')
+  torch: 1.6.0a0+ab70945
+  torch_mlu: 1.6.0-torch1.6
+  torch.cuda.is_available(): False
+  torch.mlu.is_available(): True (MLU290)
+--- [5] Outcome ---
+Task 987993: Legacy Python 3.6.12 / PyTorch 1.6.0a0 environment lacks Python >=3.7 future-annotations and onnxruntime.
+Task 987997 (follow-up retry): OpenI cluster returned terminal phase FAILED (failed_reason=data_migration_failed, 00:00:00 billed).
+============================================================
+[OpenI Teardown Audit] task_id=987993/987997 remaining_active=0 final_phase=STOPPED balance=59

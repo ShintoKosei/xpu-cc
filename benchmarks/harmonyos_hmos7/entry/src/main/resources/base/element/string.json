@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "XPU-CC Stage-0 Dual-Homomorphism HarmonyOS API 12+ / HMOS 7 Native C++ Benchmark"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Auto-run Kirin NPU (MindSpore Lite + NNRt) and ARM64 Psi-Monoid Benchmark"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "XPU-CC HMOS7"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "track": "Worker-E (Samsung Remote Test Lab Tablet MediaTek Dimensity 9400+ / 9300+ Probe)",
+  "vendor": "mediatek",
+  "chip_family": "Dimensity 9300+ (MT6989) — Galaxy Tab S10 Ultra / Galaxy Tab S10+",
+  "platform": "developer.samsung.com/remotetestlab (Samsung Remote Test Lab)",
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "verified_hardware": false,
+  "reason": "Galaxy Tab S10 Ultra (Available: 1) and Galaxy Tab S10+ (Available: 2) with MediaTek Dimensity 9300+ (MT6989) were confirmed available in Samsung Remote Test Lab's Galaxy Tab catalog (Galaxy Tab S11 series is not yet listed), but initiating Remote Test Lab OAuth2 SSO redirected to https://account.samsung.com/iam/oauth2/authorize?client_id=njoy59b58h... and halted at an unauthenticated login wall (\"Sign in to get started | Email address\"). Existing browser Samsung tabs are on China ccTLD (v3.account.samsung.cn / account.samsung.cn, with one tab at an uncompleted登录 authorize prompt), whose cookies are domain-isolated from global account.samsung.com (and developer.samsung.com.cn closed connection ERR_CONNECTION_CLOSED). Per strict auth & hardware-honesty rules, login was not bypassed and 0 devices were reserved.",
+  "galaxy_tab_catalog_snapshot": {
+    "catalog_url": "https://developer.samsung.com/remotetestlab/devices/128/galaxy-tab",
+    "tab_s11_series_listed": false,
+    "devices_enumerated": [
+      {
+        "device_name": "Galaxy Tab S10 Ultra",
+        "display": "2960 x 1848 (WQXGA+)",
+        "soc_expected": "MediaTek Dimensity 9300+ (MT6989)",
+        "availability_raw": "Available (1)"
+      },
+      {
+        "device_name": "Galaxy Tab S10+",
+        "display": "2960 x 1848 (WQXGA+)",
+        "soc_expected": "MediaTek Dimensity 9300+ (MT6989)",
+        "availability_raw": "Available (2)"
+      },
+      {
+        "device_name": "Galaxy Tab S9 Ultra",
+        "display": "2960 x 1848 (WQXGA+)",
+        "soc_expected": "Qualcomm Snapdragon 8 Gen 2 for Galaxy",
+        "availability_raw": "Available (1)"
+      },
+      {
+        "device_name": "Galaxy Tab S9+",
+        "display": "2800 x 1752 (WQXGA+)",
+        "soc_expected": "Qualcomm Snapdragon 8 Gen 2 for Galaxy",
+        "availability_raw": "Available (1)"
+      },
+      {
+        "device_name": "Galaxy Tab S9",
+        "display": "2560 x 1600 (WQXGA)",
+        "soc_expected": "Qualcomm Snapdragon 8 Gen 2 for Galaxy",
+        "availability_raw": "Available (2)"
+      }
+    ]
+  },
+  "auth_gate_telemetry": {
+    "rtl_signin_trigger": "https://account.samsung.com/membership/profile/profileGate",
+    "oauth2_redirect_url": "https://account.samsung.com/iam/oauth2/authorize?client_id=njoy59b58h&redirect_uri=https://developer.samsung.com/remotetestlab/rtl/login/oauth2/code/sa&response_type=code&scope=openid&locale=en-US",
+    "login_wall_verbatim": "One account. Any device. Just for you. Sign in to get started | Email address | Remember my ID | Next | Find ID | Create account | Sign in with Google | Sign in with QR code",
+    "existing_browser_samsung_domains": [
+      "https://v3.account.samsung.cn/dashboard/intro",
+      "https://account.samsung.cn/iam/oauth2/authorize (title: 登录)"
+    ],
+    "cn_developer_portal_check": "https://developer.samsung.com.cn/ -> ERR_CONNECTION_CLOSED"
+  },
+  "reused_apk_ready": {
+    "local_path": "A:/dev/saved-ipas/wetest-apk-build/xpu_cc_mobile_bench.apk",
+    "bytes": 20046601,
+    "sha256": "1a97bb249fe29a3eedc1bcef7c91b8be8f73686713a6228a717bff4fd5904788",
+    "recompiled": false
+  },
+  "zero_occupation_audit": {
+    "reserved_devices_count": 0,
+    "credits_consumed": 0,
+    "temporary_child_tab_closed": true,
+    "existing_user_tabs_untouched": true
+  },
+  "log_file": "benchmarks/logs/samsung_rtl_dimensity.log",
+  "checked_at": "2027-01-02T08:49:10Z",
+  "metrics": null
+}

@@ -1,0 +1,44 @@
+{
+  "openi_metadata": {
+    "platform": "OpenI Community CloudBrain (openi.pcl.ac.cn)",
+    "task_id": 987999,
+    "vendor": "Biren",
+    "chip": "BIREN106M (32GB)",
+    "slug": "biren_supa_106m",
+    "compute_source": "BIREN-GPU",
+    "ai_center": "biren",
+    "ai_center_desc": "上海壁仞科技乌镇智算中心",
+    "spec": {
+      "id": 347,
+      "ai_center_code": "biren",
+      "acc_cards_num": 1,
+      "acc_card_type": "BIREN106M",
+      "cpu_cores": 25,
+      "mem_gi_b": 25,
+      "gpu_mem_gi_b": 12,
+      "share_mem_gi_b": 0,
+      "compute_source": "BIREN-GPU",
+      "price_type": 0,
+      "unit_price": 1,
+      "center_price": -1,
+      "source_spec_id": "b1e882f8434e40ed88cb751260773a74",
+      "has_internet": 2,
+      "enable_visualization": false
+    },
+    "image_name": "biren-pytorch210-c2net-20261103",
+    "image_id": "049c1d2f53ab43c298c4938380e78fc3",
+    "done_status": "DONE:134",
+    "teardown_verified_zero_active": true,
+    "final_task_state": {
+      "id": 987999,
+      "phase": "STOPPED",
+      "formatted_duration": "00:00:30"
+    },
+    "remaining_point_balance": 59
+  },
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "reason": "SKIPPED_OR_UNAVAILABLE: Physical Biren106M and torch_br (supa:0) 2-tile [2,16,16,16] matmul capability probe succeeded, but full-corpus 4D batched torch.matmul ([81511, 8, 16, 16]) aborted inside Biren SUDNN (SudnnPlanBuilder.h:355 Error: STATUS_BAD_PARAM; 4d matmul tensor must meet shape constraints: B1 <= 64*16 [1024], B2 <= 1024, h <= 8192, w <= 8192).",
+  "verified_physical_hardware_smi": true,
+  "smi_tool": "/usr/bin/brsmi (BR-SMI 1.10.1)",
+  "detected_device": "Biren106M (32512 MiB HBM, 400W TDP, Driver 1.10.0, SUPA 1.10, torch_br 1.7.0.20300+br1xx, torch.supa.is_available()=True)"
+}

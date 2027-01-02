@@ -1,0 +1,12 @@
+{
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "openi_task_id": 987997,
+  "vendor": "Cambricon",
+  "chip": "MLU290 (32GB)",
+  "slug": "cambricon_mlu290",
+  "phase": "FAILED",
+  "reason": "SKIPPED_OR_UNAVAILABLE: Physical MLU290-M5 hardware and torch_mlu 1.6.0 (/torch/venv3/pytorch/bin/python3) verified via cnmon, but OpenI's only recommended debug image (cambricon-pytorch) ships legacy Python 3.6.12 / PyTorch 1.6.0a0 without onnxruntime or Python >=3.7 future-annotations runtime support (and subsequent container reschedule task 987997 failed with OpenI data_migration_failed).",
+  "verified_physical_hardware_smi": true,
+  "smi_tool": "/usr/bin/cnmon info (CNMON v4.20.16)",
+  "detected_device": "Cambricon MLU290-M5 (64 MLU cores @ 1000 MHz, 32768 MiB HBM2, 4096-bit 1024 GB/s, Driver v4.20.16, torch_mlu 1.6.0-torch1.6 torch.mlu.is_available()=True)"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "chip": "TPU v5e-8",
+  "vendor": "google",
+  "platform": "www.kaggle.com/code",
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "verified_hardware": false,
+  "reason": "Kaggle Notebook Editor disables accelerator \"TPU v5e-8\" (aria-disabled=\"true\") because the logged-in Kaggle account has not completed mandatory phone verification (\"Get phone verified\") and TPU identity verification (\"Verify identity\"). Terminated immediately without falling back to CPU per strict hardware-honesty rule.",
+  "kaggle_session_options_gate": {
+    "accelerator_dropdown_rendered_in_sidebar": false,
+    "phone_verification_prompt_verbatim": "Want more power? Access GPU/TPU at no cost or turn on an internet connection. Get phone verified",
+    "tpu_identity_verification_prompt_verbatim": "Additionally, some accelerators, such as TPUs, require identity verification. Verify identity"
+  },
+  "settings_accelerator_menu_audit": {
+    "menu_path": "Settings -> Accelerator",
+    "items_enumerated": [
+      {
+        "label": "None",
+        "selected": true,
+        "aria_disabled": null
+      },
+      {
+        "label": "GPU T4 x2",
+        "selected": false,
+        "aria_disabled": "true"
+      },
+      {
+        "label": "TPU v5e-8",
+        "selected": false,
+        "aria_disabled": "true"
+      }
+    ]
+  },
+  "prepared_benchmark_bundle": {
+    "runner_path": "A:/dev/saved-ipas/xpu-cloud-bench/run_remote_xpu_bench.py",
+    "runner_bytes": 740974,
+    "runner_sha256": "2af59e6f11c64a561645284556a81656d0ad085e3f1c62c9dcaf525760dc8315",
+    "kernel": "benchmarks/kernels/tpu_pallas_dfa.py"
+  },
+  "teardown_verification": {
+    "cdp_endpoint": "http://127.0.0.1:19222/cdp",
+    "temporary_child_target_id": "DA5656524B0CE25A4B455AC705041BEE",
+    "draft_session_state": "off (run a cell to start)",
+    "active_events_status": "No Active Events",
+    "active_sessions_count": 0,
+    "cpu_fallback_declined": true,
+    "child_tab_closed": true,
+    "original_kaggle_tab_untouched": true,
+    "google_tpu_v5e_1_json_preserved": true
+  },
+  "log_file": "benchmarks/logs/google_tpu_kaggle.log",
+  "checked_url": "https://www.kaggle.com/code/<redacted>/notebookb644e0afc1/edit",
+  "checked_at": "2027-01-02T08:48:10Z",
+  "metrics": null
+}

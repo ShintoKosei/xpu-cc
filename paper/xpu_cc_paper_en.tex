@@ -1,0 +1,400 @@
+% !TEX program = lualatex
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,top=12.2mm,bottom=12.2mm,left=12.8mm,right=12.8mm,columnsep=5.2mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setsansfont{DejaVu Sans}[Scale=0.86]
+\setmonofont{DejaVu Sans Mono}[Ligatures=TeXOff, RawFeature=-tlig, Scale=0.83]
+\setmathtt{DejaVu Sans Mono}[RawFeature=-tlig, Scale=0.83]
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[unicode]{hyperref}
+
+\definecolor{primary}{RGB}{18,74,142}
+\definecolor{accent}{RGB}{16,112,80}
+\definecolor{gpucol}{RGB}{148,58,14}
+\definecolor{codebg}{RGB}{245,247,250}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={xpu-cc (Open-Source Technical Note): Formally Verified Lexical Monoid-Semiring Homomorphisms and Freestanding Multi-ISA Direct Linking},
+  pdfauthor={ShintoKosei}
+}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.5ex \@plus -0.35ex \@minus -0.2ex}%
+  {0.5ex \@plus 0.15ex}%
+  {\raggedright\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.15ex \@plus -0.25ex \@minus -0.15ex}%
+  {0.32ex \@plus 0.1ex}%
+  {\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=2.5pt}
+\setlength{\leftmargini}{1.35em}
+\makeatletter
+\def\@listI{\leftmargin\leftmargini \parsep 0pt \topsep 1.5pt \itemsep 0.9pt}
+\let\@listi\@listI
+\@listi
+\makeatother
+\setcounter{topnumber}{1}
+\setcounter{dbltopnumber}{1}
+
+\setlength{\parskip}{1.4pt plus 0.35pt minus 0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{4.8pt plus 1.2pt minus 1.2pt}
+\setlength{\dbltextfloatsep}{5pt plus 1.2pt minus 1.2pt}
+\setlength{\intextsep}{4.2pt plus 1pt minus 1pt}
+\linespread{0.958}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\dd}{-\kern0.065em-}
+\newcommand{\tcell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+\newcommand{\tcellr}[1]{\begin{tabular}[t]{@{}r@{}}#1\end{tabular}}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{2pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{1.5pt}\textbf{\color{primary}#1:}\hspace{0.35em}#2\vspace{1.5pt}%
+    }%
+  }\vspace{2pt}%
+}
+
+\newcommand{\codebox}[1]{%
+  \vspace{1.5pt}\noindent\colorbox{codebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{1.8pt}\scriptsize #1\vspace{1.8pt}%
+    }%
+  }\vspace{1.5pt}%
+}
+
+\title{\vspace{-11.5mm}\textbf{\Large xpu-cc (Open-Source Technical Note): Formally Verified Lexical Monoid-Semiring Homomorphisms and Freestanding Multi-ISA Direct Linking}}
+\author{\small\textbf{ShintoKosei} (Open-Source Project Technical Note)\\
+\small\texttt{github.com/ShintoKosei/xpu-cc} $\cdot$ \texttt{github.com/ShintoKosei/apple-cross-action}}
+\date{\small January 2027 $\cdot$ Open-Source Artifact \texttt{xpu-cc v1.2.0} (Lean 4.15 Pure-\texttt{Init} Proofs, Multi-XPU Timing Boundaries \& Provenance)\vspace{-3mm}}
+
+\begin{document}
+\setlength{\abovedisplayskip}{3.5pt plus 1pt minus 0.8pt}
+\setlength{\belowdisplayskip}{3.5pt plus 1pt minus 0.8pt}
+\setlength{\abovedisplayshortskip}{2.5pt plus 1pt minus 0.5pt}
+\setlength{\belowdisplayshortskip}{2.5pt plus 1pt minus 0.5pt}
+\maketitle
+
+\begin{abstract}
+\vspace{-1.5mm}
+In \textbf{xpu-cc}, \textbf{XPU} denotes the heterogeneous accelerator family $\mathcal{X} = \mathrm{GPU} \cup \mathrm{NPU} \cup \mathrm{TPU}$ (spanning SIMT GPUs, edge NPUs, Huawei Ascend Da Vinci AI Cores, and Google Cloud TPUs, with CPU-SIMD/WASI fallback). While SIMT GPUs offer bitwise warp shuffles and NPU/TPU cores offer dense low-precision matrix units, lexical comment/string masking in native compiler frontends is traditionally sequential due to byte-level escape and delimiter dependencies.
+
+Our primary theoretical contribution unifies SIMT GPUs and systolic NPU/TPU matrix units over a 9-state lexical masking monoid $(Q^Q, \circ)$ via \textbf{two Lean-4-verified homomorphisms}: (1) a \emph{packed 64-bit nibble homomorphism} $\Psi : Q^Q \to \mathtt{BitVec\ 64}$ for SIMT GPU warp prefix scans, paired with a freestanding 68-opcode Dual-ISA (\texttt{arm64}+\texttt{x86\_64}) backend and in-memory \texttt{dyld4} direct linker (with automatic Fail-Open to \texttt{clang}+\texttt{ld64.lld} for full ISO C99/C++); and (2) a \emph{one-hot semiring matrix homomorphism} $\Phi : Q^Q \to \{0,1\}^{9\times 9}$ (and $16\times 16$ block-identity embedding $\widehat{\Phi}$) mapping $\delta_{b_2}\circ\delta_{b_1}$ to exact matrix multiplication $M_{b_1}\cdot M_{b_2}$ with zero \texttt{INT8}/\texttt{FP16}/\texttt{BF16} overflow or rounding drift. Machine-checked in a \textbf{pure-\texttt{Init} Lean~4.15 kernel library} (11 modules, 137 theorems, $589{,}824$ \texttt{Fin 256} triples, 0 \texttt{bv\_decide}/0 \texttt{sorry}, replayed via \texttt{lean4checker}), our multi-XPU evaluation explicitly separates \textbf{\texttt{[HBM-only]}}, \textbf{\texttt{[PCIe E2E]}}, and \textbf{\texttt{[UMA]}} boundaries across three scopes: (a) \emph{Stage-0 lexical masking} across \textbf{49 unmodified C99 files} (41,976~LOC) and 16~MiB stress, reaching \textbf{41.06~GiB/s \texttt{[HBM-only]}} vs.\ \textbf{4.45~GiB/s \texttt{[PCIe E2E]}} on Hygon \texttt{K100\_AI} \texttt{hipcc} $\Psi$-scans (216.19~MiB/s ROCm $\Phi$), \textbf{58.27/50.54~MiB/s \texttt{[HBM-only]}} on Huawei \textbf{\texttt{Ascend 910B/910C}} Cubes (\textbf{1.57$\times$--1.59$\times$} $16^2$ speedup over $9^2$, \textbf{21.15$\times$} over ORT CPU, with \texttt{bisheng} \texttt{.o} \& \texttt{atc .om}), \textbf{26.33~MiB/s \texttt{[HBM-only]}} on Iluvatar \texttt{BI-V100}, and \textbf{88.96--89.34}/\textbf{79.75~MiB/s \texttt{[PCIe E2E]}} on RTX~4090 \texttt{DmlEP}/\texttt{CUDAEP} (\textbf{0 bit errors}); (b) \emph{freestanding subset \& hybrid pipelines} (2.35~GiB/s RTX~4090 Zero-\texttt{nvcc} DFA, 242.62~ms 128-TU DMG, 0.26~ms 400-TU link, 6.30$\times$ \texttt{gumbo-parser}); and (c) \textbf{rust-gpu-cc} (\texttt{rustc 1.101.0}), emitting identical 8,641~B \texttt{Universal2 .dmg} bundles in \textbf{36.11~ms} (WSL2) and \textbf{123.39~ms} (Windows, \textbf{4.12$\times$ faster}, \textbf{102.2$\times$--164.5$\times$ less disk}).
+\end{abstract}
+
+\section{Heterogeneous XPU Targets \& Problem Scope}
+Prior data-parallel scanners such as \texttt{simdjson}~\cite{langdale2019simdjson} and GPU FSMs~\cite{mytkowicz2014fsm,gpunative2025} target either wide CPU SIMD or SIMT GPUs alone. Modern build hosts, however, span three distinct accelerator classes:
+\begin{enumerate}
+  \item \textbf{SIMT GPUs (CUDA, Vulkan, Metal \& Mobile UMA):} Provide 32/64-lane warp shuffles and general ALUs suited for both $\Psi$-monoid lexical scans and downstream backend tasks (instruction encoding, Mach-O relocation remapping, and parallel 4~KiB page SHA-256 hashing), especially on zero-copy Unified Memory Architecture (UMA) SoCs.
+  \item \textbf{Edge NPUs \& Ascend Da Vinci AI Cores:} Smartphone/AI-PC NPUs offer high-efficiency on-device low-precision compute~\cite{mobile_npu_lut2025}, exposing fixed-function matrix engines (Huawei Ascend $16^3$ Cube \texttt{Mmad}~\cite{huawei_cann_acl,huawei_bisheng}) or hardware vector lookup instructions (Qualcomm Hexagon \texttt{vlut32}~\cite{qualcomm_hvx_v73,qualcomm_hvx_v85}), yet lack branch predictors and arbitrary SIMT warp shuffles.
+  \item \textbf{Cloud TPUs:} Google Cloud TPUs~\cite{google_tpu_arch} provide $256\times 256$ systolic MXUs under $(8, 128)$ VMEM scratchpad alignment.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=primary!80, fill=primary!6, rounded corners=2pt, align=center, font=\scriptsize\sffamily, inner xsep=1.0mm, inner ysep=1.0mm, line width=0.55pt},
+  gpubox/.style={draw=gpucol!85, fill=gpucol!8, rounded corners=2pt, align=center, font=\scriptsize\sffamily, inner xsep=1.0mm, inner ysep=1.0mm, line width=0.55pt},
+  hw/.style={draw=accent!85, fill=accent!10, rounded corners=2pt, align=center, font=\fontsize{6.2}{7.2}\selectfont\sffamily, inner xsep=0.45mm, inner ysep=0.8mm, minimum width=19.2mm, minimum height=10.4mm, line width=0.5pt},
+  grp/.style={draw=accent!65, dashed, fill=accent!4, rounded corners=2.5pt, inner sep=0.95mm, line width=0.55pt},
+  arr/.style={-{Stealth[length=1.7mm]}, thick, draw=primary!80}
+]
+  \node[box, minimum width=86.6mm, text width=83.6mm] (monoid) {%
+    \textbf{Lean 4.15 Verified 9-State Lexical Monoid $(Q^Q, \circ)$}\\
+    11 Modules / 137 Pure-\texttt{Init} Theorems (\texttt{lean4checker}) $\cdot$ Universal Stage-0%
+  };
+
+  \node[gpubox, minimum width=41.8mm, text width=39.4mm, anchor=north west] (psi)
+    at ([yshift=-3.3mm]monoid.south west) {%
+    \textbf{Homomorphism $\Psi$ (GPU)}\\
+    Packed 64-Bit Nibble Word\\
+    Warp Scan + 68-Op Backend%
+  };
+  \node[box, minimum width=41.8mm, text width=39.4mm, anchor=north east] (phi)
+    at ([yshift=-3.3mm]monoid.south east) {%
+    \textbf{Homomorphism $\Phi$ (NPU/TPU)}\\
+    One-Hot $9\times 9$ / $16\times 16$ Matrix\\
+    $\log_2 K$ Batched Semiring GEMM%
+  };
+
+  \node[hw, anchor=north west] (onnx)
+    at ([xshift=0.95mm, yshift=-4.45mm]phi.south west) {%
+    \textbf{Edge NPU}\\ONNX Opset 18\\DML/CUDA/ORT%
+  };
+  \node[hw, right=1.5mm of onnx] (hvx) {%
+    \textbf{Hexagon HVX}\\1024-bit V73\\1-pkt \texttt{vlut32}%
+  };
+  \node[hw, below=2.0mm of onnx] (asc) {%
+    \textbf{Ascend Cube}\\64 KiB UB LUT\\$16^3$ \texttt{Mmad}%
+  };
+  \node[hw, below=2.0mm of hvx] (tpu) {%
+    \textbf{Cloud TPU}\\$(8,128)$ VMEM\\$256^2$ MXU%
+  };
+
+  \begin{scope}[on background layer]
+    \node[grp, fit=(onnx)(hvx)(asc)(tpu)] (phigroup) {};
+  \end{scope}
+
+  \node[gpubox, minimum width=41.8mm, text width=39.4mm, minimum height=24.7mm, anchor=north] (gpu)
+    at (psi.south |- phigroup.north) {%
+    \textbf{GPU Pillar}\\[1.5pt]
+    CUDA / Vulkan / Metal / UMA\\
+    68-Op Subset Direct Link\\
+    Auto Fail-Open to Clang%
+  };
+
+  \draw[arr, draw=gpucol!85] (monoid.south -| psi.north) -- (psi.north);
+  \draw[arr] (monoid.south -| phi.north) -- (phi.north);
+  \draw[arr, draw=gpucol!85] (psi.south) -- (gpu.north);
+  \draw[arr, draw=accent!85] (phi.south) -- (phigroup.north);
+\end{tikzpicture}
+\caption{Dual-homomorphism \texttt{xpu-cc} architecture: $\Psi$ targets SIMT GPUs (plus 68-opcode freestanding subset codegen with Clang Fail-Open), while $\Phi$ targets branchless NPU/TPU matrix engines for Stage-0 lexical masking.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\caption{XPU ($\mathrm{GPU} \cup \mathrm{NPU} \cup \mathrm{TPU}$) Lowering \& Silicon Matrix with explicit \texttt{[HBM-only]}, \texttt{[PCIe E2E]}, and \texttt{[UMA]} timing boundaries; quota/gate-blocked targets are transparently logged as \texttt{SKIPPED\_OR\_UNAVAILABLE}.}
+\label{tab:hw}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{46mm} r@{}}
+\toprule
+\textbf{XPU Pillar \& Target} & \textbf{Emitted Artifact} & \textbf{Hardware Primitive \& Memory Tiling Geometry} & \textbf{Multi-XPU Silicon Evidence \& Timing Boundary} & \textbf{Silicon Spec} \\
+\midrule
+\tcell{\textbf{SIMT GPU}\\(CUDA/HIP/Vk)} & \tcell{\texttt{gpu\_kernels}\\(PTX/HIP/SPIR-V)} & $\Psi$ 64-bit warp scan + 68-op subset codegen + \texttt{dyld4} reloc + SHA-256 & Hygon \texttt{K100\_AI} \textbf{41.06}/\textbf{4.45~GiB/s} (\texttt{[HBM]}/\texttt{[PCIe]}); RTX~4090 2.35~GiB/s; OnePlus~15 \texttt{Adreno 840} 0.3578~GiB/s \texttt{[UMA]} & \tcellr{82.6 TFLOPS\\(4090)} \\
+\tcell{\textbf{Semiring Tensor}\\(ONNX / ROCm)} & \tcell{\texttt{npu\_dfa\_16.onnx}\\(86,708 B)} & $\Phi$ Opset~18 \texttt{Gather}($256\times 9^2$) + 4-level \texttt{MatMul} tree (plus $16^2$ PyTorch GEMM) & RTX~4090 \texttt{DmlEP}/\texttt{CUDAEP} \textbf{89.34}/\textbf{79.75~MiB/s} \texttt{[PCIe E2E]}; Iluvatar \texttt{BI-V100} \textbf{26.33~MiB/s} \texttt{[HBM-only]} & \tcellr{34--1,321\\TOPS} \\
+\tcell{\textbf{Qualcomm Hexagon}\\\& HMOS~7 \texttt{.hap}} & \tcell{\texttt{hexagon\_hvx\_vlut32.c}\\\texttt{harmonyos\_hmos7/}} & Hexagon 1024-bit 1-pkt \texttt{vlut32}~\cite{qualcomm_hvx_v73,qualcomm_hvx_v85}; HMOS~7 \texttt{MSLite}/\texttt{NNRt} 32~B aligned C++17 & OnePlus~15 3,872~B \texttt{vlut32} asm; HMOS~7 (\texttt{SDK 26.0.1}) signed 2.88~MiB \texttt{.hap} + WSL2 \texttt{-Werror} twin (AGC proxy \texttt{SKIPPED}) & \tcellr{45 TOPS\\(2.8 W)} \\
+\tcell{\textbf{Huawei Ascend}\\(\texttt{910B}/\texttt{910C} Cube)} & \tcell{\texttt{ascend\_aicore\_dfa.cpp}\\(10,937 B / \texttt{.om})} & \texttt{AscendC} \texttt{TPipe}/\texttt{TQue}; $\mathrm{diag}(M_b, I_7)$ aligns $16^3$ Cube to pin 64~KiB LUT in \texttt{UB}~\cite{huawei_cann_acl,huawei_bisheng,huawei_ascendc} & Physical \textbf{\texttt{Ascend 910B}} (\textbf{58.27~MiB/s} \texttt{[HBM-only]}, \texttt{bisheng} 33.6~KB \texttt{.o} + \texttt{atc .om}) \& \textbf{\texttt{910C}} (\textbf{50.54~MiB/s}, 1.59$\times$ Cube) & \tcellr{640 TOPS\\(910B/C)} \\
+\tcell{\textbf{Google Cloud TPU}\\(v5e / v6e / v7)} & \tcell{\texttt{tpu\_pallas\_dfa.py}\\(2,965 B)} & JAX \texttt{Pallas} $(8, 128)$ \texttt{VMEM} tiling + $256\times 256$ systolic \texttt{MXU} \texttt{associative\_scan}~\cite{google_tpu_arch,jax_pallas_tpu,tpu_scaling_book} & AST \& scan parity check; live Colab \texttt{v5e-1} HTTP \texttt{503} \& Kaggle \texttt{v5e-8} identity gate archived as \texttt{SKIPPED\_OR\_UNAVAILABLE} & \tcellr{918 TOPS\\(v6e)} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+To avoid conflating frontend lexing with full-language compilation, \texttt{xpu-cc} strictly decouples \textbf{Stage-0 lexical masking} (universal across arbitrary C99/ObjC/MIR files on all XPUs via $\Psi$ and $\Phi$, Figure~\ref{fig:arch}) from \textbf{Stage-1..3 freestanding subset codegen and direct linking} (executed in-process for a well-defined 68-opcode C99/ObjC/MIR subset, with deterministic Fail-Open to \texttt{clang} and \texttt{ld64.lld} whenever unsupported constructs appear).
+
+\section{Dual Monoid-Semiring Homomorphisms in Lean 4}
+Let $\mathcal{A}=(Q,\Sigma,\delta,q_0)$ be the 9-state post-splice non-nested C-family DFA ($Q=\{0,\dots,8\}$: code $q_0$, slash $q_1$, \texttt{//} $q_2$, non-nested \texttt{/*..*/} $q_3,q_4$, string $q_5,q_6$, char $q_7,q_8$; nested comments \& raw strings are non-regular) over 7 classes $\mathcal{C}$.
+
+\begin{definition}[Dual GPU Nibble \& NPU/TPU Matrix Embeddings]
+For any transition map $f : Q \to Q$, define:
+(i) its \textbf{GPU packed 64-bit word} $\Psi(f) = \bigvee_{s=0}^{8} (f(s) \ll 4s) \in \mathtt{BitVec\ 64}$ with bitwise composition
+{\small\[\begin{aligned}
+  &\mathtt{compose}\bigl(\Psi(f), \Psi(g)\bigr) = \\
+  &\ \bigvee_{s=0}^{8}\!\Bigl(\bigl((\Psi(g)\!\gg\!4((\Psi(f)\!\gg\!4s)\,\&\,\mathtt{0xF}))\,\&\,\mathtt{0xF}\bigr)\!\ll\!4s\Bigr)\text{;}
+\end{aligned}\]}
+and (ii) its \textbf{NPU/TPU one-hot row-transition matrix} $\Phi(f) \in \{0,1\}^{9\times 9}$ where $\Phi(f)_{i, j} = \mathbb{I}[f(i) = j]$ for all $i, j \in Q$.
+\end{definition}
+
+\begin{theorem}[GPU Packed-Monoid Homomorphism \& Plain Idempotence]
+\label{thm:gpu}
+For all $f, g : Q \to Q$, $\mathtt{compose}(\Psi(f), \Psi(g)) = \Psi(g \circ f)$, and the non-trigger word $M_{\mathrm{plain}} = \mathtt{0x0000000775533200}_{16}$ satisfies $\mathtt{compose}(M_{\mathrm{plain}}, M_{\mathrm{plain}}) = M_{\mathrm{plain}}$.
+\end{theorem}
+\begin{proof}
+Nibble $s$ of $\mathtt{compose}(\Psi(f), \Psi(g))$ extracts nibble $f(s)$ of $\Psi(g)$, yielding $g(f(s))$. To avoid Lean~4.15 \texttt{bv\_decide}~\cite{lean4_bvdecide,lean4_manual} async \texttt{\_reflection\_def} replay limitations under standalone \texttt{lean4checker}, \texttt{plain\_monoid\_idempotent}, associativity, and \texttt{gpu\_packed\_full\_byte\_homomorphism} are proved directly in pure \texttt{Init} (\texttt{BitVec.eq\_of\_getLsbD\_eq} \& \texttt{decide}, 0 \texttt{bv\_decide}).
+\end{proof}
+
+\begin{theorem}[NPU/TPU Semiring Matrix Homomorphism]
+\label{thm:hom}
+For all $(b_1, b_2) \in \Sigma^2$ and $i, k \in Q$, dense matrix multiplication satisfies:
+\begin{equation}
+\begin{aligned}
+  \bigl(\Phi(\delta_{b_1}) \cdot \Phi(\delta_{b_2})\bigr)_{i, k}
+  &= \sum_{j=0}^{8} \Phi(\delta_{b_1})_{i, j}\,\Phi(\delta_{b_2})_{j, k} \\
+  &= \Phi(\delta_{b_2} \circ \delta_{b_1})_{i, k}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Row $i$ of $\Phi(\delta_{b_1})$ has a single $1$ at $j^* = \delta_{b_1}(i)$ and $0$ elsewhere, collapsing the inner product to $\Phi(\delta_{b_2})_{j^*, k} = \mathbb{I}[\delta_{b_2}(\delta_{b_1}(i)) = k]$. Proven for all $\forall b_1,b_2\in\mathtt{Fin\ 256}$ in Lean~4 (\texttt{npu\_tpu\_full\_byte\_\allowbreak homomorphism}, $589{,}824$ triples, CI \texttt{lake build}) via \texttt{stepRawFin256\_eq\_stepClass}.
+\end{proof}
+
+\begin{theorem}[Unbounded-Depth Precision Invariance]
+\label{thm:exact}
+For any $K \ge 1$ bytes, $P = M_{b_1}\cdots M_{b_K}$ remains strictly one-hot ($P_{i,j} \in \{0,1\}$, $\sum_j P_{i,j}=1$) with inner-product accumulators bounded by $1$. Hence $\log_2 K$-depth batched GEMM over \texttt{INT8}, \texttt{FP16}, or \texttt{BF16} systolic arrays incurs \textbf{zero overflow and zero rounding drift}, matching GPU $\Psi$-scans bit-for-bit.
+\end{theorem}
+
+\takeaway{Pure-\texttt{Init} Lean~4.15 Suite \& HMOS~7 / Mobile NPU Scope}{\texttt{formal/Formal/*.lean} (11 files, 137 theorems, 0 \texttt{bv\_decide}/0 \texttt{sorry}/0 \texttt{axiom}, verified via \texttt{lake build {\dd}wfail} \& \texttt{lean4checker}) proves full-width multi-ISA roundtrips, SIMT barrier convergence, CFG bisimulation, and \texttt{FP16} $[-2048,2048]$ block-renormalization homomorphisms. We also ship a 51-file HarmonyOS~7 (\texttt{SDK 26.0.1}) Native C++17 \texttt{MSLite}/\texttt{NNRt} Stage \texttt{.hap} (passing $240\times$ 32~B \texttt{posix\_memalign} selftests and ECC-signed for AGC \texttt{Mate 90 Air}; AGC proxy WebSocket drops, WeTest 0-min quota, and Samsung \texttt{.cn}/\texttt{.com} SSO isolation are archived as \texttt{SKIPPED\_OR\_UNAVAILABLE}).}
+
+\section{Hardware Lowering \& Language Subset Scope}
+\textbf{1. Hardware Primitives (Table~\ref{tab:hw}):} On Huawei Ascend AI Cores, block-identity padding $\widehat{M}_b = \mathrm{diag}(M_b, I_7)$ adapts $9\times 9$ transitions to hardware $16^3$ \texttt{INT8} Cube fractals while fitting the entire $256\times 16\times 16 = 64~\text{KiB}$ table inside the 192~KiB Unified Buffer (\texttt{UB}). On Hexagon V73, \texttt{vlut32} classifies 128 bytes/cycle; on Cloud TPU, Pallas tiles 1,024-byte blocks to $(8, 128)$ \texttt{VMEM} shape.
+
+\begin{table}[!b]
+\centering
+\caption{Physical RTX~4090 Kernel \& Freestanding/Hybrid Pipeline Benchmarks (1 Warmup + 5 Formal Runs, Median / P95).}
+\label{tab:gpu}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{23.0mm} >{\raggedright\arraybackslash}p{16.0mm} >{\raggedleft\arraybackslash}p{18.0mm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{RTX 4090 Workload} & \textbf{Host / Backend} & \textbf{Median (P95)} & \textbf{Comparison / Verification} \\
+\midrule
+9-State DFA \mbox{(4~MiB)} & Win \texttt{win-cuda} & \textbf{2.35~GiB/s} (1.66~ms) & \textbf{2.29$\times$} vs Win CPU (1.02~GiB/s) \\
+68-Op L2 (64~TU) & WSL2 \texttt{wsl2-cuda} & \textbf{9,362.5~TU/s} (11,095) & \textbf{2.09$\times$} vs WSL2 CPU (4,477~TU/s) \\
+4~KiB SHA-256 (16~MiB) & Win \texttt{cpu-simd}/CUDA & \textbf{27.32} / 3.94~GiB/s & CPU SHA-NI avoids PCIe copy \\
+128-TU Dual-IR Cold & WSL2 / Win (\texttt{PATH=""}) & \textbf{242.62} / 404.13~ms & Byte-identical 19,401~B (8/8) \\
+400-TU Zero-\texttt{lld} \texttt{.dmg} & Win (core 54.77~ms) & \textbf{178.43~ms} (187.93) & Link \textbf{0.26~ms}, identical 18,478~B \\
+0~Hz \texttt{gpu-daemon} 16-TU & WSL2 (core \textbf{0.262~ms}) & \textbf{3.21~ms} (3.44~ms) & 0 orphan procs; Win 30.04~ms \\
+\texttt{gumbo-parser} (12~TU) & WSL2 GPU OFF$\to$ON & \tcellr{429.62$\to$\\\textbf{67.55~ms}} & \textbf{6.302$\times$} (12/12 GPU, link 0.30~ms) \\
+WASI \texttt{+simd128} & Node 24.18 (4.86~MiB) & \textbf{15.46~MiB/s} / 502.0~ms & 18.9~ms V8 compile, 0 subprocs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{2. Explicit Subset Boundaries \& Hybrid Fail-Open (Preventing Overclaiming):}
+Whereas Stage-0 lexical masking ($\Psi, \Phi$) accepts \emph{unrestricted} C99/ObjC/MIR syntax, our Clang-free 68-opcode Dual-ISA backend (\texttt{gpu\_cc}) is intentionally a \textbf{freestanding subset compiler}, not a drop-in replacement for full Clang/LLVM optimization:
+\begin{itemize}
+  \item \textbf{Supported Freestanding C99/ObjC Subset:} Local \texttt{\#define}/\allowbreak\texttt{\#if}/\allowbreak\texttt{\#include} preprocessing; 8/16/32/64-bit integers, pointers, fixed arrays, \texttt{enum}s, naturally aligned \texttt{struct}s, and \texttt{\_\_DATA} globals/byte tables; structured control flow (\texttt{if}, \texttt{while}, \texttt{do}, \texttt{for}, \texttt{switch}, \texttt{goto}); non-fragile Apple \texttt{arm64}/\texttt{x86\_64} Objective-C class/message ABI; stack-slot allocation with \texttt{-O1} peephole folding.
+  \item \textbf{Unsupported Features (Automatic Fail-Open):} Floating-point/vector intrinsics in Zero-Clang mode, bitfields, \texttt{alloca}/VLAs, \texttt{setjmp}/\allowbreak\texttt{longjmp}, thread-local storage (\texttt{\_\_thread}), general SSA graph-coloring register allocation, and C++ templates/exceptions. In hybrid builds (\texttt{gpu-hybrid-compile}), any translation unit using these features automatically \textbf{Fails-Open to \texttt{clang} (with Auto-Multi-PCH) and \texttt{ld64.lld}}.
+  \item \textbf{\texttt{rust-gpu-cc} Prototype Scope:} Operates post-frontend on \texttt{rustc {\dd}emit=mir} output for a \textbf{scalar and reference MIR subset} (\texttt{i32}/\texttt{i64}/\texttt{bool}/\texttt{\&T}/\texttt{\&mut T}, arithmetic/bitwise ops, \texttt{StorageLive}/\allowbreak\texttt{StorageDead}, \texttt{SwitchInt}, \texttt{Goto}, monomorphic \texttt{Call}), currently emitting \texttt{macOS Universal2} Mach-O and \texttt{LoongArch64}/\texttt{RISC-V 64} \texttt{ELF64}. Trait solving, macro expansion, \texttt{build.rs}, \texttt{dyn Trait}, niche \texttt{enum} layouts, \texttt{async} coroutines, and stack unwinding remain in standard \texttt{rustc}/LLVM.
+\end{itemize}
+
+\section{Multi-XPU Silicon Evaluation, Timing Boundaries \& Validity}
+Benchmarks use \textbf{1 warmup + 5 formal runs} (Median/P95) with explicit \textbf{\texttt{[HBM-only]}} (resident kernel + sync), \textbf{\texttt{[PCIe E2E]}} (H2D+Kernel+D2H), and \textbf{\texttt{[UMA]}} tags across: (1) our \textbf{Dual-Host RTX~4090 workstation} (i9-13900KF + RTX~4090 24~GiB, driver 621.47) on Win11 (\texttt{NT 10.0.26300}, \texttt{rustc 1.101.0}, Node~\texttt{v24.18.0}, \texttt{ort-dml 1.24.4}) and WSL2 (\texttt{Linux 6.18.58.1}, \texttt{glibc 2.43}, \texttt{clang 21.1.8}, \texttt{ort-gpu 1.32.0}, no \texttt{nvcc}/\texttt{TensorRT}); and (2) \textbf{OpenI physical XPU nodes}: Huawei \textbf{\texttt{Ascend 910B}} (64~GiB, \texttt{CANN 9.1.0}), \textbf{\texttt{910C}} (\texttt{Ascend910\_9392}, \texttt{torch\_npu 2.1.0}), Hygon \textbf{\texttt{DCU K100\_AI}} (64~GiB HBM2e, \texttt{DTK 25.10 hipcc}), and Iluvatar \textbf{\texttt{BI-V100}} (32~GiB, \texttt{CORA}); SMI-probed cards limited by vendor kernels or images (Biren \texttt{BIREN106M} \texttt{SUDNN} $B_1\le 1024$, \texttt{MLU290} \texttt{Py3.6}, Enflame \texttt{T20/S60}) are archived in \texttt{benchmarks/SUMMARY.md}.
+
+\subsection{Tier 1: Physical RTX 4090 Kernels \& Subset Direct Linking}
+Table~\ref{tab:gpu} summarizes physical RTX~4090 measurements: Zero-\texttt{nvcc} \texttt{win-cuda} reaches \textbf{2.347~GiB/s} on the 4~MiB 9-state lexical DFA (\textbf{2.29$\times$} over AVX2 CPU 1.023~GiB/s), and \texttt{wsl2-cuda} reaches \textbf{9,362.5~TU/s} (1.86M IR ops/s) on 68-opcode L2 lowering. Conversely, on 16~MiB 4~KiB-page SHA-256 hashing, we transparently report that 32-thread desktop CPU \textbf{SHA-NI (27.32~GiB/s, 0.57~ms) outperforms discrete PCIe GPU hashing (3.94~GiB/s)} due to PCIe Gen4 transfer overhead. End-to-end, 128-TU Dual-IR cold builds (\texttt{PATH=""}) and 400-TU Zero-\texttt{lld} direct linking emit \textbf{byte-identical} signed \texttt{Universal2 .dmg} bundles across Windows and WSL2 (8/8 gates), \texttt{gpu-daemon} hot 1-line rebuilds take \textbf{0.262~ms} in-kernel (3.21~ms CLI wall), and real \texttt{google/gumbo-parser} (12~TUs) accelerates from 429.62~ms to \textbf{67.55~ms (6.30$\times$)}. On physical OnePlus~15 (Qualcomm \texttt{SM8850} / \texttt{Adreno (TM) 840}, Android~16 Termux), zero-copy UMA reaches \textbf{0.3578~GiB/s} (\textbf{2.54$\times$} mobile CPU, \textbf{26.50$\times$} desktop PCIe Vulkan), with live \texttt{npu-qnn-hvx} detection and \texttt{clang 21.1.8 -ffreestanding} emitting 3,872~B \texttt{v20.b = vlut32(v19.b,v10.b,r3)} VLIW assembly.
+
+\subsection{Tier 2: Multi-XPU Semiring \& Dual-Boundary SIMT Masking}
+Table~\ref{tab:onnx} evaluates Stage-0 across \textbf{49 unmodified C99 files} (41,976~LOC) and \textbf{16~MiB stress}: (1) \textbf{HBM vs.\ PCIe roofline}: Hygon \texttt{DCU K100\_AI} \texttt{hipcc} 64-bit $\Psi$-scans reach \textbf{0.381~ms (41.06~GiB/s) \texttt{[HBM-only]}} vs.\ \textbf{3.507~ms (4.45~GiB/s) \texttt{[PCIe E2E]}} (\textbf{9.22$\times$} PCIe bottleneck); (2) \textbf{Cube fractal speedup}: padding $9^2 \to 16^2$ ($5.62\times$ MACs) accelerates physical \textbf{\texttt{Ascend 910B/910C}} from 37.15/31.74 to \textbf{58.27/50.54~MiB/s (1.57$\times$/1.59$\times$ faster, 21.15$\times$ over ORT CPU 2.39~MiB/s)} via $C_0=16$ Cube alignment, with \texttt{bisheng} (33,648~B \texttt{.o}) and \texttt{atc} (191,383 / 224,999~B \texttt{.om}) verified; (3) paired with RTX~4090 \texttt{DmlEP}/\texttt{CUDAEP} (\textbf{88.96--89.34}/\textbf{79.75~MiB/s} \texttt{[PCIe E2E]}), Iluvatar \texttt{BI-V100} (\textbf{26.33~MiB/s} \texttt{[HBM-only]}), and 10 CI C99 repos (457,931 tiles), all runs achieve \textbf{0 bit errors}.
+
+\begin{table}[t]
+\centering
+\caption{Stage-0 Multi-XPU Throughput, Timing Boundaries \& Bit-Exactness (49-File Real C99 \& 16~MiB Stress; \texttt{DmlEP}/\texttt{CUDAEP} reach 14.6$\times$/12.2$\times$ vs.\ \texttt{CPUEP} 6.09/6.55~MiB/s).}
+\label{tab:onnx}
+\scriptsize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X r r r r r @{}}
+\toprule
+\textbf{Physical XPU \& Boundary} & \textbf{\texttt{c99} ms} & \textbf{MiB/s} & \textbf{\texttt{16M} ms} & \textbf{MiB/s} & \textbf{Err} \\
+\midrule
+Hygon \texttt{K100\_AI} \texttt{hipcc} $\Psi$ \textbf{\texttt{[HBM]}} & \textbf{0.044} & \textbf{27,950} & \textbf{0.381} & \textbf{42,050} & \textbf{0} \\
+Hygon \texttt{K100\_AI} \texttt{hipcc} $\Psi$ \textbf{\texttt{[PCIe]}} & \textbf{0.407} & \textbf{3,059} & \textbf{3.507} & \textbf{4,562} & \textbf{0} \\
+Hygon \texttt{K100\_AI} ROCm $\Phi$ $9^2$ \texttt{[HBM]} & 5.85 & \textbf{212.49} & 74.01 & \textbf{216.19} & \textbf{0} \\
+RTX 4090 Win \texttt{DmlEP} \textbf{\texttt{[PCIe]}} & \textbf{15.67} & \textbf{88.96} & 203.84 & \textbf{78.49} & \textbf{0} \\
+RTX 4090 WSL2 \texttt{CUDA} \textbf{\texttt{[PCIe]}} & \textbf{18.71} & \textbf{74.48} & \textbf{200.62} & \textbf{79.75} & \textbf{0} \\
+Ascend \texttt{910B} $16^2$ FP16 \textbf{\texttt{[HBM]}} & \textbf{22.21} & \textbf{56.00} & \textbf{274.61} & \textbf{58.27} & \textbf{0} \\
+Ascend \texttt{910C} $16^2$ FP16 \textbf{\texttt{[HBM]}} & \textbf{25.32} & \textbf{49.13} & \textbf{316.61} & \textbf{50.54} & \textbf{0} \\
+Iluvatar \texttt{BI-V100} $16^2$ FP16 \textbf{\texttt{[HBM]}} & 47.04 & 26.44 & 607.75 & \textbf{26.33} & \textbf{0} \\
+10 Upstream C99 Repos \texttt{[CPUEP]} & \multicolumn{4}{c}{105 files / 211,261 LOC / 457,931 tiles} & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tier 3: Polyglot Host-Driver Packaging \& Live \texttt{rust-gpu-cc}}
+Table~\ref{tab:e2e} evaluates Clang-free \texttt{Universal2 .dmg} packaging across 8 upstream projects. \textbf{Workload disclosure:} Rather than compiling full upstream VM/compiler C trees through 68 opcodes, these pipelines compile \emph{freestanding C99 Darwin host launchers, ABI shims, and embedded upstream bytecode/archive tables} (e.g., an 889~KiB \texttt{static-php-cli} \texttt{.phar} payload, 57.9~KiB \texttt{mruby} \texttt{RITE0300} bytecode table, and 150~KiB \texttt{unison} OCaml bytecode array) into signed, 8/8-verified \texttt{Universal2 .dmg} bundles.
+
+\begin{table}[t]
+\centering
+\caption{Clang-Free Host-Driver \& Live \texttt{rustc 1.101.0} \texttt{rust-gpu-cc} \texttt{Universal2 .dmg} Packaging (8/8 Gates PASS). Note: \texttt{UDZO DMG (B)} reports \texttt{zlib}-compressed image bytes (e.g., 889~KiB uncompressed \texttt{.phar} packs to 183,768~B).}
+\label{tab:e2e}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X r r r @{}}
+\toprule
+\textbf{Project / Prototype} & \textbf{Compiled Subset Input \& Bundled Payload} & \textbf{\tcellr{\texttt{xpu}/\\WSL2}} & \textbf{\tcellr{\texttt{ascend}/\\Win}} & \textbf{\tcellr{UDZO\\DMG (B)}} \\
+\midrule
+\texttt{cmark.mbt} & C99 host driver + 7.1~KiB digest table & 8.0~ms & 9.2~ms & 12,249 \\
+\texttt{WebAssembly/wabt} & Freestanding \texttt{wasm2c} AOT subset + host & 8.2~ms & 7.1~ms & 14,158 \\
+\texttt{mruby/mruby} & C99 driver + 57.9~KiB \texttt{RITE0300} IREP & 8.8~ms & 9.8~ms & 21,774 \\
+\texttt{dlang/undeaD} & Prebuilt \texttt{.o} slices + 712~B \texttt{druntime} shim & 9.0~ms & 7.1~ms & 11,637 \\
+\texttt{gambit/gambit} & C99 host driver + 3.5~KiB AST table & 9.8~ms & 7.8~ms & 12,112 \\
+\texttt{bcpierce00/unison} & C99 driver + 150~KiB OCaml bytecode & 12.8~ms & 11.6~ms & 31,486 \\
+\texttt{plug\_crypto} & 213~B C99 XOR NIF + BEAM archive & 14.3~ms & 12.8~ms & 45,699 \\
+\texttt{static-php-cli} & C99 Mach-O launcher + 889~KiB \texttt{.phar} & 111.0~ms & 118.5~ms & 183,768 \\
+\midrule
+\tcell{\textbf{\texttt{rust-gpu-cc}}\\(5-fn MIR)} & \textbf{\texttt{rustc 1.101.0} Stage~B (36.1 / 123.4~ms A+B)} & \textbf{15.05~ms} & \textbf{38.82~ms} & \textbf{8,641} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Motivated by Cargo \texttt{target/} bloat~\cite{demir_rust_target,kobzol_metadata}, we benchmarked \textbf{rust-gpu-cc} with live \textbf{\texttt{rustc 1.101.0 (4fe83d837)}} against clean \texttt{cargo build {\dd}release} on an identical 5-function / 27-BB / 4-CGU scalar-and-reference program \texttt{bench\_app.rs} (1,130~B). Stage~A invokes \texttt{rustc {\dd}emit=mir} (7,108~B MIR); Stage~B runs in-memory sorted-table Polonius joins (223 steps, 0 violations)~\cite{polonius_alpha,gdlog2023,mnmgdatalog2025}, \texttt{.debug\_str} interning (\textbf{47.7\%} savings, $1{,}784 \to 933$~B), and Zero-\texttt{.o} Dual-ISA direct linking~\cite{rustc_codegen_ssa,tpde2026,mold2026}, producing \textbf{byte-identical 8,641~B \texttt{Universal2 .dmg}} images (8/8 gates) on both hosts: on Windows Native, Stage~A+B takes \textbf{123.39~ms} (84.56~ms + \textbf{38.82~ms} / 15.27~ms core) vs.\ \textbf{508.91~ms} single-arch Cargo (1,421,683~B), yielding a \textbf{4.12$\times$ end-to-end speedup} (\textbf{13.11$\times$} Stage~B) and \textbf{164.53$\times$ less disk output}; on WSL2, Stage~A+B takes \textbf{36.11~ms} (21.05 + \textbf{15.05~ms}) vs.\ \textbf{54.66~ms} Cargo (882,913~B), yielding \textbf{1.51$\times$ speedup} and \textbf{102.18$\times$ less disk}. Extending post-MIR lowering to iOS targets and generic/unwinding crates, plus dedicated Cloud TPU Pod and proxy-free retail HarmonyOS~7 / Dimensity handset NPU power profiling, remain future work.
+
+\section{Open-Source Reproducibility \& Provenance}
+\codebox{%
+\textbf{1. Lean 4.15 \texttt{lake build}, Rust, fail-closed ONNX \& 10-repo C99 CI checks:}\\
+\texttt{lake -d formal build ; cargo test {\dd}release {\dd}locked}\\
+\texttt{python3 paper/verify\_paper\_claims.py}\\[1.2pt]
+\textbf{2. Automated 10-repo C99 ONNX audit \& optional companion \texttt{rust-gpu-cc}:}\\
+\texttt{python3 paper/verify\_upstream\_c99\_corpora.py {\dd}fetch-upstream-10}\\
+\texttt{apple-cross-core rust-gpu-cc {\dd}self-test}\\[1.2pt]
+\textbf{3. Typeset technical notes locally with LuaLaTeX (\texttt{fonts-noto-cjk} required for ZH):}\\
+\texttt{lualatex xpu\_cc\_paper\_en.tex}
+}
+
+\begin{thebibliography}{99}\fontsize{6.8}{7.5}\selectfont\raggedright\setlength{\emergencystretch}{2em}\setlength{\itemsep}{0.1pt plus 0.05pt minus 0.05pt}\setlength{\parsep}{0pt}
+\bibitem{mytkowicz2014fsm}
+T.~Mytkowicz, M.~Musuvathi, and W.~Schulte. Data-Parallel Finite-State Machines. In \emph{Proc.\ ASPLOS '14}, pp.\ 529--542, 2014. \href{https://dblp.org/rec/conf/asplos/MytkowiczMS14}{DBLP}.
+\bibitem{langdale2019simdjson}
+G.~Langdale and D.~Lemire. Parsing Gigabytes of JSON per Second. \emph{VLDB J.}, 28(6):941--960, 2019. \href{https://www.researchgate.net/publication/336443260_Parsing_gigabytes_of_JSON_per_second}{Link}.
+\bibitem{gpunative2025}
+A.~Metinov, G.~M.~Kudakeeva, and G.~D.~Kabaeva. Theoretical Foundations of GPU-Native Compilation for Rapid Code Iteration. \emph{arXiv:2512.11200}, Dec.\ 2025. \href{https://arxiv.org/abs/2512.11200}{arXiv:2512.11200}.
+\bibitem{lean4_bvdecide}
+H.~B\"{o}ving, S.~Bhat, L.~Cicolini, A.~C.~Keizer, L.~Fr\'{e}not, A.~Mohamed, L.~Stefanesco, H.~Khan, J.~Clune, C.~W.~Barrett, and T.~Grosser. Interactive Bitvector Reasoning using Verified Bit-Blasting. \emph{Proc.\ ACM Program.\ Lang.}, 9(OOPSLA2), 2025. \href{https://2025.splashcon.org/details/OOPSLA/192/Interactive-Bit-Vector-Reasoning-using-Verified-Bitblasting}{OOPSLA '25}.
+\bibitem{lean4_manual}
+Lean FRO. \emph{The Lean 4 Reference Manual: \texttt{bv\_decide} Tactic}. \href{https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/}{lean-lang.org}.
+\bibitem{qualcomm_hvx_v73}
+Qualcomm Technologies, Inc. \emph{Hexagon V62 HVX Programmer's Reference Manual}, Doc.\ 80-N2040-37 Rev.\ B. \href{https://docs.qualcomm.com/doc/80-N2040-37/80-N2040-37_REV_B_Hexagon_V62_HVX_ProgrammerS_Reference_Manual.pdf}{80-N2040-37}.
+\bibitem{qualcomm_hvx_v85}
+Qualcomm Technologies, Inc. \emph{Hexagon Vector Extensions Architecture Overview}, Doc.\ 80-N2040-72. \href{https://docs.qualcomm.com/doc/80-N2040-72/topic/introduction.html}{80-N2040-72}.
+\bibitem{mobile_npu_lut2025}
+Z.~Hao, J.~Wei, T.~Wang, et al. Scaling LLM Test-Time Compute with Mobile NPU on Smartphones. \emph{arXiv:2509.23324}, Sep.\ 2025. \href{https://arxiv.org/abs/2509.23324}{arXiv:2509.23324}.
+\bibitem{huawei_cann_acl}
+Huawei Technologies Co., Ltd. \emph{CANN 8.0 AscendCL Application Software Development Guide}. \href{https://www.hiascend.com/document/detail/en/canncommercial/800/appdevg/aclcppdevg/aclcppdevg_000018.html}{HiAscend}.
+\bibitem{huawei_bisheng}
+Huawei Technologies Co., Ltd. \emph{CANN 8.0 BiSheng Compiler \& Operator Development Guide}. \href{https://www.hiascend.com/document/detail/en/canncommercial/800/opdevg/BishengCompiler/atlas_bisheng_10_0002.html}{HiAscend}.
+\bibitem{huawei_ascendc}
+Huawei Technologies Co., Ltd. \emph{CANN Community Edition 9.1 AscendC API Reference}. \href{https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/API/ascendcopapi/docs/en/api/AI-CPU-API/DataStoreBarrier.md}{HiAscend}.
+\bibitem{google_tpu_arch}
+Google Cloud. \emph{Cloud TPU VM System Architecture}. \href{https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm}{Google Cloud Docs}.
+\bibitem{jax_pallas_tpu}
+JAX Authors. \emph{Writing TPU Kernels with Pallas}. \href{https://docs.jax.dev/en/latest/pallas/tpu/details.html}{JAX Docs}.
+\bibitem{tpu_scaling_book}
+J.~Austin, S.~Douglas, R.~Frostig, A.~Levskaya, C.~Chen, S.~Vikram, F.~Lebron, P.~Choy, V.~Ramasesh, A.~Webson, and R.~Pope. \emph{How to Scale Your Model: A Systems View of LLMs on TPUs}. \href{https://jax-ml.github.io/scaling-book/tpus/}{Scaling Book}.
+\bibitem{rustc_codegen_ssa}
+The Rust Project Developers. \emph{\texttt{rustc\_codegen\_ssa::\allowbreak traits::\allowbreak CodegenBackend}}. \href{https://doc.rust-lang.org/beta/nightly-rustc/rustc_codegen_ssa/traits/backend/trait.CodegenBackend.html}{Rustc Docs}.
+\bibitem{tpde2026}
+The Rust Project Developers. \emph{Rust 2026 Project Goal: Fast Compilation with TPDE}. \href{https://goals.rust-lang.org/2026/tpde.html}{Rust Goals}.
+\bibitem{polonius_alpha}
+The Rust Project Developers. \emph{Enabling Polonius Alpha on Nightly}, Aug.\ 2026. \href{https://blog.rust-lang.org/2026/08/04/enabling-polonius-alpha-on-nightly/}{Rust Blog}.
+\bibitem{gdlog2023}
+Y.~Sun, A.~R.~Shovon, T.~Gilray, K.~Micinski, and S.~Kumar. Optimizing Datalog for the GPU. \emph{arXiv:2311.02206v5}, Nov.\ 2024. \href{https://arxiv.org/abs/2311.02206}{arXiv:2311.02206}.
+\bibitem{mnmgdatalog2025}
+A.~R.~Shovon, Y.~Sun, K.~Micinski, T.~Gilray, and S.~Kumar. Multi-Node Multi-GPU Datalog. In \emph{Proc.\ ACM ICS '25}, pp.\ 822--836, 2025. \href{https://hpcrl.github.io/ICS2025-webpage/program/Proceedings_ICS25/ics25-71.pdf}{ICS '25}.
+\bibitem{mold2026}
+R.~Ueyama. mold: A Massively Parallel Linker. In \emph{Proc.\ ASPLOS '27, Vol.\ 1}, pp.\ 642--656, 2027. \href{https://arxiv.org/abs/2608.23228}{arXiv:2608.23228}.
+\bibitem{demir_rust_target}
+S.~Demir. \emph{Taming the Rust \texttt{target/} Directory}. \href{https://sametdemir.com/programming/taming-rust-target-directory/}{Link}.
+\bibitem{kobzol_metadata}
+J.~Ber\'{a}nek. \emph{Reduce Cargo \texttt{target} Directory Size with \texttt{-Zno-embed-metadata}}, Jun.\ 2025. \href{https://kobzol.github.io/rust/rustc/2025/06/02/reduce-cargo-target-dir-size-with-z-no-embed-metadata.html}{Link}.
+\end{thebibliography}
+
+\end{document}

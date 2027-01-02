@@ -1,0 +1,11 @@
+{
+  "modelVersion": "6.0.0",
+  "name": "xpu_cc_hmos7_bench",
+  "version": "1.2.0",
+  "description": "HarmonyOS API 12+ (HMOS 7 / NEXT) Native C++ Stage-0 Dual-Homomorphism Kirin NPU Benchmark",
+  "main": "",
+  "author": "ShintoKosei",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {}
+}

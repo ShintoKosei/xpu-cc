@@ -1,0 +1,98 @@
+name: Release xpu-cc
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Compile & kernel-check Lean 4.15.0 formal proof library (`formal/`, zero sorry)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          auto-config: false
+          build: true
+          leanchecker: true
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Run full fail-closed verification suite & 10-repo C99 ONNX audit before release
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cargo test --release --locked
+          python3 -m pip install --upgrade numpy onnxruntime
+          python3 paper/verify_paper_claims.py
+          python3 paper/verify_upstream_c99_corpora.py --fetch-upstream-10
+
+      - name: Compile 3-page bilingual technical notes with LuaLaTeX (fonts-noto-cjk) & verify 3-page + ASCII CLI flags
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-science texlive-lang-chinese tex-gyre fonts-texgyre fonts-texgyre-math fonts-dejavu-core fonts-dejavu-mono fonts-noto-cjk
+          fc-cache -f
+          (cd paper && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_en.tex && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_en.tex)
+          (cd paper && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_zh.tex && lualatex -interaction=nonstopmode -halt-on-error xpu_cc_paper_zh.tex)
+          pdfinfo paper/xpu_cc_paper_en.pdf | grep -E "^Pages:\s+3$"
+          pdfinfo paper/xpu_cc_paper_zh.pdf | grep -E "^Pages:\s+3$"
+          pdftotext paper/xpu_cc_paper_en.pdf - | grep -F -- "--release"
+          pdftotext paper/xpu_cc_paper_zh.pdf - | grep -F -- "--release"
+
+      - name: Extract and validate bilingual CHANGELOG section
+        run: |
+          python3 - << 'PY'
+          import os, re
+          from pathlib import Path
+          tag = os.environ["GITHUB_REF_NAME"]
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## \[{re.escape(tag)}\][^\n]*\n(.*?)(?=^## \[|\Z)", text, re.M | re.S)
+          if not m:
+              raise SystemExit(f"Missing CHANGELOG.md section for {tag}")
+          body = m.group(1).strip() + "\n"
+          if "### English" not in body or "### 简体中文" not in body:
+              raise SystemExit(f"CHANGELOG.md section {tag} must include both ### English and ### 简体中文")
+          for bad in ("Roc" + "ket", "\u706b\u7bad", "Rou" + "te A", "\u8def\u7ebf A"):
+              if bad in body:
+                  raise SystemExit(f"Banned internal codename {bad!r} in release notes")
+          Path("release-notes.md").write_text(body, encoding="utf-8", newline="\n")
+          PY
+
+      - name: Upload ONNX model, 5 device kernels, provenance manifest, and titled technical notes to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REL_TITLE="xpu-cc ${GITHUB_REF_NAME} — 《跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链》"
+          ASSETS=(
+            "models/npu_dfa_16.onnx"
+            "benchmarks/hardware_env_provenance.json"
+            "kernels/hexagon_hvx_vlut32.c"
+            "kernels/ascend_aicore_dfa.cpp"
+            "kernels/dimensity_neuron_dfa.c"
+            "kernels/kirin_cann_nnrt_dfa.cpp"
+            "kernels/tpu_pallas_dfa.py"
+            "paper/verify_paper_claims.py"
+            "paper/verify_upstream_c99_corpora.py"
+            "paper/xpu_cc_paper_zh.pdf#《xpu-cc：跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链》（中文 Technical Note PDF）"
+            "paper/xpu_cc_paper_zh.tex#《xpu-cc：跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链》（中文 LaTeX 源码）"
+            "paper/xpu_cc_paper_en.pdf#xpu-cc: Formally Verified Lexical Monoid-Semiring Homomorphisms and Freestanding Multi-ISA Direct Linking (EN Technical Note PDF)"
+            "paper/xpu_cc_paper_en.tex#xpu-cc: Formally Verified Lexical Monoid-Semiring Homomorphisms and Freestanding Multi-ISA Direct Linking (EN LaTeX Source)"
+          )
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${ASSETS[@]}" --clobber
+            gh release edit "${GITHUB_REF_NAME}" --title "${REL_TITLE}" --notes-file release-notes.md
+          else
+            gh release create "${GITHUB_REF_NAME}" "${ASSETS[@]}" \
+              --title "${REL_TITLE}" \
+              --notes-file release-notes.md
+          fi

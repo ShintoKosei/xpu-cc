@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "track": "Worker-D Part 2 (Round 1: Tencent WeTest MediaTek Dimensity Flagship)",
+  "vendor": "mediatek",
+  "chip_family": "Dimensity 9000 / Dimensity 1200",
+  "platform": "wetest.qq.com (Tencent WeTest Cloud Real Device)",
+  "status": "SKIPPED_OR_UNAVAILABLE",
+  "verified_hardware": false,
+  "reason": "APK xpu_cc_mobile_bench.apk (20,046,601 B, v1.2.0) uploaded and parsed successfully on Tencent WeTest, and idle Dimensity flagship devices were located across both public device pools (Xiaomi Redmi K50 Pro / Dimensity 9000 on 安卓真机公有云2; vivo X70 / Dimensity 1200 and OPPO Reno3 / Dimensity 1000L on 安卓真机公有云), but session launch failed on WeTest backend billing check with verbatim modal: \"开启调试失败 balance isn't enough\" (确认消费: 消费产品 云手机（已停售） - 云手机 (分钟), 可用额度: 0 分钟).",
+  "preuploaded_apk": {
+    "local_path": "A:/dev/saved-ipas/wetest-apk-build/xpu_cc_mobile_bench.apk",
+    "bytes": 20046601,
+    "sha256": "1a97bb249fe29a3eedc1bcef7c91b8be8f73686713a6228a717bff4fd5904788",
+    "package_name": "io.xpucc.mobilebench",
+    "main_activity": "io.xpucc.mobilebench/.MainActivity",
+    "wetest_parsed_display": "XPU-CC Mobile Bench | 版本：1.2.0 | 大小：19.1M | 上传日期：2027-01-02 16:09"
+  },
+  "idle_dimensity_devices_attempted": [
+    {
+      "attempt": 1,
+      "device_id": "10589",
+      "brand": "Xiaomi",
+      "marketing_name": "小米 Redmi K50 Pro",
+      "hardware_model": "22021211RC",
+      "android_version": "14",
+      "resolution": "2400x1080",
+      "soc": "联发科 Dimensity 9000",
+      "device_cloud_pool": "安卓真机公有云2",
+      "device_status": "空闲",
+      "consume_dialog_verbatim": "确认消费 消费产品： 云手机（已停售） - 云手机 (分钟) 可用额度： 0 分钟 使用额度： 先使用后扣除",
+      "error_modal_verbatim": "开启调试失败 balance isn't enough 知道了"
+    },
+    {
+      "attempt": 2,
+      "device_id": "4331",
+      "brand": "OPPO",
+      "marketing_name": "OPPO Reno3 (Pool-1 quota cross-check alongside key=7748 Vivo X70 Dimensity 1200)",
+      "hardware_model": "PDCM00",
+      "android_version": "10",
+      "resolution": "1080x2400",
+      "soc": "联发科 天玑1000L",
+      "device_cloud_pool": "安卓真机公有云",
+      "device_status": "空闲",
+      "consume_dialog_verbatim": "确认消费 消费产品： 云手机（已停售） - 云手机 (分钟) 可用额度： 0 分钟 使用额度： 先使用后扣除",
+      "error_modal_verbatim": "开启调试失败 balance isn't enough 知道了"
+    }
+  ],
+  "other_idle_dimensity_inventory_sampled": [
+    {
+      "device_id": "7748",
+      "marketing_name": "Vivo X70",
+      "hardware_model": "V2133A",
+      "android_version": "13",
+      "soc": "联发科 MT6893 天玑 1200 (6 nm)",
+      "device_cloud_pool": "安卓真机公有云"
+    },
+    {
+      "device_id": "7788",
+      "marketing_name": "红米Note10Pro",
+      "hardware_model": "M2104K10AC",
+      "android_version": "13",
+      "soc": "联发科 MT6893 天玑 1200 (6 nm)",
+      "device_cloud_pool": "安卓真机公有云2"
+    },
+    {
+      "device_id": "9411",
+      "marketing_name": "vivo S9",
+      "hardware_model": "V2072A",
+      "android_version": "13",
+      "soc": "联发科 MT6891Z 天玑 1100 5G",
+      "device_cloud_pool": "安卓真机公有云2"
+    }
+  ],
+  "zero_occupation_audit": {
+    "my_devices_active_count": 0,
+    "extra_debug_tabs_open": 0,
+    "verified_at_utc": "2027-01-02T08:18:10Z"
+  },
+  "log_file": "benchmarks/logs/wetest_dimensity_live.log",
+  "checked_at": "2027-01-02T08:18:10Z",
+  "metrics": null
+}

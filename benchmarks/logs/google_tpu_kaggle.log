@@ -1,0 +1,12 @@
+[2027-01-02T08:46:15Z] [Worker-F] Connected via persistent single-session CDP multiplexer http://127.0.0.1:19222/status (connected=true, direct 9222 WebSocket strictly avoided).
+[2027-01-02T08:46:25Z] [Worker-F] Created isolated background child tab targetId=DA5656524B0CE25A4B455AC705041BEE -> https://www.kaggle.com/code (existing Kaggle tab DBC094BDD67CF2415430781D5E1039BA and all peer/user tabs untouched).
+[2027-01-02T08:46:48Z] [Worker-F] Clicked "New Notebook" inside isolated tab -> navigated to Kaggle Notebook Editor (https://www.kaggle.com/code/<redacted>/notebookb644e0afc1/edit).
+[2027-01-02T08:47:20Z] [Worker-F] Expanded right sidebar "Session options". Accelerator selector is gated by two mandatory account verification requirements (verbatim DOM text):
+  1) "Want more power? Access GPU/TPU at no cost or turn on an internet connection. Get phone verified"
+  2) "Additionally, some accelerators, such as TPUs, require identity verification. Verify identity"
+[2027-01-02T08:47:55Z] [Worker-F] Audited top toolbar "Settings -> Accelerator" menu items:
+  - "None" (selected=true, aria-disabled=null)
+  - "GPU T4 x2" (selected=false, aria-disabled="true")
+  - "TPU v5e-8" (selected=false, aria-disabled="true")
+[2027-01-02T08:47:58Z] [Worker-F] Declined CPU-only execution per hardware-honesty rule; verified Draft Session remained "off (run a cell to start)" and "View Active Events" reported "No Active Events" (0 active sessions).
+[2027-01-02T08:48:00Z] [Worker-F] Closed temporary child tab DA5656524B0CE25A4B455AC705041BEE via Target.closeTarget; verified Target.getTargets removal (our_gone=true, orig_kaggle_intact=true) and confirmed benchmarks/results/google_tpu_v5e_1.json untouched.

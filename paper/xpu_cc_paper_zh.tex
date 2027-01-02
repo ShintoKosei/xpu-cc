@@ -1,0 +1,420 @@
+% !TEX program = lualatex
+% Compile strictly with LuaLaTeX (`lualatex xpu_cc_paper_zh.tex`) with `fonts-noto-cjk` installed.
+\RequirePackage{fix-cm}
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,top=12.2mm,bottom=12.2mm,left=12.8mm,right=12.8mm,columnsep=5.2mm]{geometry}
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}[AutoFakeSlant=0.15, Scale=0.93]{Noto Serif CJK SC}
+\babelfont{sf}[AutoFakeSlant=0.15, Scale=0.93]{Noto Sans CJK SC}
+\babelfont{tt}[Ligatures=TeXOff, RawFeature=-tlig, Scale=0.80]{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[unicode]{hyperref}
+
+\definecolor{primary}{RGB}{18,74,142}
+\definecolor{accent}{RGB}{16,112,80}
+\definecolor{gpucol}{RGB}{148,58,14}
+\definecolor{codebg}{RGB}{245,247,250}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={《xpu-cc 开源项目工程技术说明：跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链》},
+  pdfauthor={ShintoKosei}
+}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=3pt}
+\setlength{\leftmargini}{1.35em}
+\makeatletter
+\def\@listI{\leftmargin\leftmargini \parsep 0pt \topsep 2pt \itemsep 1.2pt}
+\let\@listi\@listI
+\@listi
+\makeatother
+\setcounter{topnumber}{1}
+\setcounter{dbltopnumber}{1}
+
+\setlength{\parskip}{1.9pt plus 0.5pt minus 0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\linespread{1.005}
+
+\newfontfamily\latinbibfont{TeX Gyre Termes}
+\newcommand{\apos}{{\latinbibfont\char39}}
+\newcommand{\dd}{-\kern0.065em-}
+\newcommand{\tcell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+\newcommand{\tcellr}[1]{\begin{tabular}[t]{@{}r@{}}#1\end{tabular}}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.5ex \@plus -0.35ex \@minus -0.2ex}%
+  {0.55ex \@plus 0.15ex}%
+  {\raggedright\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.15ex \@plus -0.25ex \@minus -0.15ex}%
+  {0.35ex \@plus 0.1ex}%
+  {\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+
+\newtheoremstyle{zhclean}%
+  {2.5pt}{2.5pt}%
+  {\upshape}%
+  {}%
+  {\bfseries}%
+  {}%
+  {0.5em}%
+  {\thmname{#1}\thmnumber{~#2}\thmnote{（#3）}}
+\theoremstyle{zhclean}
+\newtheorem{theorem}{定理}
+\newtheorem{definition}{定义}
+
+\makeatletter
+\renewenvironment{proof}[1][证明]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep1.8\p@\@plus0.8\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\bfseries #1\hspace{0.5em}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+\newcommand{\takeaway}[2]{%
+  \vspace{2pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{1.5pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{1.5pt}%
+    }%
+  }\vspace{2pt}%
+}
+
+\newcommand{\codebox}[1]{%
+  \vspace{1.5pt}\noindent\colorbox{codebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{1.8pt}\scriptsize #1\vspace{1.8pt}%
+    }%
+  }\vspace{1.5pt}%
+}
+
+\title{\vspace{-11.5mm}\textbf{\Large xpu-cc 开源项目工程技术说明（Technical Note）\kern-0.26em：\\跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链}}
+\author{\small\textbf{ShintoKosei}（开源项目技术白皮书 / Open-Source Project Technical Note）\\
+\small\texttt{github.com/ShintoKosei/xpu-cc} $\cdot$ \texttt{github.com/ShintoKosei/apple-cross-action}}
+\date{\small 2027 年 1 月 $\cdot$ 开源构件 \texttt{xpu-cc v1.2.0}（Lean 4.15 纯 \texttt{Init} 内核证明、多平台 XPU 计时边界与环境溯源）\vspace{-3mm}}
+
+\begin{document}
+\setlength{\abovedisplayskip}{3.5pt plus 1pt minus 0.8pt}
+\setlength{\belowdisplayskip}{3.5pt plus 1pt minus 0.8pt}
+\setlength{\abovedisplayshortskip}{2.5pt plus 1pt minus 0.5pt}
+\setlength{\belowdisplayshortskip}{2.5pt plus 1pt minus 0.5pt}
+\maketitle
+
+\begin{abstract}
+\vspace{-1.5mm}
+在 \textbf{xpu-cc} 体系中，\textbf{XPU} 指异构算力加速器超集 $\mathcal{X} = \mathrm{GPU} \cup \mathrm{NPU} \cup \mathrm{TPU}$（覆盖 SIMT GPU、端侧 NPU、华为昇腾达芬奇 AI Core 与 Google Cloud TPU，并含 CPU-SIMD/WASI 锁步兜底）。编译前端的词法注释/字符串掩码（Lexical Masking）因跨字节转义与定界符依赖而长期串行执行，难以同时利用 GPU 线程束与无分支 NPU/TPU 矩阵核。
+
+本文的核心数学贡献是在 9 状态词法掩码单子 $(Q^Q, \circ)$ 上建立了\textbf{两套经 Lean~4 机器验证的代数同态映射}：（1）面向 \textbf{SIMT GPU} 的\textbf{64 位紧凑半字节同态} $\Psi : Q^Q \to \mathtt{BitVec\ 64}$，配合面向\textbf{受限独立（Freestanding）C99/ObjC 子集}的 68 操作码双架构（\texttt{arm64}+\texttt{x86\_64}）后端与内存 \texttt{dyld4} 直链器（遇到完整 ISO C99/C++ 复杂语法时自动 Fail-Open 回退至 \texttt{clang}+\texttt{ld64.lld}）；（2）面向 \textbf{NPU/TPU 矩阵核}的\textbf{单热半环矩阵同态} $\Phi : Q^Q \to \{0,1\}^{9\times 9}$（及 $16\times 16$ 分形扩充 $\widehat{\Phi}$），将状态复合 $\delta_{b_2}\circ\delta_{b_1}$ 精确转化为矩阵乘法 $M_{b_1}\cdot M_{b_2}$，在 \texttt{INT8}/\texttt{FP16}/\texttt{BF16} 下保证零溢出与零舍入漂移。全系统通过 \textbf{Lean~4.15 纯 \texttt{Init} 内核证明}（11 模块 / 137 定理，$589{,}824$ 组 \texttt{Fin 256} 状态三元组与全位宽指令/半精度定理，0 \texttt{bv\_decide} / 0 \texttt{sorry}，经 \texttt{lean4checker} 独立重放）。实验显式区分\textbf{纯显存常驻 \texttt{[HBM-only]}}、\textbf{含总线往返 \texttt{[PCIe E2E]}} 与\textbf{统一内存 \texttt{[UMA]} 零拷贝}三类计时口径及三层边界：（a）\textbf{全语法词法掩码跨架构实测}：在 \textbf{49 个未裁剪 C99 文件}（41,976 行）与 16~MiB 压力集上，海光 \texttt{DCU K100\_AI} \texttt{hipcc} $\Psi$-扫描达 \textbf{41.06~GiB/s \texttt{[HBM-only]}} 与 \textbf{4.45~GiB/s \texttt{[PCIe E2E]}}（9.22$\times$ 总线差距，ROCm $\Phi$ 216.19~MiB/s），华为昇腾 \textbf{\texttt{Ascend 910B/910C}} 达 \textbf{58.27/50.54~MiB/s \texttt{[HBM-only]}}（$16^2$ 分形较 $9^2$ 快 \textbf{1.57$\times$--1.59$\times$}、较 ORT CPU 快 \textbf{21.15$\times$}，实编 \texttt{bisheng} \texttt{.o} 与 \texttt{atc .om}），天数 \texttt{BI-V100} 达 \textbf{26.33~MiB/s \texttt{[HBM-only]}}，RTX~4090 \texttt{DmlEP}/\texttt{CUDAEP} 达 \textbf{88.96--89.34}/\textbf{79.75~MiB/s \texttt{[PCIe E2E]}}，全部 \textbf{0 位误差}；（b）\textbf{受限子集与宿主桩封包}：RTX~4090 零 \texttt{nvcc} PTX64 2.35~GiB/s，128-TU 冷构建 242.62~ms、400-TU 直链 0.26~ms、\allowbreak\texttt{gumbo-parser} 加速 6.30$\times$；（c）\textbf{rust-gpu-cc（\texttt{rustc 1.101.0}）}：5 函数 MIR 子集在 WSL2（36.11~ms）与 Windows（123.39~ms，\textbf{4.12$\times$ 提速}）产出一致 8,641~B \texttt{Universal2 .dmg}，磁盘写入降 \textbf{102.2$\times$--164.5$\times$}。
+\end{abstract}
+
+\section{异构 XPU 硬件特征与研究边界界定}
+既有并行扫描方案（如 \texttt{simdjson}~\cite{langdale2019simdjson} 与 GPU 有限状态机~\cite{mytkowicz2014fsm,gpunative2025}）多聚焦单一硬件形态，而真实构建环境横跨三类执行原语截然不同的加速器：
+\begin{enumerate}
+  \item \textbf{SIMT GPU（CUDA / Vulkan / Metal 及移动端 UMA）：} 具备线程束位洗牌与通用 ALU，既可执行 $\Psi$-单子词法扫描，亦可卸载受限子集的机器码编码、Mach-O 重定位表重映射与 4~KiB 页 SHA-256 代码签名哈希。
+  \item \textbf{端侧 NPU 与昇腾达芬奇 AI Core：} 智能手机等端侧 NPU 具备高能效比低精度算力背景~\cite{mobile_npu_lut2025}，其底层主要暴露定长矩阵乘加核（如华为昇腾 $16^3$ Cube \texttt{Mmad}~\cite{huawei_cann_acl,huawei_bisheng}）或专用硬件向量查表指令（如高通 Hexagon \texttt{vlut32}~\cite{qualcomm_hvx_v73,qualcomm_hvx_v85}），但缺乏分支预测器与线程束随机洗牌能力。
+  \item \textbf{云端 TPU：} Google Cloud TPU~\cite{google_tpu_arch} 提供 $256\times 256$ 脉动阵列 MXU，要求数据按 $(8, 128)$ 对齐装入 \texttt{VMEM}。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=primary!80, fill=primary!6, rounded corners=2pt, align=center, font=\scriptsize\sffamily, inner xsep=1.1mm, inner ysep=1.0mm, line width=0.55pt},
+  gpubox/.style={draw=gpucol!85, fill=gpucol!8, rounded corners=2pt, align=center, font=\scriptsize\sffamily, inner xsep=1.1mm, inner ysep=1.0mm, line width=0.55pt},
+  hw/.style={draw=accent!85, fill=accent!10, rounded corners=2pt, align=center, font=\fontsize{6.3}{7.3}\selectfont\sffamily, inner xsep=0.45mm, inner ysep=0.8mm, minimum width=19.2mm, minimum height=10.4mm, line width=0.5pt},
+  grp/.style={draw=accent!65, dashed, fill=accent!4, rounded corners=2.5pt, inner sep=0.95mm, line width=0.55pt},
+  arr/.style={-{Stealth[length=1.7mm]}, thick, draw=primary!80}
+]
+  \node[box, minimum width=86.6mm, text width=83.6mm] (monoid) {%
+    \textbf{Lean 4.15 形式化验证 9 状态词法掩码单子 $(Q^Q, \circ)$}\\
+    11 模块 / 137 定理纯 \texttt{Init} 内核证明（\texttt{lean4checker} 重放）$\cdot$ 全语法扫描%
+  };
+
+  \node[gpubox, minimum width=41.8mm, text width=39.2mm, anchor=north west] (psi)
+    at ([yshift=-3.3mm]monoid.south west) {%
+    \textbf{同态映射 $\Psi$（SIMT GPU）}\\
+    64 位紧凑半字节转移字\\
+    线程束扫描 + 68 操作码后端%
+  };
+  \node[box, minimum width=41.8mm, text width=39.2mm, anchor=north east] (phi)
+    at ([yshift=-3.3mm]monoid.south east) {%
+    \textbf{同态映射 $\Phi$（NPU / TPU）}\\
+    $9\times 9$ / $16\times 16$ 单热转移矩阵\\
+    $\log_2 K$ 层批量半环 GEMM%
+  };
+
+  \node[hw, anchor=north west] (onnx)
+    at ([xshift=0.95mm, yshift=-4.45mm]phi.south west) {%
+    \textbf{端侧 NPU}\\ONNX Opset 18\\DML/CUDA/ORT%
+  };
+  \node[hw, right=1.5mm of onnx] (hvx) {%
+    \textbf{Hexagon HVX}\\1024 位 V73\\单包 \texttt{vlut32}%
+  };
+  \node[hw, below=2.0mm of onnx] (asc) {%
+    \textbf{昇腾 Cube}\\64 KiB UB 常驻\\$16^3$ \texttt{Mmad}%
+  };
+  \node[hw, below=2.0mm of hvx] (tpu) {%
+    \textbf{云端 TPU}\\$(8,128)$ VMEM\\$256^2$ MXU%
+  };
+
+  \begin{scope}[on background layer]
+    \node[grp, fit=(onnx)(hvx)(asc)(tpu)] (phigroup) {};
+  \end{scope}
+
+  \node[gpubox, minimum width=41.8mm, text width=39.2mm, minimum height=24.7mm, anchor=north] (gpu)
+    at (psi.south |- phigroup.north) {%
+    \textbf{GPU 支柱}\\[1.5pt]
+    CUDA / Vulkan / Metal / UMA\\
+    68 操作码受限子集内存直链\\
+    超界语法自动 Fail-Open%
+  };
+
+  \draw[arr, draw=gpucol!85] (monoid.south -| psi.north) -- (psi.north);
+  \draw[arr] (monoid.south -| phi.north) -- (phi.north);
+  \draw[arr, draw=gpucol!85] (psi.south) -- (gpu.north);
+  \draw[arr, draw=accent!85] (phi.south) -- (phigroup.north);
+\end{tikzpicture}
+\caption{\texttt{xpu-cc} 双同态架构与能力边界：$\Psi$ 与 $\Phi$ 对任意 C99/ObjC/MIR 源码执行全语法 Stage-0 词法掩码；Stage-1..3 内存出码与直链仅针对 68 操作码独立子集（超界语法自动 Fail-Open 至 Clang/LLD）。}
+\label{fig:arch}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\caption{XPU（$\mathrm{GPU} \cup \mathrm{NPU} \cup \mathrm{TPU}$）硬件映射与实测矩阵。显式标注 \texttt{[HBM-only]}、\texttt{[PCIe E2E]} 与 \texttt{[UMA]} 计时边界；受配额或平台门禁限制的目标如实披露 \texttt{SKIPPED\_OR\_UNAVAILABLE}。}
+\label{tab:hw}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{46mm} r@{}}
+\toprule
+\textbf{XPU 支柱与目标芯片} & \textbf{导出构件} & \textbf{底层硬件原语与片上存储分块几何} & \textbf{多平台真机实测与计时边界（RTX 4090 + 国产 XPU + 移动端）} & \textbf{目标芯片规格} \\
+\midrule
+\tcell{\textbf{SIMT GPU}\\(CUDA/HIP/Vk)} & \tcell{\texttt{gpu\_kernels}\\(PTX/HIP/SPIR-V)} & $\Psi$ 64 位线程束扫描 + 68 操作码子集出码 + \texttt{dyld4} 重定位 + SHA-256 & 海光 \texttt{K100\_AI} \textbf{41.06}/\textbf{4.45~GiB/s} (\texttt{[HBM]}/\texttt{[PCIe]})；RTX~4090 2.35~GiB/s；一加 15 \texttt{Adreno 840} 0.3578~GiB/s \texttt{[UMA]} & \tcellr{82.6 TFLOPS\\(4090)} \\
+\tcell{\textbf{通用半环张量}\\(ONNX / ROCm)} & \tcell{\texttt{npu\_dfa\_16.onnx}\\(86,708 B)} & $\Phi$ Opset~18 \texttt{Gather}($256\times 9^2$) + 4 层 \texttt{MatMul} 归约树（及 $16^2$ PyTorch 半环核） & RTX~4090 \texttt{DmlEP}/\texttt{CUDAEP} \textbf{89.34}/\textbf{79.75~MiB/s} \texttt{[PCIe E2E]}；天数 \texttt{BI-V100} \textbf{26.33~MiB/s} \texttt{[HBM-only]} & \tcellr{34--1,321\\TOPS} \\
+\tcell{\textbf{高通 Hexagon}\\与端侧鸿蒙 \texttt{.hap}} & \tcell{\texttt{hexagon\_hvx\_vlut32.c}\\\texttt{harmonyos\_hmos7/}} & Hexagon 1024 位单包 \texttt{vlut32}~\cite{qualcomm_hvx_v73,qualcomm_hvx_v85}；HMOS~7 双路径 \texttt{MSLite}/\texttt{NNRt} 32~B 对齐 C++17 & 一加 15 实编 3,872~B \texttt{vlut32}；HMOS~7 (\texttt{SDK 26.0.1}) 已签名 2.88~MiB \texttt{.hap} + WSL2 \texttt{-Werror} 自检（云端代理拦截标 \texttt{SKIPPED}） & \tcellr{45 TOPS\\(2.8 W)} \\
+\tcell{\textbf{华为昇腾 AI Core}\\(\texttt{910B} / \texttt{910C} Cube)} & \tcell{\texttt{ascend\_aicore\_dfa.cpp}\\(10,937 B / \texttt{.om})} & \texttt{AscendC} \texttt{TPipe}/\texttt{TQue}；$\mathrm{diag}(M_b, I_7)$ 对齐 $16^3$ Cube 使 64~KiB LUT 常驻 \texttt{UB}~\cite{huawei_cann_acl,huawei_bisheng,huawei_ascendc} & 物理 \textbf{\texttt{Ascend 910B}} (\textbf{58.27~MiB/s} \texttt{[HBM-only]}，\texttt{bisheng} 33.6~KB \texttt{.o} + \texttt{atc .om}) 与 \textbf{\texttt{910C}} (\textbf{50.54~MiB/s}，分形提速 1.59$\times$) & \tcellr{640 TOPS\\(910B/C)} \\
+\tcell{\textbf{Google Cloud TPU}\\(v5e / v6e / v7)} & \tcell{\texttt{tpu\_pallas\_dfa.py}\\(2,965 B)} & JAX \texttt{Pallas} $(8, 128)$ \texttt{VMEM} 分块 + $256\times 256$ 脉动 \texttt{MXU} 关联扫描~\cite{google_tpu_arch,jax_pallas_tpu,tpu_scaling_book} & AST 与关联扫描核验；Colab \texttt{v5e-1} HTTP \texttt{503} 与 Kaggle \texttt{v5e-8} 实名门禁如实归档 \texttt{SKIPPED\_OR\_UNAVAILABLE} & \tcellr{918 TOPS\\(v6e)} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+为明确开源项目的工程能力边界，系统严格解耦两个层次（图~\ref{fig:arch}）：\textbf{Stage-0 词法注释/字符串掩码层}通过 $\Psi$ 与 $\Phi$ 支持\emph{未经任何语法裁剪的完整 C99/ObjC/MIR 源码}；而\textbf{Stage-1..3 进程内编译与零 \texttt{lld} 直链层}明确定位为面向\emph{独立受限子集（Freestanding Subset）与字节码宿主启动桩}的快速通道，超界语法在混合模式下确定性回退至外部 \texttt{clang} 与 \texttt{ld64.lld}。
+
+\section{双同态代数理论与 Lean 4 形式化证明}
+设 9 状态词法掩码自动机为 $\mathcal{A} = (Q, \Sigma, \delta, q_0)$，其中 $Q = \{0,\dots,8\}$ 编码经行拼接后的标准非嵌套 C 族词法状态（常规代码 $q_0$、斜杠 $q_1$、行注释 $q_2$、非嵌套块注释 $q_3,q_4$、字符串 $q_5,q_6$、字符 $q_7,q_8$；嵌套块注释与原始字符串属非正则扩展），输入划分为 7 个等价类 $\mathcal{C}$。
+
+\begin{definition}[GPU 紧凑半字节与 NPU/TPU 单热矩阵双嵌入]
+对任意转移映射 $f : Q \to Q$，定义：
+（1）\textbf{GPU 64 位紧凑单子字} $\Psi(f) = \bigvee_{s=0}^{8} (f(s) \ll 4s) \in \mathtt{BitVec\ 64}$，位级复合为
+{\small\[\begin{aligned}
+  &\mathtt{compose}\bigl(\Psi(f), \Psi(g)\bigr) = \\
+  &\ \bigvee_{s=0}^{8}\!\Bigl(\bigl((\Psi(g)\!\gg\!4((\Psi(f)\!\gg\!4s)\,\&\,\mathtt{0xF}))\,\&\,\mathtt{0xF}\bigr)\!\ll\!4s\Bigr)\text{；}
+\end{aligned}\]}
+（2）\textbf{NPU/TPU 单热行转移矩阵} $\Phi(f) \in \{0,1\}^{9\times 9}$，满足 $\Phi(f)_{i, j} = \mathbb{I}[f(i) = j]$（$\forall i, j \in Q$）。
+\end{definition}
+
+\begin{theorem}[GPU 紧凑单子同态与普通字节幂等折叠]
+\label{thm:gpu}
+对任意 $f, g : Q \to Q$ 有 $\mathtt{compose}(\Psi(f), \Psi(g)) = \Psi(g \circ f)$，且非触发普通字节字 $M_{\mathrm{plain}} = \mathtt{0x0000000775533200}_{16}$ 满足 $\mathtt{compose}(M_{\mathrm{plain}}, M_{\mathrm{plain}}) = M_{\mathrm{plain}}$。
+\end{theorem}
+\begin{proof}
+$\mathtt{compose}(\Psi(f), \Psi(g))$ 的第 $s$ 个半字节提取 $\Psi(g)$ 的第 $f(s)$ 个半字节 $g(f(s))$。为规避 Lean~4.15 中 \texttt{bv\_decide}~\cite{lean4_bvdecide,lean4_manual} 异步反射常量 \texttt{\_reflection\_def} 在外部独立校验器 \texttt{lean4checker} 下的重放限制，\texttt{plain\_monoid\_idempotent}、结合律与完整字节域定理 \texttt{gpu\_packed\_full\_byte\_homomorphism} 均直接由纯 \texttt{Init} 内核逐位外延（\texttt{BitVec.eq\_of\_getLsbD\_eq}）与 \texttt{decide} 完成零公理机器证明。
+\end{proof}
+
+\begin{theorem}[NPU/TPU 半环矩阵同态定理]
+\label{thm:hom}
+对任意字节对 $(b_1, b_2) \in \Sigma^2$ 及状态 $i, k \in Q$，标准矩阵乘法满足：
+\begin{equation}
+\begin{aligned}
+  \bigl(\Phi(\delta_{b_1}) \cdot \Phi(\delta_{b_2})\bigr)_{i, k}
+  &= \sum_{j=0}^{8} \Phi(\delta_{b_1})_{i, j}\,\Phi(\delta_{b_2})_{j, k} \\
+  &= \Phi(\delta_{b_2} \circ \delta_{b_1})_{i, k}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\Phi(\delta_{b_1})$ 第 $i$ 行仅在唯一列 $j^* = \delta_{b_1}(i)$ 处为 $1$，其余列全为 $0$，求和退化为单项 $\Phi(\delta_{b_2})_{j^*, k} = \mathbb{I}[\delta_{b_2}(\delta_{b_1}(i)) = k]$。已在 Lean~4 中经商分解引理 \texttt{stepRawFin256\_eq\_stepClass} 证出完整字节域定理 \texttt{npu\_tpu\_full\_byte\_\allowbreak homomorphism}（$\forall b_1,b_2\in\mathtt{Fin\ 256}$，覆盖 $589{,}824$ 三元组，CI \texttt{lake build} 实编）。
+\end{proof}
+
+\begin{theorem}[任意深度无溢出与半精度零漂移定理]
+\label{thm:exact}
+任意 $K \ge 1$ 字节的乘积 $P = M_{b_1}\cdots M_{b_K}$ 恒保持单热二值性（$P_{i,j}\in\{0,1\}$，$\sum_j P_{i,j}=1$），内积累加峰值恒不超过 $1$。故在 \texttt{INT8}、\allowbreak\texttt{FP16} 或 \texttt{BF16} 脉动阵列上执行 $\log_2 K$ 层批量 GEMM 零溢出、零舍入漂移，且与 GPU $\Psi$-扫描逐位等价。
+\end{theorem}
+
+\takeaway{纯 \texttt{Init} Lean~4.15 证明库与端侧 NPU / 鸿蒙 7 工程边界}{\texttt{formal/Formal/*.lean}（11 文件 / 137 项定理，0 \texttt{bv\_decide} / 0 \texttt{sorry} / 0 \texttt{axiom}，通过 \texttt{lake build {\dd}wfail} 与 \texttt{lean4checker} 重放）证明了四架构全位宽指令往返、SIMT 屏障无死锁、CFG 互模拟及 \texttt{FP16} $[-2048, 2048]$ 分块重归一化同态。仓内随附 51 文件纯血鸿蒙~7（\texttt{SDK 26.0.1}）双路径 \texttt{MSLite}/\texttt{NNRt} 原生 C++17 \texttt{.hap} 工程（通过 240 次 32~B 对齐自检与真机 \texttt{Mate 90 Air} 离线 ECC 签名；AGC 受本机代理拦截、WeTest 0 分钟余额与三星跨顶级域 SSO 隔离均如实归档为 \texttt{SKIPPED\_OR\_UNAVAILABLE}）。}
+
+\section{五大硬件映射与语法子集边界声明}
+\textbf{1. 片上存储几何适配（表~\ref{tab:hw}）：} 昇腾 AI Core 采用分块单位阵填充 $\widehat{M}_b = \mathrm{diag}(M_b, I_7)$ 对齐硬件 $16^3$ \texttt{INT8} Cube 分形块，使 $256\times 16\times 16 = 64~\text{KiB}$ 查找表完整常驻 192~KiB 片上 \texttt{UB}；Hexagon V73 单包并行查表 128 字节；云端 TPU 按 $(8, 128)$ 切分装入 \texttt{VMEM}。
+
+\begin{table}[!b]
+\centering
+\caption{物理 RTX~4090（1 热身 + 5 采样 Median / P95）内核与端到端受限子集 / 混合流水线实测。}
+\label{tab:gpu}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{22.0mm} >{\raggedright\arraybackslash}p{16.2mm} >{\raggedleft\arraybackslash}p{18.2mm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{RTX 4090 工作负载} & \textbf{宿主 / 后端} & \textbf{Median (P95)} & \textbf{对比 / 产物校验} \\
+\midrule
+9 态词法 DFA \mbox{(4~MiB)} & Win \texttt{win-cuda} & \textbf{2.35~GiB/s} (1.66~ms) & \textbf{2.29$\times$} vs Win CPU (1.02~GiB/s) \\
+68 操作码 L2 (64~TU) & WSL2 \texttt{wsl2-cuda} & \textbf{9,362.5~TU/s} (11,095) & \textbf{2.09$\times$} vs WSL2 CPU (4,477~TU/s) \\
+4~KiB 页 SHA-256 (16~MiB) & Win \texttt{cpu-simd}/CUDA & \textbf{27.32} / 3.94~GiB/s & CPU SHA-NI 零 PCIe 开销占优 \\
+128-TU 双架构冷构建 & WSL2 / Win (\texttt{PATH=""}) & \textbf{242.62} / 404.13~ms & 双端逐字节一致 19,401~B (8/8) \\
+400-TU 零 \texttt{lld} 直链 & Win (core 54.77~ms) & \textbf{178.43~ms} (187.93) & 直链 \textbf{0.26~ms}，一致 18,478~B \\
+0~Hz \texttt{gpu-daemon} 16-TU & WSL2 (core \textbf{0.262~ms}) & \textbf{3.21~ms} (3.44~ms) & 0 残留进程，Win 30.04~ms \\
+\texttt{gumbo-parser} (12~TU) & WSL2 GPU OFF$\to$ON & \tcellr{429.62$\to$\\\textbf{67.55~ms}} & \textbf{6.302$\times$}（12/12 GPU，直链 0.30~ms） \\
+WASI \texttt{+simd128} & Node 24.18 (4.86~MiB) & \textbf{15.46~MiB/s} / 502.0~ms & V8 编译 18.9~ms，零子进程沙盒 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{2. 68 操作码后端与 \texttt{rust-gpu-cc} 的明确语法边界（避免过度宣称）：}
+不同于支持全语法的 Stage-0 词法同态层，无 Clang 进程内 68 操作码后端（\texttt{gpu\_cc}）明确定位为\textbf{轻量独立子集编译器}，而非完整替代 LLVM/Clang 优化管线：
+\begin{itemize}
+  \item \textbf{已支持独立 C99/ObjC 子集：} 本地 \texttt{\#define}/\allowbreak\texttt{\#if}/\allowbreak\texttt{\#include} 宏预处理；8/16/32/64 位整数、指针、定长数组、\allowbreak\texttt{enum}、自然对齐 \texttt{struct} 及 \texttt{\_\_DATA} 全局字节表；结构化控制流（\texttt{if}/\texttt{while}/\texttt{do}/\texttt{for}/\texttt{switch}/\texttt{goto}）；Apple \texttt{arm64}/\texttt{x86\_64} Objective-C 类与消息发送 ABI；采用线性栈槽分配加 \texttt{-O1} 窥孔折叠（未做全局图着色寄存器分配）。
+  \item \textbf{超界语法与自动 Fail-Open 回退：} 无 Clang 模式下不支持浮点/SIMD 内联函数、位域、变长数组/\texttt{alloca}、\allowbreak\texttt{setjmp}/\allowbreak\texttt{longjmp}、\allowbreak\texttt{\_\_thread} 及 C++ 模板/异常。在混合模式（\texttt{gpu-hybrid-compile}）下，含超界语法的编译单元自动回退至 \texttt{clang}（含 Auto-Multi-PCH）与 \texttt{ld64.lld}。
+  \item \textbf{\texttt{rust-gpu-cc} 原型语法边界：} 仅接管 \texttt{rustc {\dd}emit=mir} 之后的\textbf{标量与引用受限 MIR 子集}（\texttt{i32}/\texttt{i64}/\texttt{bool}/\texttt{\&T}/\texttt{\&mut T}、算术位运算、\allowbreak\texttt{StorageLive}/\allowbreak\texttt{StorageDead}、\allowbreak\texttt{SwitchInt}、\allowbreak\texttt{Goto} 与单态 \texttt{Call}），当前输出目标为 \texttt{macOS Universal2} Mach-O 与 \texttt{LoongArch64}/\texttt{RISC-V 64} \texttt{ELF64}；Trait 求解、过程宏、\allowbreak\texttt{build.rs}、\allowbreak\texttt{dyn Trait}、复杂 \texttt{enum} 布局、\allowbreak\texttt{async} 与栈展开仍由标准 \texttt{rustc}/LLVM 处理。
+\end{itemize}
+
+\section{多平台物理 XPU 分层实测、计时边界与有效性威胁}
+实验按 \textbf{1 热身 + 5 采样}（报告 Median 与 P95）在两套物理体系采集，严格标注 \textbf{\texttt{[HBM-only]}}（纯设备核 + 同步）、\textbf{\texttt{[PCIe E2E]}}（含 H2D+Kernel+D2H）与 \textbf{\texttt{[UMA]} 零拷贝}：（1）\textbf{RTX~4090 双宿主}（i9-13900KF + RTX~4090 24~GiB，驱动 621.47）：Windows（\texttt{NT 10.0.26300}、\texttt{rustc 1.101.0}、Node \texttt{v24.18.0}、\texttt{ort-dml 1.24.4}）与 WSL2（\texttt{Linux 6.18.58.1}、\texttt{glibc 2.43}、\texttt{clang 21.1.8}、\texttt{ort-gpu 1.32.0}，无 \texttt{nvcc}/\texttt{TensorRT}）；（2）\textbf{OpenI 国产异构真机}：华为昇腾 \textbf{\texttt{Ascend 910B}}（64~GiB，\texttt{CANN 9.1.0}）、\textbf{\texttt{910C}}（\texttt{Ascend910\_9392}，\texttt{torch\_npu 2.1.0}）、海光 \textbf{\texttt{DCU K100\_AI}}（64~GiB HBM2e，\texttt{DTK 25.10 hipcc}）与天数 \textbf{\texttt{BI-V100}}（32~GiB，\texttt{CORA}）；其余已完成 SMI 探针但受算子/镜像限制的目标（壁仞 \texttt{BIREN106M} \texttt{SUDNN} $B_1\le 1024$、寒武纪 \texttt{MLU290} \texttt{Py3.6}、燧原 \texttt{T20/S60}）均如实归档于 \texttt{benchmarks/SUMMARY.md}。
+
+\subsection{第一层：RTX 4090 零 \texttt{nvcc} 内核与受限子集直链}
+表~\ref{tab:gpu} 展示物理 RTX~4090 双宿主实测：在 4~MiB 9 状态词法 DFA 上，Windows \texttt{win-cuda} 达 \textbf{2.347~GiB/s}（较同机 AVX2 CPU 1.023~GiB/s 快 \textbf{2.29$\times$}）；WSL2 \texttt{wsl2-cuda} 在 68 操作码 L2 出码达 \textbf{9,362.5~TU/s}（1.86M IR ops/s）；而在 16~MiB 4~KiB 页 SHA-256 上，我们诚实披露桌面 i9-13900KF 32 线程硬件 \textbf{SHA-NI（27.32~GiB/s，0.57~ms）优于受 PCIe Gen4 搬运限制的离散 GPU（3.94~GiB/s）}。全链路上，128-TU 双架构冷构建（\texttt{PATH=""}）与 400-TU 零 \texttt{lld} 直链在双宿主产出\textbf{逐字节完全一致}的签名 \texttt{Universal2 .dmg}（8/8 结构与签名校验），WSL2 \texttt{gpu-daemon} 热增量内核仅 \textbf{0.262~ms}（墙钟 3.21~ms），真实 \texttt{google/gumbo-parser}（12~TU）混合构建从 429.62~ms 降至 \textbf{67.55~ms（6.30$\times$）}。此外，物理一加 15（高通 \texttt{SM8850} / \texttt{Adreno (TM) 840}，Android 16 Termux）上，\texttt{Adreno 840} UMA 零拷贝词法扫描达 \textbf{0.3578~GiB/s}（较手机 CPU 快 \textbf{2.54$\times$}、较桌面 PCIe Vulkan 快 \textbf{26.50$\times$}），实测检出 \texttt{npu-qnn-hvx} 驱动并由 \texttt{clang 21.1.8 -ffreestanding} 编出 3,872~B \texttt{v20.b = vlut32(v19.b,v10.b,r3)} 真实 VLIW 汇编。
+
+\subsection{第二层：多平台 XPU 半环与 SIMT 双口径词法实测}
+表~\ref{tab:onnx} 在同一 \textbf{49 个未裁剪真实 C99 文件}（41,976 行）与 \textbf{16~MiB 压力语料}（$16\times 65{,}536$ 块）上对比跨厂商 XPU：（1）\textbf{HBM 常驻 vs.\ PCIe 端到端边界}：海光 \texttt{DCU K100\_AI} 原生 \texttt{hipcc} 64 位 $\Psi$-扫描在 \texttt{[HBM-only]} 下达 \textbf{0.381~ms（41.06~GiB/s）}，计入 PCIe 往返（\texttt{[PCIe E2E]}）后为 \textbf{3.507~ms（4.45~GiB/s）}，定量揭示离散卡 \textbf{9.22$\times$} 总线传输瓶颈；（2）\textbf{达芬奇 Cube 分形对齐加速实证}：将 $9\times 9$ 填充至 $16\times 16$ 虽增加 $5.62\times$ 算术乘加量，但在物理 \textbf{\texttt{Ascend 910B}} 与 \textbf{\texttt{910C}} 上因命中硬件 $C_0=16$ 分形对齐，吞吐反从 37.15/31.74~MiB/s 提升至 \textbf{58.27/50.54~MiB/s（提速 1.57$\times$/1.59$\times$，较同机鲲鹏 ORT CPU 2.39~MiB/s 快 21.15$\times$）}，且 \texttt{bisheng {\dd}cce-aicore-arch=dav-c220}（33,648~B \texttt{.o}）与双卡 \texttt{atc}（191,383 / 224,999~B \texttt{.om}）实编全绿；（3）连同 RTX~4090 \texttt{DmlEP}/\texttt{CUDAEP}（\textbf{88.96--89.34}/\textbf{79.75~MiB/s} \texttt{[PCIe E2E]}）、天数 \texttt{BI-V100}（\textbf{26.33~MiB/s} \texttt{[HBM-only]}）及 CI 10 个上游 C99 仓（105 文件 / 457,931 块），全程 \textbf{0 状态与括号位误差}。
+
+\begin{table}[t]
+\centering
+\caption{Stage-0 跨架构 XPU 吞吐、计时边界与零误差核验（49 文件真实 C99 与 16~MiB 压力集；\texttt{DmlEP}/\texttt{CUDAEP} 相对同图 \texttt{CPUEP} 6.09/6.55~MiB/s 快 14.6$\times$/12.2$\times$）。}
+\label{tab:onnx}
+\scriptsize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X r r r r r @{}}
+\toprule
+\textbf{物理平台与计时边界} & \textbf{\texttt{c99} ms} & \textbf{MiB/s} & \textbf{\texttt{16M} ms} & \textbf{MiB/s} & \textbf{误} \\
+\midrule
+海光 \texttt{K100\_AI} \texttt{hipcc} $\Psi$ \textbf{\texttt{[HBM]}} & \textbf{0.044} & \textbf{27,950} & \textbf{0.381} & \textbf{42,050} & \textbf{0} \\
+海光 \texttt{K100\_AI} \texttt{hipcc} $\Psi$ \textbf{\texttt{[PCIe]}} & \textbf{0.407} & \textbf{3,059} & \textbf{3.507} & \textbf{4,562} & \textbf{0} \\
+海光 \texttt{K100\_AI} ROCm $\Phi$ $9^2$ \texttt{[HBM]} & 5.85 & \textbf{212.49} & 74.01 & \textbf{216.19} & \textbf{0} \\
+RTX 4090 Win \texttt{DmlEP} \textbf{\texttt{[PCIe]}} & \textbf{15.67} & \textbf{88.96} & 203.84 & \textbf{78.49} & \textbf{0} \\
+RTX 4090 WSL2 \texttt{CUDA} \textbf{\texttt{[PCIe]}} & \textbf{18.71} & \textbf{74.48} & \textbf{200.62} & \textbf{79.75} & \textbf{0} \\
+昇腾 \texttt{910B} $16^2$ FP16 \textbf{\texttt{[HBM]}} & \textbf{22.21} & \textbf{56.00} & \textbf{274.61} & \textbf{58.27} & \textbf{0} \\
+昇腾 \texttt{910C} $16^2$ FP16 \textbf{\texttt{[HBM]}} & \textbf{25.32} & \textbf{49.13} & \textbf{316.61} & \textbf{50.54} & \textbf{0} \\
+天数 \texttt{BI-V100} $16^2$ FP16 \textbf{\texttt{[HBM]}} & 47.04 & 26.44 & 607.75 & \textbf{26.33} & \textbf{0} \\
+CI 10 上游 C99 仓 \texttt{[CPUEP]} & \multicolumn{4}{c}{105 文件 / 211,261 行 / 457,931 块} & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{第三层：多语言宿主桩封包与真实 \texttt{rustc 1.101.0} \texttt{rust-gpu-cc}}
+表~\ref{tab:e2e} 报告无 Clang 环境下 8 个上游项目的 \texttt{Universal2 .dmg} 出包耗时。\textbf{工作负载边界透明披露：}这 8 项流水线并非用 68 条指令从零编译完整的上游虚拟机 C 源码树，而是编译\emph{独立 C99 Darwin 宿主启动器、ABI 垫片及嵌入的上游预编译字节码/归档数据表}（如 889~KiB \texttt{static-php-cli} \texttt{.phar} 归档、57.9~KiB \texttt{mruby} \texttt{RITE0300} 字节码表、150~KiB \texttt{unison} OCaml 字节码表等），再经内存零 \texttt{lld} 直链生成通过 8/8 签名校验的 \texttt{Universal2 .dmg}。
+
+\begin{table}[t]
+\centering
+\caption{无 Clang 独立宿主启动桩与真实 \texttt{rustc 1.101.0} \texttt{rust-gpu-cc} 出包实测（8/8 结构与签名校验）。注：\texttt{UDZO DMG (B)} 为经 \texttt{UDZO}（\texttt{zlib}）压缩后的镜像字节数，故高冗余未压缩归档（如 889~KiB \texttt{.phar} 压缩至 183,768~B）小于原始载荷体积。}
+\label{tab:e2e}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X r r r @{}}
+\toprule
+\textbf{上游项目 / 原型} & \textbf{受限子集输入与捆绑载荷} & \textbf{\tcellr{\texttt{xpu}/\\WSL2}} & \textbf{\tcellr{\texttt{ascend}/\\Win}} & \textbf{\tcellr{UDZO\\DMG (B)}} \\
+\midrule
+\texttt{cmark.mbt} & C99 宿主启动桩 + 7.1~KiB 静态字节表 & 8.0~ms & 9.2~ms & 12,249 \\
+\texttt{WebAssembly/wabt} & 独立受限 \texttt{wasm2c} AOT 子集 + 宿主入口 & 8.2~ms & 7.1~ms & 14,158 \\
+\texttt{mruby/mruby} & C99 启动驱动 + 57.9~KiB \texttt{RITE0300} 字节码 & 8.8~ms & 9.8~ms & 21,774 \\
+\texttt{dlang/undeaD} & 预编译 \texttt{.o} 切片 + 712~B \texttt{druntime} 垫片 & 9.0~ms & 7.1~ms & 11,637 \\
+\texttt{gambit/gambit} & C99 宿主启动桩 + 3.5~KiB AST 静态表 & 9.8~ms & 7.8~ms & 12,112 \\
+\texttt{bcpierce00/unison} & C99 启动驱动 + 150~KiB OCaml 字节码表 & 12.8~ms & 11.6~ms & 31,486 \\
+\texttt{plug\_crypto} & 213~B 常数时间异或 C99 NIF + BEAM 归档 & 14.3~ms & 12.8~ms & 45,699 \\
+\texttt{static-php-cli} & C99 Mach-O 启动器 + 889~KiB \texttt{.phar} 载荷 & 111.0~ms & 118.5~ms & 183,768 \\
+\midrule
+\tcell{\textbf{\texttt{rust-gpu-cc}}\\(5 函数)} & \textbf{\texttt{rustc 1.101.0} 阶段 B（含阶段 A 共 36.1 / 123.4~ms）} & \textbf{15.05~ms} & \textbf{38.82~ms} & \textbf{8,641} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+针对 Cargo \texttt{target/} 中间文件膨胀问题~\cite{demir_rust_target,kobzol_metadata}，我们在双宿主使用真实 \textbf{\texttt{rustc 1.101.0 (\allowbreak 4fe83d837)}} 对同一 5 函数 / 27 基本块 / 4 CGU 标量与引用程序 \texttt{bench\_app.rs}（1,130~B）对比洁净 \texttt{cargo build {\dd}release}：\textbf{rust-gpu-cc} 阶段 A 调用 \texttt{rustc {\dd}emit=mir}（产出 7,108~B MIR），阶段 B 在内存中完成有序表 Polonius 借用检查（223 关系连接步、0 违例）~\cite{polonius_alpha,gdlog2023,mnmgdatalog2025}、\allowbreak\texttt{.debug\_str} 去重（缩减 \textbf{47.7\%}，$1{,}784 \to 933$~B）及零 \texttt{.o} 双架构直链~\cite{rustc_codegen_ssa,tpde2026,mold2026}，双宿主产出\textbf{逐字节一致的 8,641~B \texttt{Universal2 .dmg}}（8/8 结构与签名校验）：Windows 原生阶段 A+B 合计 \textbf{123.39~ms}（阶段 A 84.56~ms + 阶段 B \textbf{38.82~ms} / 内核 15.27~ms）对比单架构 Cargo \textbf{508.91~ms}（1,421,683~B），端到端提速 \textbf{4.12$\times$}（阶段 B 快 \textbf{13.11$\times$}）、磁盘写入降低 \textbf{164.53$\times$}；WSL2 阶段 A+B \textbf{36.11~ms}（21.05 + \textbf{15.05~ms}）对比单架构 Cargo \textbf{54.66~ms}（882,913~B），提速 \textbf{1.51$\times$}、磁盘降低 \textbf{102.18$\times$}。扩展至 iOS 目标与完整泛型/展开语义，以及在直连无代理环境下补测零售鸿蒙~7 / 天玑端侧 NPU 与专用 Cloud TPU Pod 能耗是下一步核心工作。
+
+\section{开源仓库复现实验与环境溯源}
+\codebox{%
+\textbf{1. 本仓自包含复现（Lean 4.15 \texttt{lake build}、Rust 与 Fail-Closed ONNX 校验）：}\\
+\texttt{lake -d formal build ; cargo test {\dd}release {\dd}locked}\\
+\texttt{python3 paper/verify\_paper\_claims.py}\\[1.2pt]
+\textbf{2. 10 仓真实上游 C99 自动化 ONNX 对拍与伴随仓 \texttt{rust-gpu-cc} 自检：}\\
+\texttt{python3 paper/verify\_upstream\_c99\_corpora.py {\dd}fetch-upstream-10}\\
+\texttt{apple-cross-core rust-gpu-cc {\dd}self-test}\\[1.2pt]
+\textbf{3. 使用 LuaLaTeX 本地重排双语技术说明（中文需安装 \texttt{fonts-noto-cjk}）：}\\
+\texttt{lualatex xpu\_cc\_paper\_zh.tex}
+}
+
+\begin{thebibliography}{99}\fontsize{7.0}{7.8}\selectfont\raggedright\setlength{\emergencystretch}{2em}\setlength{\itemsep}{0.15pt plus 0.1pt minus 0.05pt}\setlength{\parsep}{0pt}
+\bibitem{mytkowicz2014fsm}
+T.~Mytkowicz, M.~Musuvathi, and W.~Schulte. Data-Parallel Finite-State Machines. In \emph{Proc.\ ASPLOS \apos 14}, pp.\ 529--542, 2014. \allowbreak\mbox{[\href{https://dblp.org/rec/conf/asplos/MytkowiczMS14}{DBLP}]}.
+\bibitem{langdale2019simdjson}
+G.~Langdale and D.~Lemire. Parsing Gigabytes of JSON per Second. \emph{VLDB J.}, 28(6):941--960, 2019. \allowbreak\mbox{[\href{https://www.researchgate.net/publication/336443260_Parsing_gigabytes_of_JSON_per_second}{原文链接}]}.
+\bibitem{gpunative2025}
+A.~Metinov, G.~M.~Kudakeeva, and G.~D.~Kabaeva. Theoretical Foundations of GPU-Native Compilation for Rapid Code Iteration. \emph{arXiv:2512.11200}, Dec.\ 2025. \allowbreak\mbox{[\href{https://arxiv.org/abs/2512.11200}{arXiv:2512.11200}]}.
+\bibitem{lean4_bvdecide}
+H.~B\"{o}ving, S.~Bhat, L.~Cicolini, A.~C.~Keizer, L.~Fr\'{e}not, A.~Mohamed, L.~Stefanesco, H.~Khan, J.~Clune, C.~W.~Barrett, and T.~Grosser. Interactive Bitvector Reasoning using Verified Bit-Blasting. \emph{Proc.\ ACM Program.\ Lang.}, 9(OOPSLA2), 2025. \allowbreak\mbox{[\href{https://2025.splashcon.org/details/OOPSLA/192/Interactive-Bit-Vector-Reasoning-using-Verified-Bitblasting}{OOPSLA \apos 25}]}.
+\bibitem{lean4_manual}
+Lean FRO. \emph{The Lean 4 Reference Manual: \texttt{bv\_decide} Tactic}. \allowbreak\mbox{[\href{https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/}{lean-lang.org 官方手册}]}.
+\bibitem{qualcomm_hvx_v73}
+Qualcomm Technologies, Inc. \emph{Hexagon V62 HVX Programmer\apos s Reference Manual}, Doc.\ 80-N2040-37 Rev.\ B. \allowbreak\mbox{[\href{https://docs.qualcomm.com/doc/80-N2040-37/80-N2040-37_REV_B_Hexagon_V62_HVX_ProgrammerS_Reference_Manual.pdf}{80-N2040-37}]}.
+\bibitem{qualcomm_hvx_v85}
+Qualcomm Technologies, Inc. \emph{Hexagon Vector Extensions Architecture Overview}, Doc.\ 80-N2040-72. \allowbreak\mbox{[\href{https://docs.qualcomm.com/doc/80-N2040-72/topic/introduction.html}{80-N2040-72}]}.
+\bibitem{mobile_npu_lut2025}
+Z.~Hao, J.~Wei, T.~Wang, et al. Scaling LLM Test-Time Compute with Mobile NPU on Smartphones. \emph{arXiv:2509.23324}, Sep.\ 2025. \allowbreak\mbox{[\href{https://arxiv.org/abs/2509.23324}{arXiv:2509.23324}]}.
+\bibitem{huawei_cann_acl}
+Huawei Technologies Co., Ltd. \emph{CANN 8.0 AscendCL 应用软件开发指南}. \allowbreak\mbox{[\href{https://www.hiascend.com/document/detail/en/canncommercial/800/appdevg/aclcppdevg/aclcppdevg_000018.html}{昇腾官方文档}]}.
+\bibitem{huawei_bisheng}
+Huawei Technologies Co., Ltd. \emph{CANN 8.0 毕昇编译器与算子开发指南}. \allowbreak\mbox{[\href{https://www.hiascend.com/document/detail/en/canncommercial/800/opdevg/BishengCompiler/atlas_bisheng_10_0002.html}{昇腾官方文档}]}.
+\bibitem{huawei_ascendc}
+Huawei Technologies Co., Ltd. \emph{CANN Community Edition 9.1 AscendC API 参考}. \allowbreak\mbox{[\href{https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/API/ascendcopapi/docs/en/api/AI-CPU-API/DataStoreBarrier.md}{昇腾官方文档}]}.
+\bibitem{google_tpu_arch}
+Google Cloud. \emph{Cloud TPU VM System Architecture}. \allowbreak\mbox{[\href{https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm}{Google Cloud 官方文档}]}.
+\bibitem{jax_pallas_tpu}
+JAX Authors. \emph{Writing TPU Kernels with Pallas}. \allowbreak\mbox{[\href{https://docs.jax.dev/en/latest/pallas/tpu/details.html}{JAX 官方文档}]}.
+\bibitem{tpu_scaling_book}
+J.~Austin, S.~Douglas, R.~Frostig, A.~Levskaya, C.~Chen, S.~Vikram, F.~Lebron, P.~Choy, V.~Ramasesh, A.~Webson, and R.~Pope. \emph{How to Scale Your Model: A Systems View of LLMs on TPUs}. \allowbreak\mbox{[\href{https://jax-ml.github.io/scaling-book/tpus/}{Scaling Book}]}.
+\bibitem{rustc_codegen_ssa}
+The Rust Project Developers. \emph{\texttt{rustc\_codegen\_ssa::\allowbreak traits::\allowbreak CodegenBackend}}. \allowbreak\mbox{[\href{https://doc.rust-lang.org/beta/nightly-rustc/rustc_codegen_ssa/traits/backend/trait.CodegenBackend.html}{Rustc 官方文档}]}.
+\bibitem{tpde2026}
+The Rust Project Developers. \emph{Rust 2026 Project Goal: Fast Compilation with TPDE}. \allowbreak\mbox{[\href{https://goals.rust-lang.org/2026/tpde.html}{Rust Goals}]}.
+\bibitem{polonius_alpha}
+The Rust Project Developers. \emph{Enabling Polonius Alpha on Nightly}, Aug.\ 2026. \allowbreak\mbox{[\href{https://blog.rust-lang.org/2026/08/04/enabling-polonius-alpha-on-nightly/}{Rust 官方博客}]}.
+\bibitem{gdlog2023}
+Y.~Sun, A.~R.~Shovon, T.~Gilray, K.~Micinski, and S.~Kumar. Optimizing Datalog for the GPU. \emph{arXiv:2311.02206v5}, Nov.\ 2024. \allowbreak\mbox{[\href{https://arxiv.org/abs/2311.02206}{arXiv:2311.02206}]}.
+\bibitem{mnmgdatalog2025}
+A.~R.~Shovon, Y.~Sun, K.~Micinski, T.~Gilray, and S.~Kumar. Multi-Node Multi-GPU Datalog. In \emph{Proc.\ ACM ICS \apos 25}, pp.\ 822--836, 2025. \allowbreak\mbox{[\href{https://hpcrl.github.io/ICS2025-webpage/program/Proceedings_ICS25/ics25-71.pdf}{ICS \apos 25}]}.
+\bibitem{mold2026}
+R.~Ueyama. mold: A Massively Parallel Linker. In \emph{Proc.\ ASPLOS \apos 27, Vol.\ 1}, pp.\ 642--656, 2027. \allowbreak\mbox{[\href{https://arxiv.org/abs/2608.23228}{arXiv:2608.23228}]}.
+\bibitem{demir_rust_target}
+S.~Demir. \emph{Taming the Rust \texttt{target/} Directory}. \allowbreak\mbox{[\href{https://sametdemir.com/programming/taming-rust-target-directory/}{原文链接}]}.
+\bibitem{kobzol_metadata}
+J.~Ber\'{a}nek. \emph{Reduce Cargo \texttt{target} Directory Size with \texttt{-Zno-embed-metadata}}, Jun.\ 2025. \allowbreak\mbox{[\href{https://kobzol.github.io/rust/rustc/2025/06/02/reduce-cargo-target-dir-size-with-z-no-embed-metadata.html}{原文链接}]}.
+\end{thebibliography}
+
+\end{document}

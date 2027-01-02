@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "probe": "portable_xpu_probe",
+  "sampled_at_utc": "2027-01-02T07:30:57Z",
+  "protocol": {
+    "warmup_runs": 1,
+    "formal_runs": 5,
+    "metrics": [
+      "median_ms",
+      "p95_ms",
+      "median_mib_s",
+      "state_errors",
+      "brace_errors"
+    ]
+  },
+  "hardware_discovery": {
+    "hostname": "Max-Cooper",
+    "os": "Windows",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python_version": "3.12.16",
+    "numpy_version": "2.6.0",
+    "cpu_count": 32,
+    "device_nodes": [],
+    "tpu_env": {},
+    "vendor_smi_probes": {
+      "nvidia_smi": {
+        "executable": "C:\\Windows\\system32\\nvidia-smi.EXE",
+        "returncode": 0,
+        "raw_output": "NVIDIA GeForce RTX 4090, 621.47, 24564 MiB, 4"
+      }
+    }
+  },
+  "corpora": {
+    "real_c99": {
+      "source_kind": "real_upstream_49_c99 (zlib 14 + bdwgc 33 + xxHash 1 + hexagon_hvx 1)",
+      "file_count": 49,
+      "lines": 41976,
+      "raw_bytes": 1304170,
+      "groups": {
+        "zlib": 14,
+        "bdwgc": 33,
+        "xxHash": 1,
+        "xpu-cc-kernels": 1
+      },
+      "sha256": "1721131b4e916695b67fb3141762c593a96af0f6b4822e45dde16898aad9042e",
+      "padded_bytes": 1304176,
+      "tiles_16b": 81511,
+      "oracle_final_dfa_state": 0,
+      "oracle_total_raw_brace_delta": 9
+    },
+    "stress_16mib": {
+      "bytes": 16777216,
+      "tiles_16b": 1048576,
+      "sha256": "ddffdc0b13565708b0373f0ed2571786584edbcb506a6551ccc102662baf0262",
+      "oracle_final_dfa_state": 0,
+      "oracle_total_raw_brace_delta": 142
+    }
+  },
+  "path1_onnx_runtime": {
+    "status": "PASS",
+    "onnxruntime_version": "1.24.4",
+    "model_path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\models\\npu_dfa_16.onnx",
+    "model_bytes": 86708,
+    "model_sha256": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354",
+    "model_sha256_matches_v120": true,
+    "available_providers": [
+      "DmlExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "providers": {
+      "DmlExecutionProvider": {
+        "status": "PASS",
+        "actual_providers": [
+          "DmlExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "real_c99": {
+          "status": "PASS",
+          "bytes": 1304176,
+          "tiles_16b": 81511,
+          "batch_tiles": 81511,
+          "batches_per_run": 1,
+          "warmup_runs": 1,
+          "formal_runs": 5,
+          "runs_ms": [
+            14.673,
+            13.579,
+            13.571,
+            14.118,
+            14.799
+          ],
+          "median_ms": 14.118,
+          "p95_ms": 14.774,
+          "mean_ms": 14.148,
+          "median_mib_s": 88.096,
+          "p95_mib_s": 84.187,
+          "verification": {
+            "tiles_verified": 81511,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "onehot_invariance_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 9
+          }
+        },
+        "stress_16mib": {
+          "status": "PASS",
+          "bytes": 16777216,
+          "tiles_16b": 1048576,
+          "batch_tiles": 65536,
+          "batches_per_run": 16,
+          "warmup_runs": 1,
+          "formal_runs": 5,
+          "runs_ms": [
+            191.795,
+            191.371,
+            189.446,
+            189.443,
+            192.315
+          ],
+          "median_ms": 191.371,
+          "p95_ms": 192.211,
+          "mean_ms": 190.874,
+          "median_mib_s": 83.607,
+          "p95_mib_s": 83.242,
+          "verification": {
+            "tiles_verified": 1048576,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "onehot_invariance_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 142
+          }
+        }
+      },
+      "CPUExecutionProvider": {
+        "status": "PASS",
+        "actual_providers": [
+          "CPUExecutionProvider"
+        ],
+        "real_c99": {
+          "status": "PASS",
+          "bytes": 1304176,
+          "tiles_16b": 81511,
+          "batch_tiles": 81511,
+          "batches_per_run": 1,
+          "warmup_runs": 1,
+          "formal_runs": 5,
+          "runs_ms": [
+            294.366,
+            194.487,
+            193.381,
+            203.728,
+            197.761
+          ],
+          "median_ms": 197.761,
+          "p95_ms": 276.239,
+          "mean_ms": 216.745,
+          "median_mib_s": 6.289,
+          "p95_mib_s": 4.502,
+          "verification": {
+            "tiles_verified": 81511,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "onehot_invariance_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 9
+          }
+        },
+        "stress_16mib": {
+          "status": "PASS",
+          "bytes": 16777216,
+          "tiles_16b": 1048576,
+          "batch_tiles": 65536,
+          "batches_per_run": 16,
+          "warmup_runs": 1,
+          "formal_runs": 5,
+          "runs_ms": [
+            3179.815,
+            3175.56,
+            3202.694,
+            3085.051,
+            3147.72
+          ],
+          "median_ms": 3175.56,
+          "p95_ms": 3198.118,
+          "mean_ms": 3158.168,
+          "median_mib_s": 5.038,
+          "p95_mib_s": 5.003,
+          "verification": {
+            "tiles_verified": 1048576,
+            "state_errors": 0,
+            "brace_errors": 0,
+            "onehot_invariance_errors": 0,
+            "final_dfa_state": 0,
+            "total_raw_brace_delta": 142
+          }
+        }
+      }
+    }
+  },
+  "path2_pytorch_semiring_gemm": {
+    "status": "SKIPPED_OR_UNAVAILABLE",
+    "reason": "PyTorch (`torch`) not installed: No module named 'torch'"
+  },
+  "path3_simt_psi64_warp_scan": {
+    "status": "SKIPPED_OR_UNAVAILABLE",
+    "execution_tier": "none_device_simt",
+    "reason": "No SIMT GPU compiler (hipcc/mxcc/cucc/nvcc) available on PATH",
+    "probed_compilers": {
+      "hipcc": "not_found",
+      "mxcc": "not_found",
+      "cucc": "not_found",
+      "nvcc": "not_found"
+    },
+    "host_cpp_psi64_reference": null
+  },
+  "total_probe_wall_sec": 24.628
+}

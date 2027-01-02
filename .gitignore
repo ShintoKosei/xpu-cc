@@ -1,0 +1,40 @@
+# Rust & Cargo
+/target/
+
+# Lean 4 / Lake
+/formal/.lake/
+/formal/build/
+
+# HarmonyOS / Native C++ / Signing & Build Caches (never commit keys or build outputs)
+*.p12
+*.csr
+*.cer
+*.p7b
+*.jks
+*.keystore
+*.hap
+local.properties
+oh_modules/
+.hvigor/
+build/
+.cxx/
+
+# LuaLaTeX intermediate files (keep .tex and verified .pdf)
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+
+# Python & Scratch
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/release-notes.md
+/release-notes-*.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db

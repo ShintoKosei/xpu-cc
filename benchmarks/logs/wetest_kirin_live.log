@@ -1,0 +1,11 @@
+[2027-01-02T08:17:15Z] Worker-D Part 2 Round 2 (@reporter): Switched WeTest device type filter strictly to "HarmonyOS" (HarmonyOSNext never clicked; zero .hap builds).
+[2027-01-02T08:17:16Z] Enumerated HarmonyOS 4.x Kirin devices on WeTest:
+  - Search "Mate 60" / "Pura 70" under 空闲: 0 idle rows.
+  - Filter HarmonyOS 4.3.0: 1 idle Kirin flagship found -> key=13436 HUAWEI 华为 Mate 70 (CLS-AL00, HarmonyOS 4.3.0, 2688x1216, 麒麟 9020, 安卓真机公有云2, 空闲).
+  - Filter HarmonyOS 4.2.0: 9 idle Kirin 990 / 990 5G devices found (EBG-AN00, TAS-AN00, ANA-AN00, LIO-AN00P; Snapdragon 778G models RTE-AL00/FOA-AL00 excluded).
+[2027-01-02T08:17:18Z] Clicked "开始调试" on key=13436 (HUAWEI 华为 Mate 70, CLS-AL00, HarmonyOS 4.3.0, 麒麟 9020) with pre-uploaded xpu_cc_mobile_bench.apk -> clicked "进入云真机".
+[2027-01-02T08:17:20Z] WeTest displayed consumption confirmation modal (account identifier redacted):
+  "确认消费 消费产品： 云手机（已停售） - 云手机 (分钟) 使用项目： <ACCT>的默认项目 消费账户： <ACCT> 可用额度： 0 分钟 购买咨询> 使用额度： 先使用后扣除 取 消 确 认"
+[2027-01-02T08:17:22Z] Clicked "确 认" -> WeTest rejected session creation immediately with verbatim modal:
+  "开启调试失败 balance isn't enough 知道了"
+[2027-01-02T08:18:10Z] Per <2-minute hard cap & zero-fabrication red lines, immediately skipped Kirin WeTest run (elapsed 18s), dismissed modals, verified "我的设备" activeOccupiedRowsCount=0 and 0 extra WeTest tabs open.

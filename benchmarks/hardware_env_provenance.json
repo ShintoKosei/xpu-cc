@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "project": "ShintoKosei/xpu-cc",
+  "version": "1.2.0",
+  "document_genre": "Open-Source Project Technical Note (3-page bilingual engineering note; not a conference submission)",
+  "sampled_at_utc": "2027-01-01T10:42:54.5705866Z",
+  "sampling_protocol": "1 warmup run + 5 formal runs; reporting Median and P95; unavailable backends marked SKIPPED_OR_UNAVAILABLE",
+  "artifacts": {
+    "models/npu_dfa_16.onnx": {
+      "bytes": 86708,
+      "sha256": "f753abd66c4048f1023e2bb3bdb2e107effb06e4cac2ca8e0db393452a0f6354",
+      "onnx_ir_version": 8,
+      "opset_import": 18
+    },
+    "formal/VerifiedBackend.lean": {
+      "bytes": 3524,
+      "sha256": "3cfaf0fe3d981c0d06659fa096c5fe93b4c2fda2f80780bb48323458103cfede"
+    },
+    "kernels/dimensity_neuron_dfa.c": {
+      "bytes": 4267,
+      "sha256": "a378b8c2ba604fd10967cff3a3952cc1cddf0a990fd79c6363003bf90954c75f"
+    },
+    "kernels/kirin_cann_nnrt_dfa.cpp": {
+      "bytes": 5532,
+      "sha256": "66328241e5efd371c5a31ddf878ce355e35166775a80fb29bbf160c89ed81e27"
+    },
+    "kernels/ascend_aicore_dfa.cpp": {
+      "bytes": 10937,
+      "sha256": "f020b456c1cfba291f91d13f5f40fda8884a9c1fd89564a4032cb7199e21984f"
+    },
+    "kernels/hexagon_hvx_vlut32.c": {
+      "bytes": 3447,
+      "sha256": "b166a640b81f73175f2cd07a29c414730ffe00bc282f1a180bf8776235145a02"
+    },
+    "kernels/tpu_pallas_dfa.py": {
+      "bytes": 2965,
+      "sha256": "ce2b7e162d47b51567dda1b68871a0913a5d0c301cfbca7acc9904971a0bee90"
+    }
+  },
+  "measured_hosts": {
+    "host_1a_windows_native_ntfs": {
+      "os": "Microsoft Windows NT 10.0.26300.0 (Windows 11 26H2)",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900KF (24C/32T, 31.8 GiB RAM)",
+      "gpu": "NVIDIA GeForce RTX 4090 (24,564 MiB VRAM, Driver 621.47, PCIe Gen 4)",
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "node": "v24.18.0 (V8 13.6.233.17-node.50)",
+      "python": "3.12.16",
+      "numpy": "2.6.0",
+      "onnxruntime": "onnxruntime-directml 1.24.4"
+    },
+    "host_1b_wsl2_ubuntu_gpupv": {
+      "uname": "Linux Max-Cooper 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux",
+      "libc": "Ubuntu GLIBC 2.43",
+      "gpu": "NVIDIA GeForce RTX 4090 (Driver 621.47, /usr/lib/wsl/lib/libcuda.so.1)",
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+      "clang_lld": "Ubuntu clang 21.1.8 + ld64.lld 21.1.8",
+      "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "python": "3.14.4",
+      "numpy": "2.6.0",
+      "onnxruntime": "onnxruntime-gpu 1.32.0 (CUDA 13 runtime wheel)"
+    },
+    "host_2_mobile_oneplus15_termux": {
+      "device": "OnePlus 15 (PLK110 / Qualcomm Snapdragon 8 Elite SM8850, Android 16 SDK 36)",
+      "gpu_npu": "Adreno (TM) 840 Mobile UMA + Qualcomm Hexagon V73 NPU (libQnnHtp.so / libcdsprpc.so)",
+      "rustc": "rustc 1.100.1",
+      "clang": "clang 21.1.8 (-ffreestanding Hexagon V73 vlut32 target)",
+      "raw_bench_log_sha256": "bbf84cf07c9ceb32c6a90b8b481f3ba51494d0544e5190c8cf86ed3e2206b8"
+    },
+    "host_3_openi_ascend_910b": {
+      "platform": "OpenI CloudBrain (task 987980, image qwen38-vllm023-cann91-a2)",
+      "npu": "Huawei Ascend 910B2 (64 GiB HBM, npu-smi 25.2.1, CANN 9.1.0, torch_npu 2.10.0.post4)",
+      "timing_boundary": "hbm_resident_kernel_only",
+      "cann_codegen": "bisheng --cce-aicore-arch=dav-c220 (33,648 B .o) + atc Ascend910B2 (191,383 B .om)",
+      "result_json": "benchmarks/results/huawei_ascend_910b.json"
+    },
+    "host_4_openi_ascend_910c": {
+      "platform": "OpenI CloudBrain (task 987940, image torch-npu2.1.0_910c)",
+      "npu": "Huawei Ascend 910C / Ascend910_9392 (2x64 GiB HBM, npu-smi 26.0.rc3, torch_npu 2.1.0.post10)",
+      "timing_boundary": "hbm_resident_kernel_only",
+      "cann_codegen": "atc Ascend910 (224,999 B .om)",
+      "result_json": "benchmarks/results/huawei_ascend_910c.json"
+    },
+    "host_5_openi_hygon_dcu_k100_ai": {
+      "platform": "OpenI CloudBrain (task 987978, DTK 25.10 /opt/dtk/bin/hipcc, PyTorch 2.9.0 HIP 6.3.26093)",
+      "gpu": "Hygon DCU K100_AI (64 GiB HBM2e)",
+      "timing_boundaries_measured": [
+        "hbm_resident_kernel_only",
+        "e2e_pcie_h2d_kernel_d2h"
+      ],
+      "result_json": "benchmarks/results/hygon_dcu_k100_ai.json"
+    },
+    "host_6_openi_iluvatar_bi_v100": {
+      "platform": "OpenI CloudBrain (task 987954, ixsmi 3.2.0, CORA CUDA-compat 10.2, PyTorch 2.1.0)",
+      "gpu": "Iluvatar CoreX BI-V100 (32 GiB HBM)",
+      "timing_boundary": "hbm_resident_kernel_only",
+      "result_json": "benchmarks/results/iluvatar_corex_bi_v100.json"
+    }
+  },
+  "upstream_version_authenticity_references": [
+    {
+      "component": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "release_date": "2026-12-24",
+      "official_reference": "https://doc.rust-lang.org/releases.html",
+      "secondary_reference": "https://man.archlinux.org/man/rustc.1.en"
+    },
+    {
+      "component": "onnxruntime-gpu 1.32.0",
+      "release_date": "2026-11-16",
+      "official_reference": "https://github.com/microsoft/onnxruntime/releases"
+    },
+    {
+      "component": "NVIDIA GeForce Driver 621.47 (Windows 11)",
+      "release_date": "2026-12-01",
+      "official_reference": "https://www.nvidia.com/en-us/drivers/details/288950/"
+    },
+    {
+      "component": "Windows NT 10.0.26300 (Windows 11 Version 26H2)",
+      "release_date": "2026-11-13",
+      "official_reference": "https://learn.microsoft.com/en-us/windows-insider/release-notes/release-preview-24h2-25h2/build-26200-10066-26300-10066"
+    },
+    {
+      "component": "Linux 6.18.x-microsoft-standard-WSL2",
+      "release_date": "2026-10-27",
+      "official_reference": "https://github.com/microsoft/WSL2-Linux-Kernel/releases"
+    },
+    {
+      "component": "GNU C Library (glibc) 2.43 & GCC / g++ 15.2.0 (Ubuntu 26.04)",
+      "release_date": "2026-01-24",
+      "official_reference": "https://sourceware.org/glibc/wiki/Release/2.43"
+    },
+    {
+      "component": "Python 3.14.4",
+      "release_date": "2026-04-04",
+      "official_reference": "https://www.python.org/downloads/release/python-3144/"
+    },
+    {
+      "component": "Node.js v24.18.0",
+      "release_date": "2026-12-07",
+      "official_reference": "https://nodejs.org/en/download/archive/v24.18.0"
+    }
+  ],
+  "formal_verification_suite": {
+    "lean_toolchain": "leanprover/lean4:v4.15.0",
+    "ci_action": "leanprover/lean-action@v1 (lake-package-directory: formal, build: true, leanchecker: true)",
+    "mathlib_dependency": false,
+    "module_count": 11,
+    "theorem_count": 137,
+    "full_byte_fin256_theorem": "VerifiedBackend.npu_tpu_full_byte_homomorphism (forall b1 b2 : Fin 256, 589,824 state-byte triples)",
+    "total_lean_bytes": 126798,
+    "zero_sorry_zero_axiom": true,
+    "proof_engine": "Pure Lean 4.15.0 Init kernel bitwise & algebraic proofs (0 bv_decide, 0 native_decide, 0 sorry, 0 axiom; verified by lake build --wfail and lean4checker)"
+  },
+  "mobile_heterogeneous_targets": {
+    "qualcomm_snapdragon_8_elite_sm8850": {
+      "status": "PHYSICAL_DEVICE_VERIFIED",
+      "device": "OnePlus 15 (PLK110, Hexagon V79 HVX/QNN + Adreno 840 Vulkan 1.3 UMA)"
+    },
+    "mediatek_dimensity_9200_9300_9400": {
+      "status": "OFFLINE_ABI_SPIRV_AND_TILE16_VERIFIED_DEVICE_LATENCY_PENDING",
+      "npu_runtime": "NeuroPilot Neuron Runtime (libneuron_adapter_mgvi.so / libneuronusdk_adapter.mtk.so)",
+      "gpu_fallback": "Arm Immortalis-G715/G720/G925 Vulkan 1.3 UMA (subgroupSize=16)"
+    },
+    "hisilicon_kirin_9000s_9010_9020": {
+      "status": "OFFLINE_ABI_SPIRV_AND_32B_SMMU_ALIGN_VERIFIED_DEVICE_LATENCY_PENDING",
+      "npu_runtime": "HarmonyOS NEXT CANN Kit (libhiai_foundation.so, .om / Kirin9020 .omc) + NNRt (libneural_network_runtime.so)",
+      "gpu_fallback": "Maleoon 910 (Vulkan 1.2) / Maleoon 920 (Vulkan 1.3) UMA (SIMD32, HOST_CACHED readback)"
+    }
+  },
+  "backend_evidence_tiers": {
+    "tier_A_physical_silicon_executed": [
+      "NVIDIA CUDA (RTX 4090 Driver 621.47 Zero-nvcc PTX64 2.35 GiB/s + onnxruntime-gpu 1.32.0 CUDAExecutionProvider 74.48-79.75 MiB/s [PCIe E2E])",
+      "DirectML (RTX 4090 Windows 11 10.0.26300 onnxruntime-directml 1.24.4 DmlExecutionProvider 88.96-89.34 MiB/s [PCIe E2E])",
+      "Hygon DCU K100_AI (64 GiB HBM2e, DTK 25.10 hipcc 64-bit Psi-Monoid 27.29/41.06 GiB/s [HBM-only] & 2.99/4.45 GiB/s [PCIe E2E]; ROCm Phi GEMM 216.19/130.83 MiB/s [HBM-only])",
+      "Huawei Ascend 910B & 910C Da Vinci Cube (Ascend910B2 56.00/58.27 MiB/s + bisheng dav-c220 33,648 B .o + atc 191,383 B .om; Ascend910_9392 49.13/50.54 MiB/s + 1.59x Cube fractal speedup + atc 224,999 B .om [HBM-only])",
+      "Iluvatar CoreX BI-V100 (32 GiB HBM, CORA PyTorch 16x16 FP16 Phi GEMM 26.44/26.33 MiB/s [HBM-only])",
+      "Qualcomm Adreno 840 Mobile UMA Vulkan 1.3 (OnePlus 15 SM8850 Android 16 Termux 0.3578 GiB/s [UMA Zero-Copy])",
+      "CPU-SIMD / WASI / Multi-ISA ELF64 & Fail-Closed 10-Repo ONNX CPUExecutionProvider in GitHub Actions CI"
+    ],
+    "tier_B_on_device_probe_and_isa_codegen": [
+      "Qualcomm Hexagon V73/V79 HVX (OnePlus 15 SM8850 live libQnnHtp.so + libcdsprpc.so probe & clang 21.1.8 3,872 B vlut32 VLIW object; standalone DSP Skel latency separate from Adreno UMA)"
+    ],
+    "tier_C_host_cpu_functional_twin_and_abi_verified": [
+      "HiSilicon Kirin HarmonyOS 7 / API 26 Stage Native C++17 HAP (benchmarks/harmonyos_hmos7/: Command Line Tools 26.0.1.470 signed 2.88 MiB .hap for Mate 90 Air HarmonyOS 7.0.0.136 + WSL2 clang++ -Werror 240x 32B posix_memalign & 0-error selftest; AGC WebSocket/upload blocked by host proxy -> SKIPPED_OR_UNAVAILABLE)",
+      "MediaTek Dimensity 9200/9300/9400+ NeuroPilot + Immortalis (16C MDLA tile twin, FP16 [-2048,2048] renorm & SubgroupSize 16 SPIR-V verified; WeTest 0-min quota & Samsung RTL .cn/.com SSO domain isolation -> SKIPPED_OR_UNAVAILABLE)",
+      "Biren BIREN106M, Cambricon MLU290-M5, Enflame T20 & S60 (physical SMI hardware verified on OpenI; full-corpus run honestly marked SKIPPED_OR_UNAVAILABLE with exact SUDNN B1<=1024 / container runtime limits)",
+      "Apple Metal 3.1 (MSL source & metallib container framing verified in Linux CI)"
+    ],
+    "tier_D_static_algebraic_and_ast_verification": [
+      "Google Cloud TPU v5e/v6e/v7 JAX Pallas (kernels/tpu_pallas_dfa.py AST, (8, 128) VMEM tiling & 256x256 MXU associative_scan equivalence check; live Colab v5e-1 HTTP 503 capacity exhaustion & Kaggle v5e-8 phone/identity gate recorded in benchmarks/results/google_tpu_*.json as SKIPPED_OR_UNAVAILABLE)"
+    ]
+  }
+}

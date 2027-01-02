@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "platform": "OpenI Community CloudBrain (https://openi.pcl.ac.cn/cloudbrains)",
+  "completed_at_utc": "2027-01-02T08:52:24.041Z",
+  "cdp_transport": "http://127.0.0.1:19222 (single persistent WebSocket multiplexer)",
+  "main_target_id": "FBB93CCC0D605A51D7B630C51B15A629",
+  "nvidia_cards_skipped": true,
+  "single_task_mutex_enforced": true,
+  "final_teardown_audit": {
+    "active_running_tasks": 0,
+    "active_queued_tasks": 0,
+    "not_stop_task_count": 0,
+    "stale_tab_30A93F9DC4EBB7311AB214FCD1EE0080_present": false,
+    "remaining_openi_notebook_tabs_count": 0,
+    "closed_tabs_during_cleanup": [],
+    "initial_compute_points": 60,
+    "consumed_compute_points": 1,
+    "remaining_compute_points": 59
+  },
+  "summary_counts": {
+    "total_domestic_chips_probed": 8,
+    "full_benchmark_pass_count": 4,
+    "hardware_smi_verified_honest_skip_count": 4
+  },
+  "cards": {
+    "huawei_ascend_910c": {
+      "status": "PASS",
+      "vendor": "Huawei",
+      "chip": "Ascend 910C (32GB)",
+      "task_id": 987940,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\huawei_ascend_910c.json",
+        "bytes": 20461,
+        "crCount": 0,
+        "sha256": "9d7c2aa8c13d6676130a06f394d23da09bf4a71781fe8f11054fa71a842a958f"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\huawei_ascend_910c.log",
+        "bytes": 23893,
+        "crCount": 0,
+        "sha256": "eb08e100ac7c36f8325f32e1a58058a7d1e937fef56dda2b3cad1440464270f4"
+      }
+    },
+    "huawei_ascend_910b": {
+      "status": "PASS",
+      "vendor": "Huawei",
+      "chip": "Ascend 910B (64GB)",
+      "task_id": 987980,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\huawei_ascend_910b.json",
+        "bytes": 17925,
+        "crCount": 0,
+        "sha256": "fcbff36d2abc362aacbfb5dddff55f215e005da31b98486b212fdf7a585aa78e"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\huawei_ascend_910b.log",
+        "bytes": 21102,
+        "crCount": 0,
+        "sha256": "9c4ca00cc615814533720e31c1abdb09ba316fb4089230cb2061cf1310b47e6f"
+      }
+    },
+    "hygon_dcu_k100_ai": {
+      "status": "PASS",
+      "vendor": "Hygon",
+      "chip": "DCU K100_AI (64GB)",
+      "task_id": 987978,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\hygon_dcu_k100_ai.json",
+        "bytes": 18075,
+        "crCount": 0,
+        "sha256": "16ad5718280932e767437344fbb8eaa7fa284c2c0d590c518627d4568a971d5e"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\hygon_dcu_k100_ai.log",
+        "bytes": 20801,
+        "crCount": 0,
+        "sha256": "65259437e324fc984393c1c97faa30d113ef314b1843f79ccefb58fdab65216f"
+      }
+    },
+    "iluvatar_corex_bi_v100": {
+      "status": "PASS",
+      "vendor": "Iluvatar CoreX",
+      "chip": "BI-V100 (32GB)",
+      "task_id": 987954,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\iluvatar_corex_bi_v100.json",
+        "bytes": 19984,
+        "crCount": 0,
+        "sha256": "5d4572f421f99e02a98b8bd54886eeff4912a7e89ae7b131c90d6175d628ecc0"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\iluvatar_corex_bi_v100.log",
+        "bytes": 22586,
+        "crCount": 0,
+        "sha256": "0c18b9052db0dc6cde835863a7961b2611b5f2ed17a4c85eedca4c4100c354b1"
+      }
+    },
+    "cambricon_mlu290": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\cambricon_mlu290.json",
+        "bytes": 856,
+        "crCount": 0,
+        "sha256": "344db1057b925ba4f13b6f0a488737655f5ce8c65139f88ec361653b160e38ce"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\cambricon_mlu290.log",
+        "bytes": 3181,
+        "crCount": 0,
+        "sha256": "64fdb5e60b03f294d98b407edf0e460d2241821d986f0831ea5b3c3e1e4c0b3f"
+      }
+    },
+    "enflame_gcu_t20": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "vendor": "Enflame",
+      "chip": "ENFLAME-T20 (32GB)",
+      "task_id": 987963,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\enflame_gcu_t20.json",
+        "bytes": 1708,
+        "crCount": 0,
+        "sha256": "0a502bd01e137f2076d6163fce0403568b73d0d52bab737990d9d3718a26b5d4"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\enflame_gcu_t20.log",
+        "bytes": 3562,
+        "crCount": 0,
+        "sha256": "fe0dda36eedf75bfb15ae50f654d4f72b51e3061125179000824510394f48142"
+      }
+    },
+    "enflame_gcu_s60": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "vendor": "Enflame",
+      "chip": "S60 (42GB)",
+      "task_id": 987988,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\enflame_gcu_s60.json",
+        "bytes": 1543,
+        "crCount": 0,
+        "sha256": "e3b4fb7afecadf15d18e75f46fe782c6e2e21892d3602dc16e20fc1d610e61c2"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\enflame_gcu_s60.log",
+        "bytes": 5071,
+        "crCount": 0,
+        "sha256": "a7b79f8b2fbd6aa2a8768c1d4a4ae1f478ecd342bd9139c38ed355ccfd5284d8"
+      }
+    },
+    "biren_supa_106m": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "vendor": "Biren",
+      "chip": "BIREN106M (32GB)",
+      "task_id": 987999,
+      "result_json": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\results\\biren_supa_106m.json",
+        "bytes": 1765,
+        "crCount": 0,
+        "sha256": "e2e97588fa23c94a70ab554e3cfd74d04cd620e2a940d21f424650c4d9b3706a"
+      },
+      "raw_log": {
+        "path": "A:\\dev\\saved-ipas\\xpu-cloud-bench\\benchmarks\\logs\\biren_supa_106m.log",
+        "bytes": 11646,
+        "crCount": 0,
+        "sha256": "f2ba2fcb46f3cc239c3c47fef32e76e81b045c3a314e718470896df53c00a555"
+      }
+    }
+  }
+}
