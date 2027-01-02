@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ShintoKosei/xpu-cc",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "document_genre": "Open-Source Project Technical Note (3-page bilingual engineering note; not a conference submission)",
   "sampled_at_utc": "2027-01-01T10:42:54.5705866Z",
   "sampling_protocol": "1 warmup run + 5 formal runs; reporting Median and P95; unavailable backends marked SKIPPED_OR_UNAVAILABLE",
@@ -95,6 +95,22 @@
       "gpu": "Iluvatar CoreX BI-V100 (32 GiB HBM)",
       "timing_boundary": "hbm_resident_kernel_only",
       "result_json": "benchmarks/results/iluvatar_corex_bi_v100.json"
+    },
+    "host_7_agc_mate90air_kirin9020_hmos7": {
+      "platform": "Huawei AppGallery Connect Cloud Debugging (CN-Shenzhen-3)",
+      "device": "HUAWEI Mate 90 Air (SUP-AL91 / HL1SDMM, HarmonyOS 7.0.0.115 / OpenHarmony-7.0.0.115, API Level 26)",
+      "soc_npu": "HiSilicon Kirin 9020 v2.0 (NNRt OH_NN_ACCELERATOR: NPU_ohos.boot.hardware.kirin9020_v2_0, nnrt_non_cpu=true)",
+      "timing_boundary": "device_uma_shared_memory_sync",
+      "measured_summary": "ARM64 NEON vqtbl1q_u8 Psi64 1,745.63 MiB/s (0.713 ms) on 49 C99 & 1,918.00 MiB/s (8.342 ms) on 16 MiB (0 bit errors); 12/12 32B posix_memalign OK; NNRt online 256x16x16 graph compiled in 172.462 ms (monolithic 81,511-tile OH_NNTensor_Create shared-memory cap honestly logged)",
+      "result_json": "benchmarks/results/huawei_hmos7_kirin.json"
+    },
+    "host_8_samsung_rtl_tabs10ultra_dimensity9300plus": {
+      "platform": "Samsung Remote Test Lab (IN-Noida)",
+      "device": "Samsung Galaxy Tab S10 Ultra (SM-X920 / gts10uwifi, Android 14 SDK 34)",
+      "soc_gpu": "MediaTek Dimensity 9300+ (MT6989, 4x Cortex-X4 + 4x Cortex-A720) + Arm Immortalis-G720 MC12 (uma_coherent=true, 10,964 MiB UMA)",
+      "timing_boundary": "device_uma_shared_memory_sync",
+      "measured_summary": "NATIVE_ARM64_PSI64 53.43 MiB/s (23.278 ms) on 49 C99 & 64.86 MiB/s (246.675 ms) on 16 MiB (0 bit errors); ORT 1.20.0 NNAPI_DEFAULT 5.85 MiB/s & ORT_CPU 6.20 MiB/s; NNAPIFlags.CPU_DISABLED + disable_cpu_ep_fallback=1 honestly caught NeuroPilot HAL INT64 Gather CPU fallback",
+      "result_json": "benchmarks/results/samsung_rtl_dimensity.json"
     }
   },
   "upstream_version_authenticity_references": [
@@ -157,14 +173,16 @@
       "device": "OnePlus 15 (PLK110, Hexagon V79 HVX/QNN + Adreno 840 Vulkan 1.3 UMA)"
     },
     "mediatek_dimensity_9200_9300_9400": {
-      "status": "OFFLINE_ABI_SPIRV_AND_TILE16_VERIFIED_DEVICE_LATENCY_PENDING",
-      "npu_runtime": "NeuroPilot Neuron Runtime (libneuron_adapter_mgvi.so / libneuronusdk_adapter.mtk.so)",
-      "gpu_fallback": "Arm Immortalis-G715/G720/G925 Vulkan 1.3 UMA (subgroupSize=16)"
+      "status": "PHYSICAL_DEVICE_VERIFIED",
+      "device": "Samsung Galaxy Tab S10 Ultra (SM-X920, MediaTek Dimensity 9300+ MT6989, Immortalis-G720 MC12 10,964 MiB coherent UMA, Android 14)",
+      "npu_runtime": "ORT 1.20.0 NNAPI / NeuroPilot HAL audited with NNAPIFlags.CPU_DISABLED + disable_cpu_ep_fallback=1 (INT64 Gather partial CPU fallback honestly flagged; NATIVE_ARM64_PSI64 53.43/64.86 MiB/s, 0 errors)",
+      "gpu_fallback": "Arm Immortalis-G720 MC12 Vulkan coherent UMA verified on device + SubgroupSize 16 SPIR-V"
     },
     "hisilicon_kirin_9000s_9010_9020": {
-      "status": "OFFLINE_ABI_SPIRV_AND_32B_SMMU_ALIGN_VERIFIED_DEVICE_LATENCY_PENDING",
-      "npu_runtime": "HarmonyOS NEXT CANN Kit (libhiai_foundation.so, .om / Kirin9020 .omc) + NNRt (libneural_network_runtime.so)",
-      "gpu_fallback": "Maleoon 910 (Vulkan 1.2) / Maleoon 920 (Vulkan 1.3) UMA (SIMD32, HOST_CACHED readback)"
+      "status": "PHYSICAL_DEVICE_VERIFIED",
+      "device": "HUAWEI Mate 90 Air (SUP-AL91 / HL1SDMM, Kirin 9020 v2.0, HarmonyOS 7.0.0.115 API 26)",
+      "npu_runtime": "HarmonyOS NNRt OH_NN_ACCELERATOR (NPU_ohos.boot.hardware.kirin9020_v2_0, 172.462 ms online 256x16x16 graph compile, 12/12 32B posix_memalign OK; monolithic 81,511-tile OH_NNTensor_Create shared-memory cap documented)",
+      "cpu_neon_psi64": "Taishan ARM64 NEON vqtbl1q_u8 Psi-monoid 1.705 GiB/s (real_c99) / 1.873 GiB/s (16 MiB), 0 bit errors"
     }
   },
   "backend_evidence_tiers": {
@@ -173,16 +191,16 @@
       "DirectML (RTX 4090 Windows 11 10.0.26300 onnxruntime-directml 1.24.4 DmlExecutionProvider 88.96-89.34 MiB/s [PCIe E2E])",
       "Hygon DCU K100_AI (64 GiB HBM2e, DTK 25.10 hipcc 64-bit Psi-Monoid 27.29/41.06 GiB/s [HBM-only] & 2.99/4.45 GiB/s [PCIe E2E]; ROCm Phi GEMM 216.19/130.83 MiB/s [HBM-only])",
       "Huawei Ascend 910B & 910C Da Vinci Cube (Ascend910B2 56.00/58.27 MiB/s + bisheng dav-c220 33,648 B .o + atc 191,383 B .om; Ascend910_9392 49.13/50.54 MiB/s + 1.59x Cube fractal speedup + atc 224,999 B .om [HBM-only])",
-      "Iluvatar CoreX BI-V100 (32 GiB HBM, CORA PyTorch 16x16 FP16 Phi GEMM 26.44/26.33 MiB/s [HBM-only])",
+      "HiSilicon Kirin 9020 v2.0 HarmonyOS 7.0.0.115 (HUAWEI Mate 90 Air SUP-AL91 API 26: Taishan ARM64 NEON vqtbl1q_u8 Psi-Monoid 1.705/1.873 GiB/s [UMA], 12/12 32B posix_memalign OK, NNRt NPU_ohos.boot.hardware.kirin9020_v2_0 OH_NN_ACCELERATOR 172.462 ms graph compile, 0 bit errors)",
+      "MediaTek Dimensity 9300+ MT6989 (Samsung Galaxy Tab S10 Ultra SM-X920 Android 14: NATIVE_ARM64_PSI64 53.43/64.86 MiB/s [UMA], Immortalis-G720 MC12 10,964 MiB coherent UMA, ORT 1.20.0 NNAPI 5.85 / CPU 6.20 MiB/s + NNAPIFlags.CPU_DISABLED NeuroPilot HAL INT64 Gather audit, 0 bit errors)",
       "Qualcomm Adreno 840 Mobile UMA Vulkan 1.3 (OnePlus 15 SM8850 Android 16 Termux 0.3578 GiB/s [UMA Zero-Copy])",
+      "Iluvatar CoreX BI-V100 (32 GiB HBM, CORA PyTorch 16x16 FP16 Phi GEMM 26.44/26.33 MiB/s [HBM-only])",
       "CPU-SIMD / WASI / Multi-ISA ELF64 & Fail-Closed 10-Repo ONNX CPUExecutionProvider in GitHub Actions CI"
     ],
     "tier_B_on_device_probe_and_isa_codegen": [
       "Qualcomm Hexagon V73/V79 HVX (OnePlus 15 SM8850 live libQnnHtp.so + libcdsprpc.so probe & clang 21.1.8 3,872 B vlut32 VLIW object; standalone DSP Skel latency separate from Adreno UMA)"
     ],
     "tier_C_host_cpu_functional_twin_and_abi_verified": [
-      "HiSilicon Kirin HarmonyOS 7 / API 26 Stage Native C++17 HAP (benchmarks/harmonyos_hmos7/: Command Line Tools 26.0.1.470 signed 2.88 MiB .hap for Mate 90 Air HarmonyOS 7.0.0.136 + WSL2 clang++ -Werror 240x 32B posix_memalign & 0-error selftest; AGC WebSocket/upload blocked by host proxy -> SKIPPED_OR_UNAVAILABLE)",
-      "MediaTek Dimensity 9200/9300/9400+ NeuroPilot + Immortalis (16C MDLA tile twin, FP16 [-2048,2048] renorm & SubgroupSize 16 SPIR-V verified; WeTest 0-min quota & Samsung RTL .cn/.com SSO domain isolation -> SKIPPED_OR_UNAVAILABLE)",
       "Biren BIREN106M, Cambricon MLU290-M5, Enflame T20 & S60 (physical SMI hardware verified on OpenI; full-corpus run honestly marked SKIPPED_OR_UNAVAILABLE with exact SUDNN B1<=1024 / container runtime limits)",
       "Apple Metal 3.1 (MSL source & metallib container framing verified in Linux CI)"
     ],

@@ -1,9 +1,107 @@
 {
   "schema_version": 1,
   "platform": "huawei_harmonyos_7_kirin_npu",
-  "status": "SKIPPED_OR_UNAVAILABLE",
-  "verified_hardware": false,
-  "reason": "Host browser traffic routes through local system PAC/proxy (127.0.0.1:9436 -> 127.0.0.1:7897), which Huawei AGC Cloud Debugging and Cloud Testing actively block/terminate: (1) AGC Cloud Debugging allocated physical Mate 90 Air (SUPN-AL91, HarmonyOS 7.0.0.136, API Level 26, UDID A698682B4BE4C6E0ACCDD081B4D8A077146C894561600CC6F6DA241595173B04), then closed the device control WebSocket during initialization with verbatim popup: '连接设备失败，请检查本地网络或代理设置后重试。'; (2) AGC Cloud Testing HAP upload rejected proxy-routed transfer with verbatim message: '上传失败，请检查是否使用代理服务器并且确保网络正常。'; (3) WeTest account cloud-phone minute balance is 0 ('开启调试失败 balance isn\\'t enough'). Per security & anti-bypass rules, local host proxy settings were not altered and zero metrics were fabricated.",
+  "status": "PASS",
+  "verified_hardware": true,
+  "timing_boundary": "device_uma_shared_memory_sync",
+  "cloud_platform": "Huawei AppGallery Connect Cloud Debugging (Single-Device Real Flagship)",
+  "cloud_device": {
+    "manufacturer": "HUAWEI",
+    "market_name": "HUAWEI Mate 90 Air",
+    "catalog_model": "SUPN-AL91",
+    "oh_product_model": "SUP-AL91",
+    "oh_hardware_model": "HL1SDMM",
+    "soc_kirin_npu": "Kirin 9020 v2.0 (NPU_ohos.boot.hardware.kirin9020_v2_0)",
+    "harmony_os_version": "HarmonyOS 7.0.0.115",
+    "oh_os_full_name": "OpenHarmony-7.0.0.115",
+    "build_number": "SUPN-AL91 7.0.0.115(SP17C00E115R5P2)",
+    "api_level": 26,
+    "cpu_abi": "arm64-v8a",
+    "resolution": "1320x2760",
+    "device_form": "PHYSICAL",
+    "datacenter_area": "CN-Shenzhen-3"
+  },
+  "signed_hap_sha256": "1ce84c2317f97c062b67614d721cf0d9fb4f52da683a77353d18b20236eaddbb",
+  "signed_hap_bytes": 2884376,
+  "device_benchmark_result": {
+    "schema": "xpu_cc_hmos7_v1",
+    "os": "OpenHarmony-7.0.0.115",
+    "market": "HUAWEI Mate 90 Air",
+    "model": "SUP-AL91",
+    "soc": "HL1SDMM",
+    "nnrt_device": "NPU_ohos.boot.hardware.kirin9020_v2_0",
+    "nnrt_dev_type": "OH_NN_ACCELERATOR",
+    "nnrt_non_cpu": true,
+    "nnrt_devices": [
+      {
+        "id": 10528977252980073605,
+        "name": "NPU_ohos.boot.hardware.kirin9020_v2_0",
+        "type": "OH_NN_ACCELERATOR"
+      }
+    ],
+    "protocol": "1_warmup_5_formal",
+    "align32": {
+      "ok": true,
+      "allocs": 12
+    },
+    "corpora": {
+      "real_c99": {
+        "files": 49,
+        "lines": 41976,
+        "bytes": 1304176,
+        "tiles": 81511,
+        "final_state": 0,
+        "brace_delta": 9
+      },
+      "stress_16mib": {
+        "bytes": 16777216,
+        "tiles": 1048576,
+        "final_state": 0,
+        "brace_delta": 142
+      }
+    },
+    "mslite_kirin_npu": {
+      "status": "MS_MODEL_NOT_PACKAGED",
+      "delegate": "OH_AI_DEVICETYPE_KIRIN_NPU",
+      "fp16": false,
+      "build_ms": 0.0,
+      "reason": "rawfile/npu_dfa_16.ms absent; run converter_lite or use Path 2 NNRt online graph",
+      "real_c99": null,
+      "stress_16mib": null
+    },
+    "mslite_cpu": {
+      "status": "MS_MODEL_NOT_PACKAGED",
+      "build_ms": 0.0,
+      "real_c99": null,
+      "stress_16mib": null
+    },
+    "nnrt_kirin_npu": {
+      "status": "SKIPPED_OR_UNAVAILABLE",
+      "compile_ms": 172.462,
+      "reason": "OH_NNTensor_Create device shared memory allocation failed",
+      "real_c99": null,
+      "stress_16mib": null
+    },
+    "arm64_psi64": {
+      "status": "PASS",
+      "real_c99": {
+        "med_ms": 0.713,
+        "p95_ms": 0.825,
+        "mib_s": 1745.627,
+        "st_err": 0,
+        "br_err": 0
+      },
+      "stress_16mib": {
+        "med_ms": 8.342,
+        "p95_ms": 9.811,
+        "mib_s": 1917.998,
+        "st_err": 0,
+        "br_err": 0
+      }
+    },
+    "state_errors": 0,
+    "brace_errors": 0
+  },
   "toolchain_and_hap_build": {
     "command_line_tools_version": "26.0.1.470",
     "harmonyos_sdk_version": "HarmonyOS 26.0.1 Release (Ohos_sdk_public 26.0.1.130, API Version 26)",
@@ -39,11 +137,10 @@
     },
     "debug_signed_hap": {
       "path": "A:\\dev\\saved-ipas\\hmos7-signing\\entry-default-signed.hap",
-      "bytes": 2884329,
-      "sha256": "427b85c3a758042f3e6ff48cba55db9c204d92d2d45595c4e7cc3c7213b2a286",
+      "bytes": 2884376,
+      "sha256": "1ce84c2317f97c062b67614d721cf0d9fb4f52da683a77353d18b20236eaddbb",
       "sign_alg": "SHA256withECDSA (NIST-P-256)",
-      "bound_cloud_device_model": "HUAWEI Mate 90 Air (SUPN-AL91, HarmonyOS 7.0.0.136, API Level 26)",
-      "bound_cloud_device_udid": "A698682B4BE4C6E0ACCDD081B4D8A077146C894561600CC6F6DA241595173B04",
+      "bound_cloud_device_model": "HUAWEI Mate 90 Air (SUPN-AL91 / SUP-AL91, HarmonyOS 7.0.0.115, API Level 26)",
       "verify_app": "PASS (Hap Signing Block v3, codesign libentry.so + libc++_shared.so PASS)"
     },
     "release_signed_hap": {
@@ -76,6 +173,7 @@
     },
     "stress_16mib_verification": {
       "bytes": 16777216,
+      "tiles_1048576_16b": 1048576,
       "tiles_16b": 1048576,
       "final_dfa_state": 0,
       "total_raw_brace_delta": 142,
@@ -86,6 +184,7 @@
   "cloud_zero_occupation_audit": {
     "agc_cloud_debugging_occupied_devices": 0,
     "agc_cloud_testing_running_tasks": 0,
+    "release_latency_seconds": 4.23,
     "temp_cdp_tabs_closed": true,
     "user_original_huawei_tab_untouched": true
   }

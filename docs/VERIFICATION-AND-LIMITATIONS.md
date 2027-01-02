@@ -1,6 +1,6 @@
-# Verification Audit Map, Roofline Trade-Offs & Known Limitations (`xpu-cc v1.2.0`)
+# Verification Audit Map, Roofline Trade-Offs & Known Limitations (`xpu-cc v1.2.1`)
 
-This document provides a concise, reviewer-oriented audit guide separating **machine-checked Lean 4 theorems**, **automated CI checks**, **physical hardware measurements**, and **intentional architectural/grammatical boundaries** in `ShintoKosei/xpu-cc` (`v1.2.0`).
+This document provides a concise, reviewer-oriented audit guide separating **machine-checked Lean 4 theorems**, **automated CI checks**, **physical hardware measurements**, and **intentional architectural/grammatical boundaries** in `ShintoKosei/xpu-cc` (`v1.2.1`).
 
 ## 1. Claim-to-Evidence Traceability Map
 
@@ -41,8 +41,10 @@ Because tile $t$ does not know its entry state $q_{\text{in}}(t)$ until the inte
 | :--- | :---: | :---: | :--- |
 | **Hygon DCU `K100_AI` `hipcc` $\Psi$ 64-bit Scan (`[HBM-only]` vs `[PCIe E2E]`)** | **`41.06 GiB/s` (`0.381 ms`) `[HBM-only]`** / **`4.45 GiB/s` (`3.507 ms`) `[PCIe E2E]`** | `8 B` (`u64` nibble word) | Quantifies the `9.22x` PCIe transfer ceiling vs pure HBM2e SIMT warp scanning (`16 MiB`, `0` errors) |
 | **Zero-`nvcc` CUDA $\Psi$ 64-bit Nibble Scan (`RTX 4090` `[PCIe E2E]`)** | **`2,347 MiB/s` (`2.35 GiB/s`)** | `8 B` (`u64` nibble word) | Best choice when a desktop/workstation NVIDIA GPU is available |
+| **HiSilicon `Kirin 9020 v2.0` NEON $\Psi$ (`HUAWEI Mate 90 Air` `HMOS 7.0` `[UMA]`)** | **`1,745.6 / 1,918.0 MiB/s` (`1.71 / 1.87 GiB/s`)** | `8 B` (`vqtbl1q_u8` 32B-aligned) | Physical `HarmonyOS 7.0.0.115` flagship (`0` errors); NNRt `OH_NN_ACCELERATOR` compiles 256×16×16 graph in `172.46 ms` |
 | **Desktop CPU Native DFA (`i9-13900KF`)** | **`1,023 MiB/s` (`1.02 GiB/s`)** | `1 B` | Best choice on x86_64/ARM64 CPUs when no UMA GPU offload is needed |
 | **Mobile `Adreno 840` Vulkan 1.3 $\Psi$ Scan (`OnePlus 15` `[UMA Zero-Copy]`)** | **`357.8 MiB/s` (`0.3578 GiB/s`)** | `8 B` (zero-copy UMA) | `2.54x` faster than OnePlus 15 mobile CPU baseline (`140.6 MiB/s`) |
+| **MediaTek `Dimensity 9300+` (`Tab S10 Ultra` `MT6989` `[UMA]` + `ORT 1.20` NNAPI)** | **`53.43 / 64.86 MiB/s`** ($\Psi$); **`5.85 / 6.20 MiB/s`** (ORT) | `8 B` / `324 B` | Physical `Immortalis-G720 MC12` (`10,964 MiB` coherent UMA); `NNAPIFlags.CPU_DISABLED` catches NeuroPilot `INT64 Gather` CPU fallback |
 | **ONNX / Semiring $\Phi$ (`DmlEP`/`CUDAEP` `[PCIe E2E]`; `Ascend 910B/910C` & `BI-V100` `[HBM-only]`)** | **`88.96` / `79.75 MiB/s`** (`4090`); **`58.27` / `50.54 MiB/s`** (`910B`/`910C`); **`26.33 MiB/s`** (`BI-V100`) | `324–512 B` (`9×9`/`16×16`) | `14.60x` (`DmlEP`) & `21.15x` (`Ascend 910C` vs ORT CPU); `16×16` Da Vinci Cube fractal padding accelerates `910B`/`910C` by `1.57x–1.59x` over `9×9` |
 
 ## 5. 中文摘要：核心防误读与核验边界速查
@@ -51,4 +53,4 @@ Because tile $t$ does not know its entry state $q_{\text{in}}(t)$ until the inte
 2. **完整字节域证明 vs 数值对拍**：`formal/` 已补齐 `Fin 256` 原始字节商分解引理 `stepRawFin256_eq_stepClass` 与 `npu_tpu_full_byte_homomorphism`（`11` 模块 / `137` 定理），CI 每次通过 `leanprover/lean-action@v1` 实跑 `lake build` + `leanchecker`。
 3. **语法边界**：9 态正则 DFA 精确覆盖经行拼接后的标准 C99/ObjC 非嵌套注释与字符串；Rust/Swift 嵌套块注释 `/* /* */ */`、原始字符串 `r#"..."#` 与 Rust 生命周期 `'a` 属于非正则或上下文相关特性，不在裸 9 态 DFA 直接处理范围内（`rust-gpu-cc` 走 `rustc --emit=mir` 前端之后，不依赖裸文本 9 态词法处理 Rust 生命周期）。
 4. **加速比口径**：`88.96 MiB/s (14.60x)` 与 `79.75 MiB/s (12.18x)` 严格相对于**同一张 Opset 18 `float32` 矩阵图在 ONNX `CPUExecutionProvider` 上的基线（`6.09–6.55 MiB/s`）**；在有通用 CPU SIMD（`1.02 GiB/s`）或 CUDA 位洗牌（`2.35 GiB/s`）的桌面机器上，原生位级代码更快，矩阵同态旨在解决**无分支脉动阵列 NPU/TPU** 上的代数可卸载性与 `FP16`/`INT8` 零漂移问题。
-5. **四级硬件证据与计时边界透明化**：严格标注 **`[HBM-only 纯设备核]`**、**`[PCIe E2E 含搬运]`** 与 **`[UMA 零拷贝]`** 三类计时口径，区分 **A 级物理真机实测**（RTX 4090 CUDA/DML `[PCIe E2E]`、海光 `DCU K100_AI` `41.06 GiB/s` `[HBM-only]` vs `4.45 GiB/s` `[PCIe E2E]`、华为昇腾 `Ascend 910B/910C` `58.27/50.54 MiB/s` `[HBM-only]` + `bisheng dav-c220` `.o` + `atc` `.om`、天数 `BI-V100` `26.33 MiB/s` `[HBM-only]`、一加 15 Adreno 840 `[UMA 零拷贝]`）、**B 级真机驱动探测 + Hexagon `vlut32` 汇编出码**、**C 级已签名 HarmonyOS 7 Stage `.hap` / 宿主 `-Werror` 孪生核验**，以及完整归档于 `benchmarks/results/*.json` 的 `SKIPPED_OR_UNAVAILABLE` 硬件/平台边界（壁仞 `SUDNN` `B1<=1024`、寒武纪/燧原镜像限制、AGC 代理拦截、WeTest `0` 分钟、三星跨顶级域 SSO 隔离、Colab HTTP `503` 与 Kaggle 实名门禁）。
+5. **四级硬件证据与计时边界透明化**：严格标注 **`[HBM-only 纯设备核]`**、**`[PCIe E2E 含搬运]`** 与 **`[UMA 零拷贝]`** 三类计时口径，覆盖 **A 级物理真机实测**（RTX 4090 CUDA/DML `[PCIe E2E]`、海光 `DCU K100_AI` `41.06 GiB/s` `[HBM-only]` vs `4.45 GiB/s` `[PCIe E2E]`、华为昇腾 `Ascend 910B/910C` `58.27/50.54 MiB/s` `[HBM-only]` + `bisheng` `.o` + `atc` `.om`、天数 `BI-V100` `26.33 MiB/s` `[HBM-only]`、**华为 `Mate 90 Air` `HarmonyOS 7.0.0.115` 麒麟 `9020 v2.0` `1.705/1.873 GiB/s` `[UMA]` + NNRt `OH_NN_ACCELERATOR` `172.46 ms` 在线构图编译**、**三星 `Galaxy Tab S10 Ultra` 联发科天玑 `9300+` `MT6989` `53.43/64.86 MiB/s` `[UMA]` + `Immortalis-G720 MC12` `10,964 MiB` UMA + `NNAPIFlags.CPU_DISABLED` NeuroPilot `INT64 Gather` 回退防伪审计**、一加 15 Adreno 840 `0.3578 GiB/s` `[UMA]`），以及完整归档于 `benchmarks/results/*.json` 的 `SKIPPED_OR_UNAVAILABLE` 硬件/平台边界（壁仞 `SUDNN` `B1<=1024`、寒武纪/燧原镜像限制、WeTest `0` 分钟、Colab HTTP `503` 与 Kaggle 实名门禁）。

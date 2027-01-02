@@ -1,4 +1,4 @@
-# `xpu-cc` (`v1.2.0`) — Lean-4-Verified Monoid & Semiring Matrix Homomorphisms for Heterogeneous Stage-0 Lexical Masking
+# `xpu-cc` (`v1.2.1`) — Lean-4-Verified Monoid & Semiring Matrix Homomorphisms for Heterogeneous Stage-0 Lexical Masking
 
 **English** · [简体中文](./README.zh-CN.md) · [Multi-XPU Benchmark Summary (`benchmarks/SUMMARY.md`)](./benchmarks/SUMMARY.md) · [Verification, Roofline & Limitations (`docs/VERIFICATION-AND-LIMITATIONS.md`)](./docs/VERIFICATION-AND-LIMITATIONS.md)
 
@@ -33,7 +33,7 @@ $$\Phi(f_{b_2} \circ f_{b_1}) = \Phi(f_{b_1}) \cdot \Phi(f_{b_2})$$
   - **Included directly in this repository (`ShintoKosei/xpu-cc`)**: Complete 11-module / 137-theorem Lean 4.15 proof library (`formal/`), Rust algebraic & mobile-hetero core (`src/`), `models/npu_dfa_16.onnx`, 5 target kernels (`kernels/`), environment provenance (`benchmarks/hardware_env_provenance.json`), fail-closed verifiers (`paper/verify_*.py`), and 3-page bilingual Technical Notes (`paper/*.{tex,pdf}`).
   - **Located in companion repository [`ShintoKosei/apple-cross-action`](https://github.com/ShintoKosei/apple-cross-action)**: Full 68-opcode freestanding Dual-ISA (`arm64`+`x86_64`) Mach-O/UDZO `.dmg` packager (with automatic Fail-Open to `clang` + `ld64.lld`) and the `rust-gpu-cc` post-MIR prototype evaluated in Section 4.3 of the Technical Note.
 
-## 2. Four-Tier Hardware Verification Evidence Matrix (`v1.2.0`)
+## 2. Four-Tier Hardware Verification Evidence Matrix (`v1.2.1`)
 
 Every backend is classified strictly by the verification evidence present in [`benchmarks/SUMMARY.md`](./benchmarks/SUMMARY.md) and [`benchmarks/hardware_env_provenance.json`](./benchmarks/hardware_env_provenance.json):
 
@@ -46,8 +46,8 @@ Every backend is classified strictly by the verification evidence present in [`b
 | **Qualcomm Adreno 840 Mobile UMA** | `src/xpu_cc.rs` (Vulkan 1.3 SPIR-V) | **Tier A: Physical Silicon Executed** | Physical **OnePlus 15 (`SM8850`)** Android 16 Termux: **`0.3578 GiB/s` `[UMA Zero-Copy]`** (`2.54x` vs mobile CPU `0.1406 GiB/s`, `26.50x` vs desktop PCIe Vulkan) |
 | **CPU-SIMD / Multi-ISA ELF64 / CI ORT** | `src/verified_isa.rs`, `paper/*.py` | **Tier A: Physical + CI Executed** | Executed on every GitHub Actions CI run (`x86_64`, `LoongArch64`/`RISC-V 64` encoding, fail-closed `CPUExecutionProvider` across 10 upstream C99 repos) |
 | **Qualcomm Hexagon V73/V79 (`HVX`)** | `kernels/hexagon_hvx_vlut32.c` | **Tier B: On-Device Probe + Real ISA Codegen** | Physical **OnePlus 15 (`SM8850`)** live `libQnnHtp.so` + `libcdsprpc.so` probe & on-device `clang 21.1.8` `3,872 B` `v20.b = vlut32(...)` VLIW emission *(standalone DSP Skel latency separate)* |
-| **HiSilicon Kirin (`HMOS 7` Stage `.hap`)** | `benchmarks/harmonyos_hmos7/`, `kernels/kirin_*.cpp` | **Tier C: Signed `.hap` + 32B SMMU Twin Verified** | `SDK 26.0.1` Native C++17 `.hap` (`2.88 MiB`) ECC-signed for AGC `Mate 90 Air` (`HMOS 7.0`) + WSL2 `clang++ -Werror` `240×` 32B `posix_memalign` selftest *(AGC WebSocket proxy-blocked: `SKIPPED_OR_UNAVAILABLE`)* |
-| **MediaTek Dimensity (`9200/9300+/9400+`)** | `src/mobile_hetero.rs`, `kernels/dimensity_*.c` | **Tier C: Host Twin + APK/SPIR-V Verified** | `16C` `MTKDLA1` twin (`gcc -Werror`), `FP16` `[-2048,2048]` renorm, `Immortalis` SPIR-V & `arm64-v8a` ORT APK verified *(WeTest `0-min` / Samsung `.cn`/`.com` SSO: `SKIPPED_OR_UNAVAILABLE`)* |
+| **HiSilicon Kirin `9020 v2.0` (`HMOS 7.0`)** | `benchmarks/harmonyos_hmos7/`, `results/huawei_*.json` | **Tier A: Physical Silicon Executed** | Physical **`HUAWEI Mate 90 Air` (`HarmonyOS 7.0.0.115` API 26)**: NEON $\Psi$ **`1.705/1.873 GiB/s` `[UMA]`** (`0` err), `12/12` 32B align, NNRt **`NPU_...kirin9020_v2_0` (`OH_NN_ACCELERATOR`) `172.46 ms` graph compile** *(monolithic 81K-tile `OH_NNTensor_Create` cap logged)* |
+| **MediaTek Dimensity `9300+` (`MT6989`)** | `src/mobile_hetero.rs`, `results/samsung_*.json` | **Tier A: Physical Silicon Executed** | Physical **`Galaxy Tab S10 Ultra` (Android 14)**: `NATIVE_ARM64_PSI64` **`53.43/64.86 MiB/s` `[UMA]`**, **`Immortalis-G720 MC12` `10,964 MiB` coherent UMA**, `ORT 1.20` `NNAPI` `5.85`/`CPU` `6.20 MiB/s` (`0` err; `NNAPIFlags.CPU_DISABLED` caught NeuroPilot `INT64 Gather` fallback) |
 | **Google Cloud TPU (`v5e-1 / v5e-8`)** | `kernels/tpu_pallas_dfa.py`, `results/google_tpu_*.json` | **Tier D: Static AST + Quota Audit Archived** | JAX `Pallas` `(8, 128)` `VMEM` & `256×256` `MXU` `associative_scan` verified *(live Colab `v5e-1` HTTP `503` & Kaggle `v5e-8` identity gate archived as `SKIPPED_OR_UNAVAILABLE`; Biren/MLU/Enflame SMI audited)* |
 
 ## 3. Three-Level Reproducible Verification Suite

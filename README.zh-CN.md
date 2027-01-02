@@ -1,4 +1,4 @@
-# `xpu-cc` (`v1.2.0`) — 面向异构 Stage-0 词法掩码的 Lean 4 形式化验证单子与半环矩阵同态引擎
+# `xpu-cc` (`v1.2.1`) — 面向异构 Stage-0 词法掩码的 Lean 4 形式化验证单子与半环矩阵同态引擎
 
 [English](./README.md) · **简体中文** · [多平台 XPU 实测汇总 (`benchmarks/SUMMARY.md`)](./benchmarks/SUMMARY.md) · [核验边界、吞吐量基线与局限性说明 (`docs/VERIFICATION-AND-LIMITATIONS.md`)](./docs/VERIFICATION-AND-LIMITATIONS.md)
 
@@ -33,7 +33,7 @@ $$\Phi(f_{b_2} \circ f_{b_1}) = \Phi(f_{b_1}) \cdot \Phi(f_{b_2})$$
   - **本仓自包含且可直接复现的内容**：11 模块 / 137 定理 Lean 4.15 证明库（`formal/`）、Rust 双同态与三大移动异构调度核心（`src/`）、`models/npu_dfa_16.onnx`、5 套设备核函数（`kernels/`）、软硬件版本上游溯源清单（`benchmarks/hardware_env_provenance.json`）、Fail-Closed 验证脚本（`paper/verify_*.py`）与 3 页双语工程技术说明（`paper/*.{tex,pdf}`）。
   - **位于伴随主仓 [`ShintoKosei/apple-cross-action`](https://github.com/ShintoKosei/apple-cross-action) 的内容**：Technical Note 第 4.3 节联测的完整 68 操作码双架构（`arm64`+`x86_64`）Mach-O / UDZO `.dmg` 封包管线（超界语法自动 Fail-Open 回退 `clang` + `ld64.lld`）以及 `rust-gpu-cc` MIR 原型。
 
-## 二、四级硬件实证与核验边界矩阵（`v1.2.0`）
+## 二、四级硬件实证与核验边界矩阵（`v1.2.1`）
 
 本仓对每一类硬件后端严格按公开可核验的证据等级与计时边界分类（完整 JSON 跑分、日志与溯源清单见 [`benchmarks/SUMMARY.md`](./benchmarks/SUMMARY.md) 与 [`benchmarks/hardware_env_provenance.json`](./benchmarks/hardware_env_provenance.json)）：
 
@@ -46,8 +46,8 @@ $$\Phi(f_{b_2} \circ f_{b_1}) = \Phi(f_{b_1}) \cdot \Phi(f_{b_2})$$
 | **高通 Adreno 840 移动端 UMA** | `src/xpu_cc.rs`（Vulkan 1.3 SPIR-V） | **A 级：物理真机实测** | 物理 **一加 15（`SM8850`）** Android 16 Termux：**`0.3578 GiB/s` `[UMA 零拷贝]`**（较手机 CPU `0.1406 GiB/s` 快 `2.54x`，较桌面 PCIe Vulkan 快 `26.50x`） |
 | **CPU-SIMD / 多架构 ELF64 / CI ORT** | `src/verified_isa.rs`、`paper/*.py` | **A 级：物理机 + CI 每次实跑** | GitHub Actions 每次自动执行 `x86_64`、`LoongArch64`/`RISC-V 64` 编码及 10 个上游 C99 仓库 Fail-Closed `CPUExecutionProvider` 逐块对拍 |
 | **高通 Hexagon V73/V79（`HVX`）** | `kernels/hexagon_hvx_vlut32.c` | **B 级：真机驱动探测 + 真实指令出码** | 物理 **一加 15（`SM8850`）** 实测检出 `libQnnHtp.so` 与 `libcdsprpc.so`，机载 `clang 21.1.8` 编出 `3,872 B` `v20.b = vlut32(...)` VLIW 指令（*未单独宣称 DSP Skel 实机耗时*） |
-| **海思麒麟（`HarmonyOS 7` Stage `.hap`）** | `benchmarks/harmonyos_hmos7/`、`kernels/kirin_*.cpp` | **C 级：已签名 `.hap` + 32B SMMU 孪生核验** | `SDK 26.0.1` 原生 C++17 `.hap`（`2.88 MiB`）针对 AGC `Mate 90 Air`（`HMOS 7.0`）完成 ECC 离线签名 + WSL2 `clang++ -Werror` `240` 次 32B 对齐自检（*AGC WebSocket 受宿主代理拦截标 `SKIPPED_OR_UNAVAILABLE`*） |
-| **联发科天玑（`9200 / 9300+ / 9400+`）** | `src/mobile_hetero.rs`、`kernels/dimensity_*.c` | **C 级：宿主孪生 + APK/SPIR-V 核验** | 已核验 `16C` `MTKDLA1` 分块核（`gcc -Werror`）、`FP16` `[-2048,2048]` 重归一化、`Immortalis` SPIR-V 与 `arm64-v8a` APK（*WeTest `0 分钟` / 三星 `.cn`/`.com` 隔离标 `SKIPPED_OR_UNAVAILABLE`*） |
+| **海思麒麟 `9020 v2.0`（`HarmonyOS 7.0`）** | `benchmarks/harmonyos_hmos7/`、`results/huawei_*.json` | **A 级：物理真机实测** | 物理 **`HUAWEI Mate 90 Air`（`HarmonyOS 7.0.0.115` API 26）**：NEON $\Psi$ **`1.705/1.873 GiB/s` `[UMA]`**（`0` 误差）、`12/12` 32B 对齐、NNRt **`NPU_...kirin9020_v2_0`（`OH_NN_ACCELERATOR`）在线构图编译 `172.46 ms`**（*如实记录单张量 81K 块共享内存上限*） |
+| **联发科天玑 `9300+`（`MT6989`）** | `src/mobile_hetero.rs`、`results/samsung_*.json` | **A 级：物理真机实测** | 物理 **`Galaxy Tab S10 Ultra`（Android 14）**：`NATIVE_ARM64_PSI64` **`53.43/64.86 MiB/s` `[UMA]`**、**`Immortalis-G720 MC12` `10,964 MiB` 一致性 UMA**、`ORT 1.20` `NNAPI` `5.85`/`CPU` `6.20 MiB/s`（`0` 误差；`CPU_DISABLED` 诚实捕获 NeuroPilot `INT64 Gather` 回退） |
 | **Google Cloud TPU（`v5e-1 / v5e-8`）** | `kernels/tpu_pallas_dfa.py`、`results/google_tpu_*.json` | **D 级：静态 AST + 云配额实测归档** | 已核验 JAX `Pallas` `(8, 128)` `VMEM` 与 `256×256` `MXU` `associative_scan`（*Colab `v5e-1` HTTP `503` 与 Kaggle `v5e-8` 实名门禁如实归档 `SKIPPED_OR_UNAVAILABLE`；壁仞/寒武纪/燧原已完成 SMI 核验*） |
 
 ## 三、三级自动化复现命令

@@ -1,6 +1,6 @@
 [package]
 name = "xpu-cc"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2024"
 license = "Apache-2.0"
 description = "Lean-4-verified monoid and semiring matrix homomorphisms for data-parallel Stage-0 C-family lexical masking across SIMT GPUs and NPU/TPU matrix engines (Open-Source Technical Note artifact)"

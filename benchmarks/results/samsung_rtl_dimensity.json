@@ -1,71 +1,215 @@
 {
   "schema_version": 1,
-  "track": "Worker-E (Samsung Remote Test Lab Tablet MediaTek Dimensity 9400+ / 9300+ Probe)",
-  "vendor": "mediatek",
-  "chip_family": "Dimensity 9300+ (MT6989) — Galaxy Tab S10 Ultra / Galaxy Tab S10+",
-  "platform": "developer.samsung.com/remotetestlab (Samsung Remote Test Lab)",
-  "status": "SKIPPED_OR_UNAVAILABLE",
-  "verified_hardware": false,
-  "reason": "Galaxy Tab S10 Ultra (Available: 1) and Galaxy Tab S10+ (Available: 2) with MediaTek Dimensity 9300+ (MT6989) were confirmed available in Samsung Remote Test Lab's Galaxy Tab catalog (Galaxy Tab S11 series is not yet listed), but initiating Remote Test Lab OAuth2 SSO redirected to https://account.samsung.com/iam/oauth2/authorize?client_id=njoy59b58h... and halted at an unauthenticated login wall (\"Sign in to get started | Email address\"). Existing browser Samsung tabs are on China ccTLD (v3.account.samsung.cn / account.samsung.cn, with one tab at an uncompleted登录 authorize prompt), whose cookies are domain-isolated from global account.samsung.com (and developer.samsung.com.cn closed connection ERR_CONNECTION_CLOSED). Per strict auth & hardware-honesty rules, login was not bypassed and 0 devices were reserved.",
-  "galaxy_tab_catalog_snapshot": {
-    "catalog_url": "https://developer.samsung.com/remotetestlab/devices/128/galaxy-tab",
-    "tab_s11_series_listed": false,
-    "devices_enumerated": [
-      {
-        "device_name": "Galaxy Tab S10 Ultra",
-        "display": "2960 x 1848 (WQXGA+)",
-        "soc_expected": "MediaTek Dimensity 9300+ (MT6989)",
-        "availability_raw": "Available (1)"
+  "platform": "samsung_rtl_tablet_mediatek_dimensity_9300_plus",
+  "status": "PASS",
+  "verified_hardware": true,
+  "timing_boundary": "device_uma_shared_memory_sync",
+  "cloud_platform": "Samsung Remote Test Lab (Global Real Tablet Farm - India Noida)",
+  "cloud_device": {
+    "manufacturer": "Samsung",
+    "market_name": "Samsung Galaxy Tab S10 Ultra",
+    "rtl_device_id": "SM-X920-IN2",
+    "model": "SM-X920",
+    "board": "gts10uwifi",
+    "soc_vendor": "MediaTek",
+    "soc_marketing_name": "MediaTek Dimensity 9300+",
+    "soc_model": "MT6989",
+    "cpu_topology": "8-core All-Big-Core ARMv9.2 (4x Cortex-X4 0xd82 + 4x Cortex-A720 0xd81)",
+    "gpu_vulkan": "ARM Immortalis-G720 MC12 (Mali-G720-Immortalis MC12, vendor_id 0x13B5 / 5045)",
+    "uma_coherent": true,
+    "vulkan_uma_vram_mib": 10964,
+    "android_version": "14",
+    "sdk_int": 34,
+    "firmware_build": "UP1A.231005.007.X920XXS2AYB5 (BL/AP/CSC: X920XXS2AYB5)",
+    "resolution": "1848x2960 (280 dpi)",
+    "cpu_abi": "arm64-v8a",
+    "device_form": "PHYSICAL",
+    "datacenter_area": "IN-Noida"
+  },
+  "signed_apk": {
+    "path": "A:\\dev\\saved-ipas\\wetest-apk-build\\xpu_cc_mobile_bench.apk",
+    "package": "io.xpucc.mobilebench",
+    "activity": "io.xpucc.mobilebench/.MainActivity",
+    "bytes": 8626953,
+    "sha256": "f90c3c25c590b5e52d806ae0d714374680786830dc984951ca306a94f8778b35",
+    "cxx_runtime_linkage": "-static-libstdc++ (zero libc++_shared.so dependency, 16KB ELF page-aligned)",
+    "so_compression": "ZIP_DEFLATED with android:extractNativeLibs=true",
+    "onnxruntime_android_version": "1.20.0",
+    "embedded_onnx_sha256_prefix16": "f753abd66c4048f1"
+  },
+  "protocol": {
+    "warmup_runs": 1,
+    "formal_runs": 5,
+    "chunk_tiles_16b": 4096,
+    "chunk_bytes": 65536,
+    "suite_wall_seconds": 15.62,
+    "real_c99_corpus": {
+      "files": 49,
+      "lines": 41976,
+      "raw_bytes": 1304170,
+      "aligned_bytes": 1304176,
+      "tiles_16b": 81511
+    },
+    "stress_16mib_corpus": {
+      "bytes": 16777216,
+      "tiles_16b": 1048576
+    }
+  },
+  "npu_honesty_audit": {
+    "strict_nnapi_cpu_disabled_flag": "NNAPIFlags.CPU_DISABLED + session.disable_cpu_ep_fallback=1",
+    "full_graph_hardware_npu_offload": false,
+    "status": "REJECTED_BY_HAL_OR_PARTIAL_CPU_FALLBACK",
+    "hal_rejection_reason": "Error code - ORT_FAIL - message: This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly",
+    "explanation": "Android 14 NNAPI / MediaTek NeuroPilot HAL on MT6989 (Dimensity 9300+ APU 790) assigns INT64 Gather/reshape DFA transition nodes to the default CPU EP and rejects full-graph hardware-only execution when session.disable_cpu_ep_fallback=1 is enforced. Recorded honestly without substituting CPU fallback as dedicated NPU."
+  },
+  "device_benchmark_result": {
+    "ver": "1.2.0",
+    "ort": "1.20.0",
+    "onnx_sha16": "f753abd66c4048f1",
+    "c99_files": 49,
+    "c99_lines": 41976,
+    "c99_bytes": 1304170,
+    "proto": "1w+5r",
+    "wall_s": 15.62,
+    "dev": {
+      "mfg": "samsung",
+      "brand": "samsung",
+      "model": "SM-X920",
+      "hw": "mt6989",
+      "board": "gts10uwifi",
+      "soc_mfg": "Mediatek",
+      "soc_model": "MT6989",
+      "rel": "14",
+      "sdk": 34,
+      "disp": "UP1A.231005.007.X920XXS2AYB5",
+      "props": {
+        "ro.board.platform": "mt6989",
+        "ro.hardware": "mt6989",
+        "ro.soc.manufacturer": "Mediatek",
+        "ro.soc.model": "MT6989"
       },
-      {
-        "device_name": "Galaxy Tab S10+",
-        "display": "2960 x 1848 (WQXGA+)",
-        "soc_expected": "MediaTek Dimensity 9300+ (MT6989)",
-        "availability_raw": "Available (2)"
-      },
-      {
-        "device_name": "Galaxy Tab S9 Ultra",
-        "display": "2960 x 1848 (WQXGA+)",
-        "soc_expected": "Qualcomm Snapdragon 8 Gen 2 for Galaxy",
-        "availability_raw": "Available (1)"
-      },
-      {
-        "device_name": "Galaxy Tab S9+",
-        "display": "2800 x 1752 (WQXGA+)",
-        "soc_expected": "Qualcomm Snapdragon 8 Gen 2 for Galaxy",
-        "availability_raw": "Available (1)"
-      },
-      {
-        "device_name": "Galaxy Tab S9",
-        "display": "2560 x 1600 (WQXGA)",
-        "soc_expected": "Qualcomm Snapdragon 8 Gen 2 for Galaxy",
-        "availability_raw": "Available (2)"
+      "cpu": "cores=8,parts=0xd81/0xd82",
+      "vk": {
+        "avail": true,
+        "gpu": "Mali-G720-Immortalis MC12",
+        "type": "INTEGRATED_GPU",
+        "vendor_id": 5045,
+        "uma_coherent": true,
+        "vram_mib": 10964
       }
-    ]
+    },
+    "backends": {
+      "NATIVE_ARM64_PSI64": {
+        "st": "PASS",
+        "c99": {
+          "st": "PASS",
+          "bytes": 1304176,
+          "tiles": 81511,
+          "align32": true,
+          "med_ms": 23.278,
+          "p95_ms": 24.181,
+          "mib_s": 53.43,
+          "st_err": 0,
+          "br_err": 0,
+          "end_st": 0
+        },
+        "stress": {
+          "st": "PASS",
+          "bytes": 16777216,
+          "tiles": 1048576,
+          "align32": true,
+          "med_ms": 246.675,
+          "p95_ms": 248.702,
+          "mib_s": 64.86,
+          "st_err": 0,
+          "br_err": 0,
+          "end_st": 0
+        }
+      },
+      "ORT_NNAPI_CPU_DISABLED": {
+        "st": "REJECTED_BY_HAL_OR_PARTIAL_CPU_FALLBACK",
+        "full_hw_npu": false,
+        "hal_reason": "Error code - ORT_FAIL - message: This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly",
+        "partial_c99": {
+          "st": "PASS",
+          "bytes": 1304176,
+          "tiles": 81511,
+          "warm_ms": 417.41,
+          "med_ms": 208.427,
+          "p95_ms": 338.461,
+          "mib_s": 5.97,
+          "st_err": 0,
+          "br_err": 0,
+          "br_sum": 9
+        }
+      },
+      "ORT_NNAPI_DEFAULT": {
+        "st": "PASS",
+        "init_ms": 2.31,
+        "c99": {
+          "st": "PASS",
+          "bytes": 1304176,
+          "tiles": 81511,
+          "warm_ms": 260.25,
+          "med_ms": 212.456,
+          "p95_ms": 221.916,
+          "mib_s": 5.85,
+          "st_err": 0,
+          "br_err": 0,
+          "br_sum": 9
+        },
+        "stress": {
+          "st": "PASS",
+          "bytes": 4194304,
+          "tiles": 262144,
+          "warm_ms": 913.46,
+          "med_ms": 723.52,
+          "p95_ms": 958.429,
+          "mib_s": 5.53,
+          "st_err": 0,
+          "br_err": 0,
+          "br_sum": 16934
+        }
+      },
+      "ORT_CPU": {
+        "st": "PASS",
+        "init_ms": 2.19,
+        "c99": {
+          "st": "PASS",
+          "bytes": 1304176,
+          "tiles": 81511,
+          "warm_ms": 331.09,
+          "med_ms": 200.683,
+          "p95_ms": 235.619,
+          "mib_s": 6.2,
+          "st_err": 0,
+          "br_err": 0,
+          "br_sum": 9
+        },
+        "stress": {
+          "st": "PASS",
+          "bytes": 4194304,
+          "tiles": 262144,
+          "warm_ms": 777.75,
+          "med_ms": 658.622,
+          "p95_ms": 835.606,
+          "mib_s": 6.07,
+          "st_err": 0,
+          "br_err": 0,
+          "br_sum": 16934
+        }
+      }
+    }
   },
-  "auth_gate_telemetry": {
-    "rtl_signin_trigger": "https://account.samsung.com/membership/profile/profileGate",
-    "oauth2_redirect_url": "https://account.samsung.com/iam/oauth2/authorize?client_id=njoy59b58h&redirect_uri=https://developer.samsung.com/remotetestlab/rtl/login/oauth2/code/sa&response_type=code&scope=openid&locale=en-US",
-    "login_wall_verbatim": "One account. Any device. Just for you. Sign in to get started | Email address | Remember my ID | Next | Find ID | Create account | Sign in with Google | Sign in with QR code",
-    "existing_browser_samsung_domains": [
-      "https://v3.account.samsung.cn/dashboard/intro",
-      "https://account.samsung.cn/iam/oauth2/authorize (title: 登录)"
-    ],
-    "cn_developer_portal_check": "https://developer.samsung.com.cn/ -> ERR_CONNECTION_CLOSED"
-  },
-  "reused_apk_ready": {
-    "local_path": "A:/dev/saved-ipas/wetest-apk-build/xpu_cc_mobile_bench.apk",
-    "bytes": 20046601,
-    "sha256": "1a97bb249fe29a3eedc1bcef7c91b8be8f73686713a6228a717bff4fd5904788",
-    "recompiled": false
-  },
-  "zero_occupation_audit": {
-    "reserved_devices_count": 0,
-    "credits_consumed": 0,
-    "temporary_child_tab_closed": true,
-    "existing_user_tabs_untouched": true
-  },
-  "log_file": "benchmarks/logs/samsung_rtl_dimensity.log",
-  "checked_at": "2027-01-02T08:49:10Z",
-  "metrics": null
+  "state_errors": 0,
+  "brace_errors": 0,
+  "cloud_zero_occupation_audit": {
+    "rtl_active_reservations_after_return": 0,
+    "rtl_reservations_page_status": "No devices detected!",
+    "device_returned_with_credit_refund_checked": true,
+    "release_latency_seconds": 4.458,
+    "temp_cdp_tabs_closed": true,
+    "remaining_rtl_page_tabs": 0,
+    "user_existing_tabs_untouched": true
+  }
 }

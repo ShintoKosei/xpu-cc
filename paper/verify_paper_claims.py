@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Fail-Closed Artifact Evaluation & Reproducibility Harness for `xpu-cc v1.2.0`:
+"""Fail-Closed Artifact Evaluation & Reproducibility Harness for `xpu-cc v1.2.1`:
   1. Exhaustive 589,824-case (`256 x 256 x 9`) Semiring Matrix Homomorphism (`Phi(f) @ Phi(g) == Phi(g o f)`)
      matching Lean 4 `VerifiedBackend.npu_tpu_full_byte_homomorphism` (`Fin 256`).
   2. Unbounded-depth one-hot row-stochastic invariance + `16x16` Da Vinci Cube / MDLA block-diagonal padding invariance.
@@ -115,7 +115,7 @@ def verify_onnx_bytes(sess, raw_bytes: bytes, label: str) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Fail-closed artifact verifier for xpu-cc v1.2.0.")
+    ap = argparse.ArgumentParser(description="Fail-closed artifact verifier for xpu-cc v1.2.1.")
     ap.add_argument("--allow-missing-ort", action="store_true", help="Permit missing onnxruntime on bare-metal targets")
     ap.add_argument("--require-lean", action="store_true", help="Require `lake build` to execute and pass in `formal/`")
     ap.add_argument("--corpus-dir", type=Path, action="append", default=[], help="Additional C99 source directories to verify")
@@ -362,7 +362,7 @@ int main() {
 
     report = {
         "ok": True,
-        "version": "1.2.0",
+        "version": "1.2.1",
         "python": platform.python_version(),
         "numpy": np.__version__,
         "onnxruntime": ort_ver,
