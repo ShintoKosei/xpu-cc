@@ -48,7 +48,7 @@ $$\Phi(f_{b_2} \circ f_{b_1}) = \Phi(f_{b_1}) \cdot \Phi(f_{b_2})$$
 | **高通 Hexagon V73/V79（`HVX`）** | `kernels/hexagon_hvx_vlut32.c` | **B 级：真机驱动探测 + 真实指令出码** | 物理 **一加 15（`SM8850`）** 实测检出 `libQnnHtp.so` 与 `libcdsprpc.so`，机载 `clang 21.1.8` 编出 `3,872 B` `v20.b = vlut32(...)` VLIW 指令（*未单独宣称 DSP Skel 实机耗时*） |
 | **海思麒麟 `9020 v2.0`（`HarmonyOS 7.0`）** | `benchmarks/harmonyos_hmos7/`、`results/huawei_*.json` | **A 级：物理真机实测** | 物理 **`HUAWEI Mate 90 Air`（`HarmonyOS 7.0.0.115` API 26）**：NEON $\Psi$ **`1.705/1.873 GiB/s` `[UMA]`**（`0` 误差）、`12/12` 32B 对齐、NNRt **`NPU_...kirin9020_v2_0`（`OH_NN_ACCELERATOR`）在线构图编译 `172.46 ms`**（*如实记录单张量 81K 块共享内存上限*） |
 | **联发科天玑 `9300+`（`MT6989`）** | `src/mobile_hetero.rs`、`results/samsung_*.json` | **A 级：物理真机实测** | 物理 **`Galaxy Tab S10 Ultra`（Android 14）**：`NATIVE_ARM64_PSI64` **`53.43/64.86 MiB/s` `[UMA]`**、**`Immortalis-G720 MC12` `10,964 MiB` 一致性 UMA**、`ORT 1.20` `NNAPI` `5.85`/`CPU` `6.20 MiB/s`（`0` 误差；`CPU_DISABLED` 诚实捕获 NeuroPilot `INT64 Gather` 回退） |
-| **Google Cloud TPU（`v5e-1 / v5e-8`）** | `kernels/tpu_pallas_dfa.py`、`results/google_tpu_*.json` | **D 级：静态 AST + 云配额实测归档** | 已核验 JAX `Pallas` `(8, 128)` `VMEM` 与 `256×256` `MXU` `associative_scan`（*Colab `v5e-1` HTTP `503` 与 Kaggle `v5e-8` 实名门禁如实归档 `SKIPPED_OR_UNAVAILABLE`；壁仞/寒武纪/燧原已完成 SMI 核验*） |
+| **Google Cloud TPU（`v5e-1 / v5e-8`）** | `kernels/tpu_pallas_dfa.py`、`results/google_tpu_*.json` | **D 级：静态 AST + 云配额实测归档** | 已核验 JAX `Pallas` `(8, 128)` `VMEM` 与 `256×256` `MXU` `associative_scan`（*Colab `v5e-1` HTTP `503` 与 Kaggle `v5e-8` 身份核验限制如实归档 `SKIPPED_OR_UNAVAILABLE`；壁仞/寒武纪/燧原已完成 SMI 核验*） |
 
 ## 三、三级自动化复现命令
 
@@ -66,5 +66,5 @@ python3 paper/verify_upstream_c99_corpora.py --fetch-upstream-10
 
 ## 四、中英双语 3 页开源项目工程技术说明（`paper/`）
 
-- **《xpu-cc 开源项目工程技术说明：跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链》**（`paper/xpu_cc_paper_zh.{tex,pdf}` 与 `paper/xpu_cc_paper_en.{tex,pdf}`）完整收录了 `Fin 256` Lean 4 证明闭环、片上分块几何、68 操作码受限子集 Fail-Open 边界、吞吐量基线口径与上游工具链溯源清单（`benchmarks/hardware_env_provenance.json`）。
+- **《xpu-cc 开源项目工程技术说明：跨 GPU、NPU 与 TPU 的形式化验证词法双同态与受限子集内存直链》**（`paper/xpu_cc_paper_zh.{tex,pdf}` 与 `paper/xpu_cc_paper_en.{tex,pdf}`）完整收录了 `Fin 256` Lean 4 证明体系、片上分块几何、68 操作码受限子集 Fail-Open 边界、吞吐量基线口径与上游工具链溯源清单（`benchmarks/hardware_env_provenance.json`）。
 - 本地重排请安装 `fonts-noto-cjk` 并使用 **`lualatex`**：`cd paper && lualatex xpu_cc_paper_zh.tex && lualatex xpu_cc_paper_en.tex`。
