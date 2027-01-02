@@ -10,7 +10,7 @@
 2. **路径 1 — MindSpore Lite NDK + Kirin NPU Delegate（`entry/src/main/cpp/mslite_kirin_engine.cpp`）**：
    - 链接官方 `libmindspore_lite_ndk.so`（`<mindspore/model.h>` / `<mindspore/context.h>`）。
    - 加载 `rawfile/npu_dfa_16.ms`，配置 `OH_AI_DeviceInfoCreate(OH_AI_DEVICETYPE_KIRIN_NPU)` 并启用 FP16 脉动加速（`OH_AI_DeviceInfoSetEnableFP16(..., true)`；在纯血鸿蒙 NNRt 路由下自动兼容专用 `OH_AI_NNRTDEVICE_ACCELERATOR`，且 NPU 上下文绝不附加 CPU 回退设备，严防静默回退），同时实测同机 `OH_AI_DEVICETYPE_CPU` 基线。
-3. **路径 2 — HarmonyOS NNRt 原生在线构图兜底（`entry/src/main/cpp/nnrt_online_engine.cpp`）**：
+3. **路径 2 — HarmonyOS NNRt 原生在线构图回退机制（`entry/src/main/cpp/nnrt_online_engine.cpp`）**：
    - 链接官方 `libneural_network_core.so`（`<neural_network_runtime/neural_network_core.h>` / `<neural_network_runtime/neural_network_runtime.h>`）。
    - 无需离线 `.ms` 文件，直接在 C++17 中通过 `OH_NNModel` 构建与 Stage-0 完全等价的 $256 \times 16 \times 16$（Da Vinci Cube 分形对齐）单热转移表 `OH_NN_OPS_GATHER` + 4 层二叉树批量 `OH_NN_OPS_MATMUL` 归约图（及花括号净差 `Gather` + 4 层 `OH_NN_OPS_ADD` 归约树）。
    - 调用 `OH_NNDevice_GetAllDevicesID` / `OH_NNDevice_GetName` / `OH_NNDevice_GetType` 枚举硬件加速器并强制校验 **`devType != OH_NN_CPU`**（若系统仅暴露 `OH_NN_CPU` 则诚实返回 `NO_DEDICATED_NPU_DEVICE`，绝不以 CPU 冒充 NPU）。
